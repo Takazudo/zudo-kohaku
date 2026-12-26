@@ -19,6 +19,35 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 
 
+def check_articles(d):
+    """Compare published tables and citations to the frozen numerical source."""
+    docs = ROOT / "doc/src/content/docs"
+    articles = {p.relative_to(docs).as_posix(): p.read_text(encoding="utf-8")
+                for section in ("project", "architecture", "research", "decisions", "verification")
+                for p in (docs / section).glob("*.mdx")}
+    body = "\n".join(articles.values())
+    for key, source in d["references"].items():
+        check(source["url"] in body, "Missing article citation: " + key)
+    for name, spec in d["artifacts"].items():
+        url = f"(/r01/{name})"
+        if name.endswith(".png"):
+            url = f"![{spec['altJa']}]" + url
+        check(url in body, "Missing figure or download: " + name)
+    for code, part in d["parts"]["byLcsc"].items():
+        row = (f"| {part['mpn']} | [{code}]({d['references'][code]['url']}) | "
+               f"{part['assemblyClassR01']} | {part['usdEachAtFiveUnits']} |")
+        check(row in articles["architecture/bom.mdx"], "BOM article drift: " + code)
+    for sample in d["electrical"]["model"]["estimatesOnly"]:
+        row = f"| {sample['v']:.1f} | {sample['mA']:.2f} |"
+        check(row in articles["architecture/overview.mdx"], "Current table drift")
+    five, twenty = d["cost"]["perUnitUsd"]
+    for key in ("parts", "assembly", "ringPcb", "assembledRing",
+                "twoDecorativePcbs", "threeBoardsWithPcba"):
+        check(f"| {five[key]} | {twenty[key]} |" in articles["research/cost.mdx"],
+              "Estimate table drift: " + key)
+    print("Articles: R01 citations, figures, downloads, BOM, current and cost tables present.")
+
+
 def validate(data, assets):
     check(assets.is_dir() and not assets.is_symlink(), "Expected regular R01 directory")
     d = json.loads(data.read_text(encoding="utf-8"), parse_float=D)
@@ -112,6 +141,7 @@ def validate(data, assets):
     check(hashlib.sha256(data.read_bytes()).hexdigest() ==
           "9ff7d476258bf05cb8c0ccd6a1c4717136fffe738f1a8234a65720044c28501b",
           "R01 snapshot drift: retain the original and version changes separately")
+    check_articles(d)
     print("Estimates: 5 and 20 units reconcile. Physical testing: NOT RUN.")
 
 

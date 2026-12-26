@@ -56,7 +56,7 @@ def inspect(tree, production):
                 and not re.search(r"[%\\?#]", name), "Unsafe output path")
         base = Path(name).name
         if base in PUBLIC:
-            require(name in allowed and base not in downloads and hashlib.sha256(data).hexdigest() == PUBLIC[base],
+            require(name == f"r01/{base}" and name in allowed and base not in downloads and hashlib.sha256(data).hexdigest() == PUBLIC[base],
                     "Unapproved R01 bytes, duplicate or path")
             downloads[base] = name
         else:

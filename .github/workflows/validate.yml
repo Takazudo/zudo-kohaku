@@ -42,6 +42,12 @@ jobs:
       - run: pnpm check
       - run: pnpm build
       - run: pnpm check:site
+      - name: Verify source and built R01 snapshots once integrated
+        run: |
+          if [[ -e project/r01 || -e doc/public/r01 || -e doc/dist/r01 ]]; then
+            python3 project/r01/check_r01.py
+            python3 project/r01/check_r01.py --assets doc/dist/r01
+          fi
       - name: Reject generated drift including new files
         run: |
           git diff --exit-code HEAD

@@ -4,6 +4,34 @@
     {
       "path": "favicon.svg",
       "reason": "Kohaku initial on the scaffold favicon; not component evidence or CAD."
+    },
+    {
+      "path": "r01/circuit.png",
+      "reason": "電池ケースのスイッチ、J1、D13を経て、抵抗とLEDを直列にした12枝に分岐。偶数側の6枝はJP1を経由する。"
+    },
+    {
+      "path": "r01/concept.png",
+      "reason": "黒地に金の水紋を配した円形の筐体に、彫刻した二匹の鯉が白く浮かぶ。前案のイメージで、実機の写真ではない。"
+    },
+    {
+      "path": "r01/connector.png",
+      "reason": "J1を底側から接続する断面図。コネクターの下には配線用に約10 mmを残す案。"
+    },
+    {
+      "path": "r01/kohaku-r01-bom.csv",
+      "reason": "Kohaku R01 実装予定4品種の元の部品表。"
+    },
+    {
+      "path": "r01/kohaku-r01.pdf",
+      "reason": "Kohaku R01 公開版の提案書。"
+    },
+    {
+      "path": "r01/light-guide.png",
+      "reason": "リングの下向きの実装面から、アクリル小口の中心に向けて側面発光LEDの光を入れる断面図。"
+    },
+    {
+      "path": "r01/plan.png",
+      "reason": "上から見た配置案。背面にスイッチ、外周に6本のねじと内向きのLEDを12個配置。原寸確認にはPDFの2ページ目を使う。"
     }
   ]
 }

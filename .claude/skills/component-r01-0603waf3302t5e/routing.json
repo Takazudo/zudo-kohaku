@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-resistor",
+      "record_id": "rec-r01-0603waf3302t5e",
+      "aliases": {
+        "mpn": [
+          "0603WAF3302T5E"
+        ],
+        "lcsc": [
+          "C4216"
+        ],
+        "manufacturer": [
+          "UNI-ROYAL(Uniroyal Elec)"
+        ],
+        "function": [
+          "R01 実装予定。各LEDの電流制限抵抗。33 kΩ、±1%、0603。"
+        ]
+      },
+      "positive": [
+        "UNI-ROYAL(Uniroyal Elec) 0603WAF3302T5E",
+        "C4216"
+      ],
+      "negative": [
+        "0603WAF3301T5E"
+      ]
+    }
+  ]
+}

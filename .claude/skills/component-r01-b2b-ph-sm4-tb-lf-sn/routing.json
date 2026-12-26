@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-ph",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "aliases": {
+        "mpn": [
+          "B2B-PH-SM4-TB(LF)(SN)"
+        ],
+        "lcsc": [
+          "C160352"
+        ],
+        "manufacturer": [
+          "JST"
+        ],
+        "function": [
+          "R01 実装予定。電池ケース用の垂直型PHコネクター。2極、2 mmピッチ、SMT。"
+        ]
+      },
+      "positive": [
+        "JST B2B-PH-SM4-TB(LF)(SN)",
+        "C160352"
+      ],
+      "negative": [
+        "B2B-PH-SM4-TB"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-resistor-pilot",
+      "record_ids": [
+        "rec-r01-0603waf3302t5e"
+      ],
+      "fact_ids": [
+        "fact-resistor-pilot"
+      ],
+      "conditions": "各抵抗の実測値と両端電圧を取り、各枝の電流を求める。",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "skill": "component-r01-b2b-ph-sm4-tb-lf-sn",
+  "records": [
+    {
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "line_id": "line-r01-b2b-ph-sm4-tb-lf-sn",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "B2B-PH-SM4-TB(LF)(SN)",
+      "manufacturer": "JST",
+      "lcsc": "C160352",
+      "package": "SMD,P=2mm",
+      "source_ids": [
+        "src-ph-jst",
+        "src-ph-holder",
+        "src-ph-jlc"
+      ],
+      "fact_ids": [
+        "fact-ph-manufacturer",
+        "fact-ph-pitch",
+        "fact-ph-mating",
+        "fact-ph-order",
+        "fact-ph-cad",
+        "fact-ph-pilot"
+      ],
+      "interaction_ids": [
+        "int-ph-pilot"
+      ],
+      "open_domains": [
+        "CAD照合",
+        "ハーネス"
+      ]
+    }
+  ]
+}

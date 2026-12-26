@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-diode-manufacturer",
+      "record_id": "rec-r01-1n4148ws-c2128",
+      "source_id": "src-diode-jscj",
+      "class": "PROJECT_STATE",
+      "value": "Jiangsu Changjing Electronics Technology Co., Ltd.",
+      "unit": "NONE",
+      "conditions": "表題、1N4148WS欄、SOD-323を照合。",
+      "locator": "p.1 Title block and MARKING figure, 1N4148WS column",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-diode-stripe",
+      "record_id": "rec-r01-1n4148ws-c2128",
+      "source_id": "src-diode-jscj",
+      "class": "PROJECT_STATE",
+      "value": "T4、帯がカソード",
+      "unit": "NONE",
+      "conditions": "1N4148WSの図に限定。",
+      "locator": "p.1 Title block and MARKING figure, 1N4148WS column",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-diode-vf-max",
+      "record_id": "rec-r01-1n4148ws-c2128",
+      "source_id": "src-diode-vf",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": 0.715,
+      "unit": "V",
+      "conditions": "Ta = 25 ℃、IF = 1 mAでの上限。R01の仮定0.6 Vを保証しない。",
+      "locator": "p.2 Electrical Ratings table, Forward voltage row VF1",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-diode-order",
+      "record_id": "rec-r01-1n4148ws-c2128",
+      "source_id": "src-diode-jlc",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C2128",
+        "manufacturer": "Jiangsu Changjing Electronics Technology Co., Ltd.",
+        "mpn": "1N4148WS",
+        "variant": "SOD-323"
+      },
+      "unit": "NONE",
+      "conditions": "R01の発注識別に限定。仕様、供給、実装、適合の裏付けには使わない。",
+      "locator": "Attributes table, Manufacturer, MFR.Part #, JLCPCB Part # and Package rows",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-diode-cad",
+      "record_id": "rec-r01-1n4148ws-c2128",
+      "source_id": "src-diode-jscj",
+      "class": "PROJECT_STATE",
+      "value": "回路図・パッド・実装方向の対応は未確認。",
+      "unit": "NONE",
+      "conditions": "R01部品表のフットプリント名のみ。参照資料は部品側の情報で、基板への対応は未確認。",
+      "locator": "p.1 Title block and MARKING figure, 1N4148WS column",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": "",
+      "project_state_source": "R01 / project/r01/r01.json / verification.state, verification.holdPointsJa, parts.byLcsc"
+    },
+    {
+      "fact_id": "fact-diode-pilot",
+      "record_id": "rec-r01-1n4148ws-c2128",
+      "source_id": "src-diode-jscj",
+      "class": "PROJECT_STATE",
+      "value": "全電流とD13の順電圧を同時に測る。セル単体の逆挿入や過放電は保護対象外。",
+      "unit": "NONE",
+      "conditions": "R01の試作計画。参照資料の条件と実際の使用条件を区別する。測定記録なし。",
+      "locator": "p.1 Title block and MARKING figure, 1N4148WS column",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": "",
+      "project_state_source": "R01 / project/r01/r01.json / verification.state, verification.holdPointsJa, parts.byLcsc"
+    }
+  ]
+}

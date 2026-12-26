@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-led",
+      "record_id": "rec-r01-xl-4008wwc",
+      "aliases": {
+        "mpn": [
+          "XL-4008WWC"
+        ],
+        "lcsc": [
+          "C5440667"
+        ],
+        "manufacturer": [
+          "XINGLIGHT"
+        ],
+        "function": [
+          "R01 実装予定。暖白色の側面発光LED。設計案では3000 K。"
+        ]
+      },
+      "positive": [
+        "XINGLIGHT XL-4008WWC",
+        "C5440667"
+      ],
+      "negative": [
+        "XL-4008W"
+      ]
+    }
+  ]
+}

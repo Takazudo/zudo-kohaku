@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-led-spec",
+      "record_id": "rec-r01-xl-4008wwc",
+      "domain": "メーカー掲載版",
+      "status": "COVERED",
+      "reason": "資料記載の条件と記号に限る。",
+      "fact_ids": [
+        "fact-led-manufacturer",
+        "fact-led-if-max",
+        "fact-led-test-current",
+        "fact-led-temperature",
+        "fact-led-vf",
+        "fact-led-angle",
+        "fact-led-flux",
+        "fact-led-drawing"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-led-variants",
+      "record_id": "rec-r01-xl-4008wwc",
+      "domain": "版と選別区分",
+      "status": "OPEN",
+      "reason": "同一型番の異なる表を合成しない。mcdとlmは別の物理量。",
+      "fact_ids": [
+        "fact-led-r01",
+        "fact-led-xon"
+      ],
+      "blocking_fact_ids": [
+        "fact-led-r01",
+        "fact-led-xon"
+      ]
+    },
+    {
+      "coverage_id": "cov-led-order",
+      "record_id": "rec-r01-xl-4008wwc",
+      "domain": "発注コード",
+      "status": "COVERED",
+      "reason": "販売ページで発注識別の4項目を確認。",
+      "fact_ids": [
+        "fact-led-order"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-led-cad",
+      "record_id": "rec-r01-xl-4008wwc",
+      "domain": "CAD照合",
+      "status": "OPEN",
+      "reason": "シンボル、パッド番号、ネット、配置データを照合できない。",
+      "fact_ids": [
+        "fact-led-cad"
+      ],
+      "blocking_fact_ids": [
+        "fact-led-cad"
+      ]
+    },
+    {
+      "coverage_id": "cov-led-pilot",
+      "record_id": "rec-r01-xl-4008wwc",
+      "domain": "微小電流での発光",
+      "status": "OPEN",
+      "reason": "実装ロットの仕様書と選別区分を確認し、彫刻板で輝度とムラを測る。",
+      "fact_ids": [
+        "fact-led-pilot"
+      ],
+      "blocking_fact_ids": [
+        "fact-led-pilot"
+      ]
+    }
+  ]
+}

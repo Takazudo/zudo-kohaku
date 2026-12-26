@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-ph-manufacturer",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "source_id": "src-ph-jst",
+      "class": "PROJECT_STATE",
+      "value": "JST",
+      "unit": "NONE",
+      "conditions": "SMT上向きの型番とラベル表記を合わせて照合。",
+      "locator": "p.3 Header (SMT type), Top entry figure, 2 circuits row and RoHS2 label note",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ph-pitch",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "source_id": "src-ph-jst",
+      "class": "PROJECT_STATE",
+      "value": 2,
+      "unit": "mm",
+      "conditions": "上向き2極のA寸法。固定脚の位置と底面開口は別途確認。",
+      "locator": "p.3 Header (SMT type), Top entry figure, 2 circuits row and RoHS2 label note",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ph-mating",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "source_id": "src-ph-holder",
+      "class": "PROJECT_STATE",
+      "value": "BT1の図面はPHR-2、リード線150 ±5 mm。",
+      "unit": "NONE",
+      "conditions": "CH01-2032-ASTH150MMの現物でピン順と極性を照合する。",
+      "locator": "Title block, specification rows 2, 5 and wire dimension figure",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ph-order",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "source_id": "src-ph-jlc",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C160352",
+        "manufacturer": "JST",
+        "mpn": "B2B-PH-SM4-TB(LF)(SN)",
+        "variant": "SMD,P=2mm"
+      },
+      "unit": "NONE",
+      "conditions": "R01の発注識別に限定。仕様、供給、実装、適合の裏付けには使わない。",
+      "locator": "Attributes table, Manufacturer, MFR.Part #, JLCPCB Part # and Package rows",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ph-cad",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "source_id": "src-ph-jst",
+      "class": "PROJECT_STATE",
+      "value": "回路図・パッド・実装方向の対応は未確認。",
+      "unit": "NONE",
+      "conditions": "R01部品表のフットプリント名のみ。参照資料は部品側の情報で、基板への対応は未確認。",
+      "locator": "p.3 Header (SMT type), Top entry figure, 2 circuits row and RoHS2 label note",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": "",
+      "project_state_source": "R01 / project/r01/r01.json / verification.state, verification.holdPointsJa, parts.byLcsc"
+    },
+    {
+      "fact_id": "fact-ph-pilot",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "source_id": "src-ph-jst",
+      "class": "PROJECT_STATE",
+      "value": "無通電でBT1の極性・かん合・固定脚・底面からの着脱と線の曲げを確認する。",
+      "unit": "NONE",
+      "conditions": "R01の試作計画。参照資料の条件と実際の使用条件を区別する。測定記録なし。",
+      "locator": "p.3 Header (SMT type), Top entry figure, 2 circuits row and RoHS2 label note",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": "",
+      "project_state_source": "R01 / project/r01/r01.json / verification.state, verification.holdPointsJa, parts.byLcsc"
+    }
+  ]
+}

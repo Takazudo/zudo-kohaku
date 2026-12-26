@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-diode",
+      "record_id": "rec-r01-1n4148ws-c2128",
+      "aliases": {
+        "mpn": [
+          "1N4148WS"
+        ],
+        "lcsc": [
+          "C2128"
+        ],
+        "manufacturer": [
+          "Jiangsu Changjing Electronics Technology Co., Ltd."
+        ],
+        "function": [
+          "R01 実装予定。入力の逆接続に備える直列ダイオード。SOD-323。"
+        ]
+      },
+      "positive": [
+        "Jiangsu Changjing Electronics Technology Co., Ltd. 1N4148WS",
+        "C2128"
+      ],
+      "negative": [
+        "1N4148W"
+      ]
+    }
+  ]
+}

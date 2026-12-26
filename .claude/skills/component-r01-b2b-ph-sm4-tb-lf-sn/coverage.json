@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-ph-spec",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "domain": "型番とピッチ",
+      "status": "COVERED",
+      "reason": "上向きのSMT品。横向き品と区別する。",
+      "fact_ids": [
+        "fact-ph-manufacturer",
+        "fact-ph-pitch"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ph-order",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "domain": "発注コード",
+      "status": "COVERED",
+      "reason": "販売ページで発注識別の4項目を確認。",
+      "fact_ids": [
+        "fact-ph-order"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ph-cad",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "domain": "CAD照合",
+      "status": "OPEN",
+      "reason": "シンボル、パッド番号、ネット、配置データを照合できない。",
+      "fact_ids": [
+        "fact-ph-cad"
+      ],
+      "blocking_fact_ids": [
+        "fact-ph-cad"
+      ]
+    },
+    {
+      "coverage_id": "cov-ph-pilot",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "domain": "ハーネス",
+      "status": "OPEN",
+      "reason": "無通電でBT1の極性・かん合・固定脚・底面からの着脱と線の曲げを確認する。",
+      "fact_ids": [
+        "fact-ph-pilot",
+        "fact-ph-mating"
+      ],
+      "blocking_fact_ids": [
+        "fact-ph-mating",
+        "fact-ph-pilot"
+      ]
+    }
+  ]
+}

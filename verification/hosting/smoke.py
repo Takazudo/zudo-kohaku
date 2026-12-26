@@ -25,7 +25,7 @@ def verify(tree, downloads):
         status, _, data = get(route)
         require(status == 200 and data == tree[path], f"Unexpected response for {route}")
     status, location, _ = get("/docs/project")
-    require(status in (301, 308) and location and
+    require(status in (301, 307, 308) and location and
             urljoin(f"https://{HOST}/docs/project", location) == f"https://{HOST}/docs/project/",
             "Missing canonical slash redirect")
     for route in ["/kohaku-missing-route/", "/docs/claude/", "/files/", "/.claude/", "/private/"]:

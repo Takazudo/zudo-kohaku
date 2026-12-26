@@ -53,8 +53,10 @@ class Guards(unittest.TestCase):
 
     def test_target(self):
         deployment = "11111111-1111-1111-1111-111111111111"
+        domain = dict(hostname=smoke.HOST, service="zudo-kohaku", environment="production")
+        live = dict(domain, enabled=True, previews_enabled=False)
         results = dict(settings={"bindings": []}, subdomain={"enabled": False, "previews_enabled": False},
-                       domains=[dict(hostname=smoke.HOST, service="zudo-kohaku", environment="production")],
+                       domains=[live],
                        deployments={"deployments": [{"id": deployment, "versions": [{"percentage": 100}]}]})
 
         def accepted(**changes):
@@ -65,6 +67,13 @@ class Guards(unittest.TestCase):
 
         self.assertTrue(accepted())
         self.assertFalse(accepted(domains=[]))
+        for invalid in (domain, dict(domain, enabled=True), dict(domain, previews_enabled=False),
+                        dict(live, enabled=False), dict(live, previews_enabled=True),
+                        dict(live, hostname="other.example"), dict(live, environment="preview")):
+            with self.subTest(domain=invalid):
+                self.assertFalse(accepted(domains=[invalid]))
+        self.assertFalse(accepted(domains=[live, live]))
+        self.assertFalse(accepted(subdomain={"enabled": True, "previews_enabled": False}))
         self.assertFalse(accepted(settings={"bindings": [{"type": "kv_namespace"}]}))
         self.assertFalse(accepted(subdomain={"enabled": False, "previews_enabled": True}))
         self.assertFalse(accepted(deployments={"deployments": [{"id": "different", "versions": [{"percentage": 100}]}]}))
@@ -73,14 +82,24 @@ class Guards(unittest.TestCase):
     def test_smoke(self):
         tree = files(DIST)
 
-        def get(path):
+        def get(path, status=308, location="/docs/project/"):
             if path == "/docs/project":
-                return 308, "/docs/project/", b""
+                return status, location, b""
             key = path[1:] + ("index.html" if path.endswith("/") else "")
             return (200, None, tree[key]) if key in tree else (404, None, b"")
 
-        with patch.object(smoke, "get", get):
-            smoke.verify(tree, {})
+        for status in (301, 307, 308):
+            with self.subTest(status=status), patch.object(smoke, "get", lambda path: get(path, status)):
+                smoke.verify(tree, {})
+        for location in (None, "/docs/project", "/docs/components/", "https://other.example/docs/project/"):
+            with self.subTest(location=location), patch.object(smoke, "get", lambda path: get(path, 307, location)):
+                with self.assertRaisesRegex(ValueError, "canonical slash"):
+                    smoke.verify(tree, {})
+        # A redirect back from the slash route would form a two-hop loop.
+        with patch.object(smoke, "get", lambda path: (307, "/docs/project", b"")
+                          if path == "/docs/project/" else get(path, 307)):
+            with self.assertRaisesRegex(ValueError, "Unexpected response"):
+                smoke.verify(tree, {})
         with patch.object(smoke, "get", lambda path: (200, None, b"") if path == "/files/" else get(path)):
             with self.assertRaises(ValueError):
                 smoke.verify(tree, {})

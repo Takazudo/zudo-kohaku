@@ -13,7 +13,9 @@ jobs:
   validate:
     name: Validate Kohaku documentation
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
+    outputs:
+      checksum: ${{ steps.archive.outputs.checksum }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -48,22 +50,75 @@ jobs:
             printf '%s\n' "$changes"
             exit 1
           fi
-      - name: Check public output boundaries
-        shell: python
+      - run: npm ci --prefix verification/hosting --ignore-scripts --no-audit --no-fund
+      - run: python3 -B verification/hosting/test_guards.py
+      - run: bash verification/hosting/dry-run.sh
+      - name: Check built routes with Chromium
         run: |
-          import re
-          from pathlib import Path
+          verification/hosting/node_modules/.bin/playwright-core install --with-deps chromium
+          python3 -m http.server 3131 --bind 127.0.0.1 --directory doc/dist &
+          server=$!
+          trap 'kill "$server"' EXIT
+          node verification/hosting/browser.mjs
+      - name: Archive only the approved main build
+        id: archive
+        if: &production >-
+          github.repository == 'Takazudo/zudo-kohaku' &&
+          github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+          vars.CLOUDFLARE_DEPLOY_ENABLED == 'true'
+        run: |
+          python3 verification/hosting/inspect_site.py --production
+          tar -cf "$RUNNER_TEMP/site.tar" -C doc/dist .
+          echo "checksum=$(sha256sum "$RUNNER_TEMP/site.tar" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: *production
+        with:
+          name: site-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/site.tar
+          if-no-files-found: error
+          retention-days: 1
 
-          dist = Path("doc/dist")
-          for page in ("index.html", "404.html", "docs/project/index.html", "search-index.json"):
-              if not (dist / page).is_file():
-                  raise SystemExit(f"Missing required output: {page}")
-
-          blocked = re.compile(r"(^|/)(private|\.claude|\.circuit-cache|files|docs/claude[^/]*)(/|$)", re.I)
-          for path in dist.rglob("*"):
-              name = path.relative_to(dist).as_posix()
-              if path.is_symlink() or blocked.search(name) or path.suffix.lower() == ".zip":
-                  raise SystemExit("Unexpected private, archive, agent or file browser output")
-              if path.is_file() and path.suffix in {".html", ".json", ".txt"}:
-                  if re.search(rb"/docs/claude(?:[-/]|\b)|libfile_[a-z0-9_-]+", path.read_bytes(), re.I):
-                      raise SystemExit("Unexpected agent route or private file reference")
+  production:
+    needs: validate
+    if: *production
+    environment: production
+    concurrency:
+      group: zudo-kohaku-production
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26.15.0'
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.14'
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          name: site-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}
+      - name: Verify artifact and stage exact Worker output without credentials
+        id: stage
+        env:
+          CHECKSUM: ${{ needs.validate.outputs.checksum }}
+        run: |
+          echo "$CHECKSUM  $RUNNER_TEMP/site.tar" | sha256sum -c -
+          mkdir doc/dist
+          tar -xf "$RUNNER_TEMP/site.tar" -C doc/dist
+          npm ci --prefix verification/hosting --ignore-scripts --no-audit --no-fund
+          bash verification/hosting/dry-run.sh --production
+      - name: Verify existing target and main immediately before publication
+        env:
+          STAGE: ${{ steps.stage.outputs.stage }}
+          EXPECTED_DEPLOYMENT: ${{ vars.CLOUDFLARE_DEPLOYMENT_ID }}
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: bash verification/hosting/publish.sh
+      - run: python3 -B verification/hosting/smoke.py

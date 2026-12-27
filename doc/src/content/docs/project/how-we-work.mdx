@@ -1,7 +1,32 @@
 ---
-title: "記録の読み方"
-description: "設計値、計算による見積もり、実機での測定値を区別します。"
-sidebar_position: 3
+title: "更新と静的配信"
+description: "原資料から記事・部品ページを更新し、静的サイトを確認する手順。"
+sidebar_position: 4
 ---
 
-部品の仕様を確認するときは、型番の末尾まで一致する資料を参照します。設計変更の理由は[判断記録](/docs/decisions/)からたどれます。
+## 更新する場所
+
+[作業手順](https://github.com/Takazudo/zudo-kohaku/blob/main/circuit/WORKFLOW.md)と次の作業を読み、変更前にも回路チェックを実行します。提案値は `project/r01/r01.json`、解釈と手順は `doc/src/content/docs/` の各記事で扱います。部品の根拠は型番・末尾記号・注文番号・用途を照合して証拠記録を更新し、部品ページを再生成します。
+
+## ローカルで確認する
+
+リポジトリ直下で Node.js 26.15.0、pnpm 11.5.2、Python 3.12 を使います。公開ファイルの追加は許可リストと対でレビューします。
+
+```sh
+pnpm install --frozen-lockfile
+pnpm circuit:doctor
+pnpm circuit:check
+python3 project/r01/check_r01.py
+pnpm circuit:generate
+pnpm check
+pnpm build
+python3 project/r01/check_r01.py --assets doc/dist/r01
+pnpm check:site
+git status --short
+```
+
+生成差分と未追跡ファイルを確認します。数式やハッシュの一致で実物の適合は判定できません。
+
+## 配信の確認
+
+`pnpm --dir doc preview` でビルド後の表示を確認します。公開対象は `doc/dist` の静的出力です。Cloudflare への反映は管理者の承認後に限り、作業ディレクトリや資料キャッシュを含めません。公開先でトップ、記事の直リンク、検索、画像、PDF・CSV の内容と存在しない URL の 404 を再確認します。

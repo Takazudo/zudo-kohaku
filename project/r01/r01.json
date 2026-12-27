@@ -1,0 +1,469 @@
+{
+  "revision": "R01",
+  "date": "2026-12-27",
+  "project": "Kohaku",
+  "study": "Light Studies 03 / 05",
+  "status": "試作検討用。実機未検証。製造用データではありません。",
+  "intent": "透明アクリルの小口から光を入れ、黒と金の水紋の上に彫刻した二匹の白い鯉を浮かべる。背面のスイッチで点灯し、上枠を外さずに底から電池を交換できるようにする。",
+  "artifacts": {
+    "circuit.png": {
+      "bytes": 31723,
+      "sha256": "d9ab208564d308b7e5e8bed639a4c7887b820985eef51613a05e20e7a4e8aba8",
+      "pdfPage": 4,
+      "altJa": "電池ケースのスイッチ、J1、D13を経て、抵抗とLEDを直列にした12枝に分岐。偶数側の6枝はJP1を経由する。"
+    },
+    "concept.png": {
+      "bytes": 399546,
+      "sha256": "800e9b8060c4854f919ce83712e321482fb60ef7791cd58974026a4550a62744",
+      "pdfPage": 1,
+      "altJa": "黒地に金の水紋を配した円形の筐体に、彫刻した二匹の鯉が白く浮かぶ。前案のイメージで、実機の写真ではない。"
+    },
+    "connector.png": {
+      "bytes": 18551,
+      "sha256": "351ddc329cfcb97cdc03020649d258511940752c640aee99985ff1a6438dc6e4",
+      "pdfPage": 3,
+      "altJa": "J1を底側から接続する断面図。コネクターの下には配線用に約10 mmを残す案。"
+    },
+    "kohaku-r01-bom.csv": {
+      "bytes": 326,
+      "sha256": "9c015aabc140762fa406f14a7a766dd012192cac274cfcc4578caeed5b93d1f9"
+    },
+    "kohaku-r01.pdf": {
+      "bytes": 599807,
+      "sha256": "337f5c9aee4a75c683c421293ca75ae20cdf81c50db03ba1293526f415ca268d"
+    },
+    "light-guide.png": {
+      "bytes": 34314,
+      "sha256": "358d9ad1bc1de2e94386b2421d7f9ad1b706a66d66882c4a16c61753d14a75e2",
+      "pdfPage": 3,
+      "altJa": "リングの下向きの実装面から、アクリル小口の中心に向けて側面発光LEDの光を入れる断面図。"
+    },
+    "plan.png": {
+      "bytes": 271719,
+      "sha256": "21b6eb5bd92413f0b8bf6acc311d05d246b38e3110e96fc8a1c995f01a96eb86",
+      "pdfPage": 2,
+      "altJa": "上から見た配置案。背面にスイッチ、外周に6本のねじと内向きのLEDを12個配置。原寸確認にはPDFの2ページ目を使う。"
+    }
+  },
+  "document": {
+    "pages": 4,
+    "pageNumbering": "印刷ページ（1始まり）",
+    "paper": "A4",
+    "scaleCheck": {
+      "page": 2,
+      "printPercent": 100,
+      "barMm": 25
+    },
+    "edition": "R01 公開用。表紙の図版は表示範囲のみを収録。本文・図面の寸法・リンクは原版と同じ。",
+    "sourceSha256": "c5c606e332f7f66fd8728c1898a00ec1b9b703286b7cdfe552e7f28490ccbb9e"
+  },
+  "parts": {
+    "pdfPages": [
+      1,
+      4
+    ],
+    "basis": "試作案の実装予定部品。部品の型番と発注コードは販売元の掲載情報による。特性や適合の確認とは区別する。単価と区分はR01作成時の概算。",
+    "board": "LEDリング",
+    "csv": "kohaku-r01-bom.csv",
+    "byLcsc": {
+      "C5440667": {
+        "supplierListingBrand": "XINGLIGHT",
+        "mpn": "XL-4008WWC",
+        "roleJa": "暖白色の側面発光LED。設計案では3000 K。",
+        "assemblyClassR01": "Extended",
+        "usdEachAtFiveUnits": "0.0623",
+        "source": "C5440667"
+      },
+      "C4216": {
+        "supplierListingBrand": "UNI-ROYAL(Uniroyal Elec)",
+        "mpn": "0603WAF3302T5E",
+        "roleJa": "各LEDの電流制限抵抗。33 kΩ、±1%、0603。",
+        "assemblyClassR01": "Basic",
+        "usdEachAtFiveUnits": "0.0017",
+        "source": "C4216"
+      },
+      "C2128": {
+        "supplierListingBrand": "Jiangsu Changjing Electronics Technology Co., Ltd.",
+        "mpn": "1N4148WS",
+        "roleJa": "入力の逆接続に備える直列ダイオード。SOD-323。",
+        "assemblyClassR01": "Basic",
+        "usdEachAtFiveUnits": "0.0097",
+        "source": "C2128"
+      },
+      "C160352": {
+        "supplierListingBrand": "JST",
+        "mpn": "B2B-PH-SM4-TB(LF)(SN)",
+        "roleJa": "電池ケース用の垂直型PHコネクター。2極、2 mmピッチ、SMT。",
+        "assemblyClassR01": "Extended",
+        "usdEachAtFiveUnits": "0.2056",
+        "source": "C160352"
+      }
+    },
+    "offBoard": [
+      {
+        "ref": "BT1",
+        "mpn": "CH01-2032-ASTH150MM",
+        "supplierListingBrand": "COMFORTABLE ELECTRONIC CO., LTD(COMF)",
+        "quantity": 1,
+        "orderCode": "秋月電子 112666",
+        "jpyEachR01": 190,
+        "source": "holder",
+        "includes": [
+          "背面スイッチ",
+          "150 mmリード線",
+          "PHまたは相当品のプラグ"
+        ],
+        "open": "実物の極性、かん合、つまみの出代、線の曲げと取り外し。"
+      },
+      {
+        "ref": "CELL",
+        "type": "CR2032",
+        "quantity": 2,
+        "series": true,
+        "nominalVEach": 3,
+        "exampleSource": "cellExample",
+        "manufacturerSelected": false,
+        "price": null
+      }
+    ],
+    "nonBomFeatures": [
+      {
+        "ref": "JP1",
+        "detailJa": "通常導通の銅箔。比較用の1台で偶数側の6灯を切り離す案。実装部品数には含めない。"
+      }
+    ]
+  },
+  "electrical": {
+    "pdfPage": 4,
+    "nominalV": 6,
+    "parallelBranches": 12,
+    "resistorsPerBranch": 1,
+    "ledsPerBranch": 1,
+    "mcu": false,
+    "boostConverter": false,
+    "assembledFaces": 1,
+    "groups": {
+      "direct": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11
+      ],
+      "viaJP1": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ]
+    },
+    "model": {
+      "ledAssumedV": 2.7,
+      "d13AssumedV": 0.6,
+      "resistorOhms": 33000,
+      "estimatesOnly": [
+        {
+          "v": 6.0,
+          "mA": 0.98
+        },
+        {
+          "v": 5.6,
+          "mA": 0.84
+        },
+        {
+          "v": 4.8,
+          "mA": 0.55
+        }
+      ]
+    },
+    "limitsJa": [
+      "電圧降下は仮定値。LEDの仕様値と試作案の微小電流時の明るさを区別する。",
+      "D13ではセル単体の逆挿入や過放電を防げない。PH極性は実物で照合する。",
+      "電池寿命は未測定。公称容量を電流で割った値を点灯時間として扱わない。"
+    ]
+  },
+  "mechanical": {
+    "pdfPages": [
+      1,
+      2,
+      3
+    ],
+    "units": "mm",
+    "status": "寸法案。部品や組み立てに応じて高さと内部構造を変更可能。",
+    "outsideDiameter": 142,
+    "windowDiameter": 104.4,
+    "ringInsideDiameter": 116.2,
+    "stackBottomUp": [
+      {
+        "itemJa": "底ぶた",
+        "thickness": 2
+      },
+      {
+        "itemJa": "電池室",
+        "thickness": 12
+      },
+      {
+        "itemJa": "底絵基板",
+        "thickness": 1.6
+      },
+      {
+        "itemJa": "スペーサー",
+        "thickness": 5
+      },
+      {
+        "itemJa": "LEDリング",
+        "thickness": 1.6
+      },
+      {
+        "itemJa": "上枠",
+        "thickness": 1.6
+      }
+    ],
+    "bodyHeight": 23.8,
+    "feetHeight": 2,
+    "upperFaceHeightWithFeet": 25.8,
+    "screwHeadsIncluded": false,
+    "referencePlaneJa": "底ぶた下面を高さ0とする。角度は上から見て右向きが0°、反時計回りが正。実装面を裏から見ると左右が反転する。",
+    "acrylic": {
+      "count": 1,
+      "diameter": 115.2,
+      "thickness": 3,
+      "bottom": 18.7,
+      "top": 21.7,
+      "supportHeight": 3.1,
+      "upperGap": 0.5,
+      "locatingPoints": 3,
+      "holes": 0,
+      "engraving": "透明板に白く曇る彫刻。アクリルにLEDを載せず、小口をLEDに接触させない。"
+    },
+    "leds": {
+      "count": 12,
+      "firstDeg": 15,
+      "pitchDeg": 30,
+      "emittingFaceRadius": 58.5,
+      "gapToAcrylic": 0.9,
+      "opticalAxisHeightAssumed": 20.2,
+      "mountingFace": "下向き",
+      "emission": "内向き"
+    },
+    "screws": {
+      "thread": "M3",
+      "count": 6,
+      "radius": 65,
+      "firstDeg": 0,
+      "pitchDeg": 60,
+      "provisionalHoleDiameter": 3.4
+    },
+    "holder": {
+      "bodyPlan": [
+        52,
+        23.5
+      ],
+      "pocket": [
+        53.5,
+        25,
+        8.0
+      ],
+      "rearOffset": 62,
+      "leadLength": 150,
+      "provisionalRouteLength": 120,
+      "service": "底面の工具で開けるふた。背面の指掛かりと配線溝を分ける。"
+    },
+    "connector": {
+      "centerRadius": 64,
+      "angleDeg": 30,
+      "openingTangential": 12,
+      "openingRadial": 9,
+      "housingHeight": 6.6,
+      "matedHeight": 8.6,
+      "wireClearanceApprox": 10,
+      "access": "底から着脱。端子番号、固定脚、禁止領域は要照合。"
+    }
+  },
+  "cost": {
+    "pdfPage": 1,
+    "basisJa": "R01の1台当たり概算。2層1.6 mm、基板見積は142 × 142 mm。リングは緑・鉛フリーHASL・片面Economic実装。上枠と水底は黒・ENIG 1 µin・未実装。",
+    "perUnitUsd": [
+      {
+        "lot": 5,
+        "parts": "0.98",
+        "assembly": "3.26",
+        "ringPcb": "3.08",
+        "assembledRing": "7.32",
+        "twoDecorativePcbs": "13.08",
+        "threeBoardsWithPcba": "20.40"
+      },
+      {
+        "lot": 20,
+        "parts": "0.82",
+        "assembly": "0.88",
+        "ringPcb": "2.29",
+        "assembledRing": "3.99",
+        "twoDecorativePcbs": "6.88",
+        "threeBoardsWithPcba": "10.87"
+      }
+    ],
+    "excludedJa": [
+      "電池ケース（別途190円）",
+      "電池",
+      "アクリル加工",
+      "筐体",
+      "ねじ",
+      "組立",
+      "送料・税",
+      "実装ロス、治具・面付け、露出金面積による加算"
+    ]
+  },
+  "verification": {
+    "pdfPages": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "state": "NOT RUN",
+    "pilotJa": "実装済みリングと実寸の彫刻円板を黒い仮の下板で比較し、上枠と水底の製作判断はその後に行う。",
+    "supplyV": [
+      6.4,
+      6.0,
+      5.6,
+      4.8
+    ],
+    "recordJa": [
+      "全電流",
+      "各枝の抵抗両端電圧"
+    ],
+    "litCounts": [
+      12,
+      6
+    ],
+    "opticsJa": "同じ円板、同じ露出、同じ室内照度で鯉の頭、鱗、尾の見え方とムラを比較する。6灯は1つおき。",
+    "alternativeOhms": [
+      22000,
+      47000
+    ],
+    "elapsedHours": [
+      0,
+      1,
+      8,
+      24,
+      50,
+      100
+    ],
+    "holdPointsJa": [
+      "PHの極性、適合、引き抜きと配線の曲げ",
+      "背面スイッチの可動域、電池ケースの公差、工具式ふたの保持と端子の絶縁",
+      "小口のすき間、光軸、板厚、締付力を受けるスペーサー、遮光",
+      "電池の誤飲防止と落下時のふたの保持、セルの同時交換",
+      "点灯電流、輝度、ムラ、電池の持続時間",
+      "部品の仕様、供給と実装条件、製造費の再確認"
+    ],
+    "measurements": []
+  },
+  "references": {
+    "boardQuote": {
+      "url": "https://cart.jlcpcb.com/quote",
+      "pdfPages": [
+        1
+      ]
+    },
+    "assemblyFees": {
+      "url": "https://jlcpcb.com/help/article/pcb-assembly-price",
+      "pdfPages": [
+        1
+      ]
+    },
+    "assemblyConditions": {
+      "url": "https://jlcpcb.com/capabilities/pcb-assembly-capabilities",
+      "pdfPages": [
+        1
+      ]
+    },
+    "surcharges": {
+      "url": "https://jlcpcb.com/help/article/in-what-cases-will-there-be-charged-extra",
+      "pdfPages": [
+        1
+      ]
+    },
+    "holder": {
+      "url": "https://akizukidenshi.com/catalog/g/g112666/",
+      "pdfPages": [
+        1,
+        4
+      ]
+    },
+    "holderDrawing": {
+      "url": "https://akizukidenshi.com/goodsaffix/CH01-2032-ASTH150MM.pdf",
+      "pdfPages": [
+        2,
+        3
+      ]
+    },
+    "jstPh": {
+      "url": "https://www.jst-mfg.com/product/pdf/eng/ePH.pdf",
+      "pdfPages": [
+        2,
+        3
+      ]
+    },
+    "ledDrawing": {
+      "url": "https://atta.szlcsc.com/upload/public/pdf/source/20250303/94B8A13B1E0B5D58340C3D63BB303A23.pdf",
+      "pdfPages": [
+        2,
+        3,
+        4
+      ]
+    },
+    "phSection": {
+      "url": "https://akizukidenshi.com/goodsaffix/ph.pdf",
+      "pdfPages": [
+        3
+      ]
+    },
+    "C5440667": {
+      "url": "https://jlcpcb.com/partdetail/XINGLIGHT-XL4008WWC/C5440667",
+      "pdfPages": [
+        4
+      ]
+    },
+    "C4216": {
+      "url": "https://jlcpcb.com/partdetail/C4216",
+      "pdfPages": [
+        4
+      ]
+    },
+    "C2128": {
+      "url": "https://jlcpcb.com/partdetail/2485-1N4148WS/C2128",
+      "pdfPages": [
+        4
+      ]
+    },
+    "C160352": {
+      "url": "https://jlcpcb.com/partdetail/B2B-PH-SM4-TB%28LF%29%28SN%29/C160352",
+      "pdfPages": [
+        4
+      ]
+    },
+    "cellExample": {
+      "url": "https://energy.panasonic.com/dam/master/pdf/jp/datasheet/lithium/CR2032_Datasheet_JP.pdf",
+      "pdfPages": [
+        4
+      ]
+    },
+    "baj": {
+      "url": "https://baj.or.jp/safety/primarybattery_light/safety01.html",
+      "pdfPages": [
+        4
+      ]
+    },
+    "caa": {
+      "url": "https://www.caa.go.jp/policies/policy/consumer_safety/child/project_001/mail/20210318/",
+      "pdfPages": [
+        4
+      ]
+    }
+  }
+}

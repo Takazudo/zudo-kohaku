@@ -1,0 +1,31 @@
+---
+title: "部品表と別手配品"
+description: "提案書 4 ページのリング 1 台分。実装予定は 4 品種 26 点。"
+sidebar_position: 4
+---
+
+## リングの片面実装
+
+[部品カタログ](/docs/components/catalog/)と照合するための R01 案です。発注番号から販売ページを開けます。区分と単価は 5 台時の参考値で、適合や在庫は未確認です。
+
+| 記号 | 型番 | 発注番号 | 区分 | 単価 (USD) |
+| --- | --- | --- | --- | ---: |
+| D1–D12 | XL-4008WWC | [C5440667](https://jlcpcb.com/partdetail/XINGLIGHT-XL4008WWC/C5440667) | Extended | 0.0623 |
+| R1–R12 | 0603WAF3302T5E | [C4216](https://jlcpcb.com/partdetail/C4216) | Basic | 0.0017 |
+| D13 | 1N4148WS | [C2128](https://jlcpcb.com/partdetail/2485-1N4148WS/C2128) | Basic | 0.0097 |
+| J1 | B2B-PH-SM4-TB(LF)(SN) | [C160352](https://jlcpcb.com/partdetail/B2B-PH-SM4-TB%28LF%29%28SN%29/C160352) | Extended | 0.2056 |
+
+## 掲載ブランドと用途
+
+- **D1–D12**（XINGLIGHT）は暖白色の側面発光LED。設計案では3000 K。
+- **R1–R12**（UNI-ROYAL(Uniroyal Elec)）は各LEDの電流制限抵抗。33 kΩ、±1%、0603。
+- **D13**（Jiangsu Changjing Electronics Technology Co., Ltd.）は入力の逆接続に備える直列ダイオード。SOD-323。
+- **J1**（JST）は電池ケース用の垂直型PHコネクター。2極、2 mmピッチ、SMT。
+
+[実装用 CSV を開く](/r01/kohaku-r01-bom.csv) · [費用の内訳](/docs/research/cost/)
+
+## リング実装に含めないもの
+
+- BT1 は COMF の [CH01-2032-ASTH150MM（秋月電子 112666）](https://akizukidenshi.com/catalog/g/g112666/) を 1 個。スイッチとプラグ付きリード線を含みます。
+- CELL は CR2032 一次電池を 2 個。メーカーと価格は未定です。[電池の仕様例](/docs/research/)は選定条件の参考です。
+- JP1 は基板上の銅箔で、調達部品には数えません。装飾基板、円板、筐体や締結部品は別に管理します。

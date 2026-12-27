@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "dependencies": {
+    "cf": "1.4.0",
+    "playwright-core": "1.60.0"
+  }
+}

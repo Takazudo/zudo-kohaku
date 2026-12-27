@@ -1,7 +1,29 @@
 ---
-title: "調査"
-description: "採用候補の比較と、追加の確認が必要な点を記録します。"
+title: "候補部品と調達調査"
+description: "同じ発注番号で追える範囲と、資料の条件が異なる箇所を切り分けます。"
 sidebar_position: 1
 ---
 
-部品ごとの出典は[部品](/docs/components/)で管理します。
+## 暖白色 LED の比較条件
+
+XINGLIGHT XL-4008WWC の資料には次の差があります。角度は配光角、電圧は順方向電圧です。
+
+| 資料 | 電流 | 角度 | 電圧 | 光の表記 |
+| --- | ---: | ---: | --- | --- |
+| [LCSC 掲載の 14 ページ版 p.3](https://atta.szlcsc.com/upload/public/pdf/source/20250303/94B8A13B1E0B5D58340C3D63BB303A23.pdf#page=3) | 20 mA | 120° | 2.8–3.4 V | 光度 2000–2600 mcd |
+| [X-ON 掲載の 18 ページ版 pp.3–4](https://xonstorage.z8.web.core.windows.net/pdf/xinglight_xl4008wwc_apr22_xonlink.pdf#page=3) | 30 mA | 90° | 2.9–3.3 V | 光束を lm で記載 |
+| [JLCPCB C5440667](https://jlcpcb.com/partdetail/XINGLIGHT-XL4008WWC/C5440667) | 20 mA | 120° | 2.9–3.3 V | 掲載光度 2.6 cd |
+
+光度と光束は単純比較できません。発注番号だけでは適用される版や納入ロットを確定できず、各行の値を組み合わせて仕様にすることもできません。
+
+6.4 V で全ての順方向降下をゼロと置いても、公称 33 kΩ の 1 枝は 6.4 ÷ 33 ≈ 0.194 mA。抵抗公差を除いた計算で 20 mA の 100 分の 1 未満です。[回路の仮定](/docs/architecture/overview/)と資料の試験条件の隔たりが大きいため、明るさは円板で比較します。
+
+## 電池ケースと相手側
+
+[秋月電子の販売情報](https://akizukidenshi.com/catalog/g/g112666/)と[ケース図面 p.1](https://akizukidenshi.com/goodsaffix/CH01-2032-ASTH150MM.pdf#page=1)を照合します。図面では JST PHR-2 とリード長 150 ± 5 mm を指定しています。[JST PH 図面](https://www.jst-mfg.com/product/pdf/eng/ePH.pdf)と[かん合断面資料](https://akizukidenshi.com/goodsaffix/ph.pdf)で向きを確認し、実物で端子の極性、抜き差し、線の曲げを確かめるまで保留します。
+
+## 電池と代替候補
+
+[Panasonic CR2032](https://energy.panasonic.com/ap/business/products/lithium/coin-cr-standard/models/CR2032) の例では公称容量 225 mAh、標準連続負荷 0.2 mA です。直列で加算するのは電圧で、容量は 2 倍になりません。標準負荷は許容最大値を表しません。想定全電流はこれより大きく、[放電特性資料](https://energy.panasonic.com/dam/master/pdf/jp/datasheet/lithium/CR2032_Datasheet_JP.pdf)だけで持続時間は決められません。
+
+[部品表](/docs/architecture/bom/)の代替品を検討する際は、抵抗なら値・許容差・外形、D13 なら極性と低電流時の電圧降下、LED なら発光面高さと配光を再確認します。同じ外形だけでは置換を承認しません。[製造費の再計算](/docs/research/cost/)も必要です。

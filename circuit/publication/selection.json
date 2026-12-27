@@ -1,13 +1,65 @@
 {
   "schema_version": 1,
-  "recordIds": [],
-  "sourceIds": [],
-  "linkableSourceIds": [],
-  "documentSelections": [],
+  "recordIds": [
+    "rec-r01-xl-4008wwc",
+    "rec-r01-0603waf3302t5e",
+    "rec-r01-1n4148ws-c2128",
+    "rec-r01-b2b-ph-sm4-tb-lf-sn"
+  ],
+  "sourceIds": [
+    "src-led-xinglight",
+    "src-led-outline",
+    "src-led-r01-sheet",
+    "src-led-xon",
+    "src-led-jlc",
+    "src-resistor-uniroyal",
+    "src-resistor-jlc",
+    "src-diode-jscj",
+    "src-diode-vf",
+    "src-diode-jlc",
+    "src-ph-jst",
+    "src-ph-holder",
+    "src-ph-jlc"
+  ],
+  "linkableSourceIds": [
+    "src-led-xinglight",
+    "src-led-r01-sheet",
+    "src-led-xon",
+    "src-led-jlc",
+    "src-resistor-uniroyal",
+    "src-resistor-jlc",
+    "src-diode-jscj",
+    "src-diode-jlc",
+    "src-ph-jst",
+    "src-ph-holder",
+    "src-ph-jlc"
+  ],
+  "documentSelections": [
+    {
+      "recordId": "rec-r01-xl-4008wwc",
+      "sourceId": "src-led-xinglight",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-r01-0603waf3302t5e",
+      "sourceId": "src-resistor-uniroyal",
+      "documentKind": "specification"
+    },
+    {
+      "recordId": "rec-r01-1n4148ws-c2128",
+      "sourceId": "src-diode-jscj",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "sourceId": "src-ph-jst",
+      "documentKind": "specification"
+    }
+  ],
   "expect": {
-    "records": 0,
-    "sources": 0,
-    "integrationRules": 0,
+    "records": 4,
+    "sources": 13,
+    "integrationRules": 2,
     "packages": 0
   }
 }

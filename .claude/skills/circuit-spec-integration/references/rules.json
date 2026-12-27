@@ -1,4 +1,134 @@
 {
   "schema_version": 1,
-  "rules": []
+  "rules": [
+    {
+      "rule_id": "rule-r01-light",
+      "domain": "LED枝電流と見え方",
+      "record_ids": [
+        "rec-r01-xl-4008wwc",
+        "rec-r01-0603waf3302t5e",
+        "rec-r01-1n4148ws-c2128"
+      ],
+      "fact_ids": [
+        "fact-led-test-current",
+        "fact-led-r01",
+        "fact-led-xon",
+        "fact-resistor-ohms",
+        "fact-resistor-tolerance",
+        "fact-diode-vf-max",
+        "fact-led-pilot",
+        "fact-resistor-pilot",
+        "fact-diode-pilot"
+      ],
+      "conditions": "R01の12並列枝は1枝にLEDと33 kΩを各1個。JP1で偶数側の6枝を切り離す比較案。D13には枝電流の合計が流れる。",
+      "verdict": "NEEDS BENCH",
+      "refusal": "20 mAでの仕様を外挿しない。黒い仮板に同じ彫刻円板を載せ、露出・室内照度を固定して12灯と6灯を比較するまで、見え方は未判定。",
+      "conditioned_calculations": [
+        {
+          "calculation_id": "calc-r01-branch",
+          "fact_ids": [
+            "fact-resistor-ohms"
+          ],
+          "expression": "supply_v * 1000 / fact_resistor_ohms",
+          "result_key": "branch_mA",
+          "conditions": "試験予定の最高電圧6.4 V。LEDとD13の電圧降下をゼロとした公称抵抗での比較用上限。抵抗公差を含まない。",
+          "results": [
+            {
+              "supply_v": 6.4,
+              "branch_mA": 0.19393939393939394
+            }
+          ]
+        },
+        {
+          "calculation_id": "calc-r01-ratio",
+          "fact_ids": [
+            "fact-led-test-current",
+            "fact-resistor-ohms"
+          ],
+          "expression": "fact_led_test_current * fact_resistor_ohms / (1000 * supply_v)",
+          "result_key": "current_ratio",
+          "conditions": "メーカー表の試験電流を、電圧降下ゼロ・抵抗公差なしの枝電流で割った比。明るさの比ではない。",
+          "results": [
+            {
+              "supply_v": 6.4,
+              "current_ratio": 103.125
+            }
+          ]
+        }
+      ],
+      "evidence_chain": [
+        {
+          "stage": "official-source",
+          "status": "MIXED",
+          "fact_ids": [
+            "fact-led-test-current",
+            "fact-resistor-ohms",
+            "fact-diode-vf-max",
+            "fact-led-r01",
+            "fact-led-xon"
+          ]
+        },
+        {
+          "stage": "conditioned-requirement",
+          "status": "OPEN",
+          "fact_ids": []
+        },
+        {
+          "stage": "generated-netlist",
+          "status": "OPEN",
+          "fact_ids": []
+        },
+        {
+          "stage": "symbol-footprint",
+          "status": "OPEN",
+          "fact_ids": []
+        },
+        {
+          "stage": "pcb-orientation",
+          "status": "OPEN",
+          "fact_ids": []
+        },
+        {
+          "stage": "bom-cpl",
+          "status": "OPEN",
+          "fact_ids": []
+        },
+        {
+          "stage": "as-built",
+          "status": "OPEN",
+          "fact_ids": []
+        },
+        {
+          "stage": "programmed",
+          "status": "OPEN",
+          "fact_ids": []
+        },
+        {
+          "stage": "bench",
+          "status": "OPEN",
+          "fact_ids": []
+        }
+      ]
+    },
+    {
+      "rule_id": "rule-r01-input",
+      "domain": "電池ケースからの給電",
+      "record_ids": [
+        "rec-r01-b2b-ph-sm4-tb-lf-sn",
+        "rec-r01-1n4148ws-c2128"
+      ],
+      "fact_ids": [
+        "fact-ph-pitch",
+        "fact-ph-mating",
+        "fact-ph-cad",
+        "fact-diode-stripe",
+        "fact-diode-cad",
+        "fact-diode-pilot"
+      ],
+      "conditions": "別手配のBT1からJ1、D13を経て各枝に給電する案。2極コネクターの極性とダイオードの向きを個別に照合する。",
+      "verdict": "NEEDS BENCH",
+      "refusal": "配線、かん合、実装方向、導通を無通電で確認するまで接続しない。直列ダイオードはセル単体の逆挿入や過放電を防げない。",
+      "conditioned_calculations": []
+    }
+  ]
 }

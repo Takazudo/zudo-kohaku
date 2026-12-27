@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-ph",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "symbol": "未作成（R01）",
+      "footprint": "JST_PH_B2B-PH-SM4-TB_1x02_P2.00mm_Vertical",
+      "pins": [
+        {
+          "symbol_pin": "未割当（接点1）",
+          "footprint_pad": "未照合（接点1）",
+          "name": "接点1",
+          "function": "部品側のみ。JST図のCircuit No.1。極性未確認"
+        },
+        {
+          "symbol_pin": "未割当（もう一方の接点）",
+          "footprint_pad": "未照合（もう一方の接点）",
+          "name": "もう一方の接点",
+          "function": "部品側のみ。2極品の残る接点。極性未確認"
+        }
+      ],
+      "reviewed_by": "未レビュー。部品の端子説明のみ。基板のピン対応なし。"
+    }
+  ]
+}

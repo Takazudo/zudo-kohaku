@@ -14,10 +14,11 @@
     "circuit:check": "zudo-circuit-doc validate",
     "circuit:generate": "zudo-circuit-doc generate",
     "circuit:doctor": "zudo-circuit-doc doctor",
-    "check:site": "zudo-circuit-doc check-built && zudo-circuit-doc scan && pnpm --dir doc check:links -- --strict-anchors --strict-broken",
+    "check:site": "zudo-circuit-doc check-built && zudo-circuit-doc scan && pnpm --dir doc check:links -- --strict-anchors --strict-broken && pnpm check:components",
+    "check:components": "python3 -B circuit/checks/r01_components.py --built && python3 -B circuit/checks/test_r01_components.py",
     "previews:generate": "zudo-circuit-doc footprints generate"
   },
   "devDependencies": {
-    "@takazudo/zudo-circuit-doc": "0.6.0"
+    "@takazudo/zudo-circuit-doc": "0.7.1"
   }
 }

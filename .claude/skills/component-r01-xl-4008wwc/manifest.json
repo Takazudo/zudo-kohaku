@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "skill": "component-r01-xl-4008wwc",
+  "records": [
+    {
+      "record_id": "rec-r01-xl-4008wwc",
+      "line_id": "line-r01-xl-4008wwc",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "XL-4008WWC",
+      "manufacturer": "XINGLIGHT",
+      "lcsc": "C5440667",
+      "package": "SMD,4x1.4mm",
+      "source_ids": [
+        "src-led-xinglight",
+        "src-led-outline",
+        "src-led-r01-sheet",
+        "src-led-xon",
+        "src-led-jlc"
+      ],
+      "fact_ids": [
+        "fact-led-manufacturer",
+        "fact-led-if-max",
+        "fact-led-test-current",
+        "fact-led-temperature",
+        "fact-led-vf",
+        "fact-led-angle",
+        "fact-led-flux",
+        "fact-led-drawing",
+        "fact-led-r01",
+        "fact-led-xon",
+        "fact-led-order",
+        "fact-led-cad",
+        "fact-led-pilot"
+      ],
+      "interaction_ids": [
+        "int-led-pilot"
+      ],
+      "open_domains": [
+        "版と選別区分",
+        "CAD照合",
+        "微小電流での発光"
+      ]
+    }
+  ]
+}

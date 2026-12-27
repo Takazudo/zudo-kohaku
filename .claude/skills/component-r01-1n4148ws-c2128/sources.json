@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-diode-jscj",
+      "record_id": "rec-r01-1n4148ws-c2128",
+      "document_title": "BAV16WS/1N4148WS Fast Switching Diode",
+      "document_number": "BAV16WS/1N4148WS",
+      "revision": "Rev. 2.0",
+      "document_date": "発行日記載なし",
+      "authoritative_url": "https://www.jscj-elec.com/gallery/file/BAV16WS%201N4148WS%20SOD-323%20V2.0.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-26",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "9edbe1bd5019e7cb24cb15b5f0eddcfb3fa4bab810d82793fc2e4a5a65d32e3b",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "1",
+      "locator": "p.1 Title block and MARKING figure, 1N4148WS column",
+      "evidence_extract": "Jiangsu Changjing、SOD-323。1N4148WSの表示はT4、帯がカソード。隣のT6はBAV16WS。"
+    },
+    {
+      "source_id": "src-diode-vf",
+      "record_id": "rec-r01-1n4148ws-c2128",
+      "document_title": "BAV16WS/1N4148WS Fast Switching Diode",
+      "document_number": "BAV16WS/1N4148WS",
+      "revision": "Rev. 2.0",
+      "document_date": "発行日記載なし",
+      "authoritative_url": "https://www.jscj-elec.com/gallery/file/BAV16WS%201N4148WS%20SOD-323%20V2.0.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-26",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "9edbe1bd5019e7cb24cb15b5f0eddcfb3fa4bab810d82793fc2e4a5a65d32e3b",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 1,
+      "printed_page_label": "2",
+      "locator": "p.2 Electrical Ratings table, Forward voltage row VF1",
+      "evidence_extract": "Ta = 25 ℃、IF = 1 mA時のVF上限は0.715 V。"
+    },
+    {
+      "source_id": "src-diode-jlc",
+      "record_id": "rec-r01-1n4148ws-c2128",
+      "document_title": "1N4148WS | JLCPCB",
+      "document_number": "C2128",
+      "revision": "随時更新",
+      "document_date": "日付なし",
+      "authoritative_url": "https://jlcpcb.com/partdetail/2485-1N4148WS/C2128",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-26",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "04e6a2ab96109ba3393bd8fef357057eda8e484eee58c2ba80420f6cc06378c1",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "HTML（ページ番号なし）",
+      "locator": "Attributes table, Manufacturer, MFR.Part #, JLCPCB Part # and Package rows",
+      "evidence_extract": "Jiangsu Changjing Electronics Technology Co., Ltd. / 1N4148WS / C2128 / SOD-323。発注識別のみ。",
+      "refresh_policy": "VOLATILE-HTML",
+      "refresh_note": "Rendered listing is not deterministic. Recheck the four identity fields before changing the snapshot hash.",
+      "identity_extract_sha256": "a016f2445a75a4864df5084d846d2b922723f6156f0282ac1334bb216f950e92"
+    }
+  ]
+}

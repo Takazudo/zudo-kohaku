@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "skill": "component-r01-1n4148ws-c2128",
+  "records": [
+    {
+      "record_id": "rec-r01-1n4148ws-c2128",
+      "line_id": "line-r01-1n4148ws-c2128",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "1N4148WS",
+      "manufacturer": "Jiangsu Changjing Electronics Technology Co., Ltd.",
+      "lcsc": "C2128",
+      "package": "SOD-323",
+      "source_ids": [
+        "src-diode-jscj",
+        "src-diode-vf",
+        "src-diode-jlc"
+      ],
+      "fact_ids": [
+        "fact-diode-manufacturer",
+        "fact-diode-stripe",
+        "fact-diode-vf-max",
+        "fact-diode-order",
+        "fact-diode-cad",
+        "fact-diode-pilot"
+      ],
+      "interaction_ids": [
+        "int-diode-pilot"
+      ],
+      "open_domains": [
+        "CAD照合",
+        "入力電圧降下"
+      ]
+    }
+  ]
+}

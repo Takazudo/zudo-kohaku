@@ -1,5 +1,22 @@
 {
   "schema_version": 1,
   "contract": "For each line, the validator constructs literal positive queries for exact MPN, exact LCSC, manufacturer plus MPN, and function plus MPN; every query must resolve directly and uniquely. The negative query must resolve no line.",
-  "cases": []
+  "cases": [
+    {
+      "line_id": "line-r01-xl-4008wwc",
+      "negative": "XL-4008W"
+    },
+    {
+      "line_id": "line-r01-0603waf3302t5e",
+      "negative": "0603WAF3301T5E"
+    },
+    {
+      "line_id": "line-r01-1n4148ws-c2128",
+      "negative": "1N4148W"
+    },
+    {
+      "line_id": "line-r01-b2b-ph-sm4-tb-lf-sn",
+      "negative": "B2B-PH-SM4-TB"
+    }
+  ]
 }

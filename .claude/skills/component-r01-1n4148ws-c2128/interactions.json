@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-diode-pilot",
+      "record_ids": [
+        "rec-r01-1n4148ws-c2128"
+      ],
+      "fact_ids": [
+        "fact-diode-pilot"
+      ],
+      "conditions": "全電流とD13の順電圧を同時に測る。セル単体の逆挿入や過放電は保護対象外。",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

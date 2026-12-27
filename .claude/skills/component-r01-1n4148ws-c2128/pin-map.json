@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-diode",
+      "record_id": "rec-r01-1n4148ws-c2128",
+      "symbol": "未作成（R01）",
+      "footprint": "D_SOD-323",
+      "pins": [
+        {
+          "symbol_pin": "未割当（アノード）",
+          "footprint_pad": "未照合（アノード）",
+          "name": "アノード",
+          "function": "部品側のみ。帯の反対側"
+        },
+        {
+          "symbol_pin": "未割当（カソード）",
+          "footprint_pad": "未照合（カソード）",
+          "name": "カソード",
+          "function": "部品側のみ。帯のある側"
+        }
+      ],
+      "reviewed_by": "未レビュー。部品の端子説明のみ。基板のピン対応なし。"
+    }
+  ]
+}

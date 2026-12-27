@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-diode-spec",
+      "record_id": "rec-r01-1n4148ws-c2128",
+      "domain": "表示と順電圧",
+      "status": "COVERED",
+      "reason": "帯の向きと指定電流での上限を確認。",
+      "fact_ids": [
+        "fact-diode-manufacturer",
+        "fact-diode-stripe",
+        "fact-diode-vf-max"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-diode-order",
+      "record_id": "rec-r01-1n4148ws-c2128",
+      "domain": "発注コード",
+      "status": "COVERED",
+      "reason": "販売ページで発注識別の4項目を確認。",
+      "fact_ids": [
+        "fact-diode-order"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-diode-cad",
+      "record_id": "rec-r01-1n4148ws-c2128",
+      "domain": "CAD照合",
+      "status": "OPEN",
+      "reason": "シンボル、パッド番号、ネット、配置データを照合できない。",
+      "fact_ids": [
+        "fact-diode-cad"
+      ],
+      "blocking_fact_ids": [
+        "fact-diode-cad"
+      ]
+    },
+    {
+      "coverage_id": "cov-diode-pilot",
+      "record_id": "rec-r01-1n4148ws-c2128",
+      "domain": "入力電圧降下",
+      "status": "OPEN",
+      "reason": "全電流とD13の順電圧を同時に測る。セル単体の逆挿入や過放電は保護対象外。",
+      "fact_ids": [
+        "fact-diode-pilot"
+      ],
+      "blocking_fact_ids": [
+        "fact-diode-pilot"
+      ]
+    }
+  ]
+}

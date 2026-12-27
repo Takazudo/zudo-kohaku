@@ -9,4 +9,128 @@ Generated from the component evidence records — edit the records, not this pag
 
 Every component record this project publishes, in the order the bill of materials lists them, with each subordinate record directly after the part it belongs to. The identity, placement and state columns are projected from stored evidence; the record pages behind them carry the facts, sources and coverage themselves.
 
-No component record is published yet. Add the first exact component with Workflow B in `circuit/WORKFLOW.md`, then select it in `circuit/publication/selection.json`.
+## How to read this catalog
+
+Four columns describe state. None of them is a grade, and there is deliberately no column combining them — a part is not summarised into a verdict here or anywhere else in this section.
+
+- **Declared fit** — The inventory marks parts as fitted, do-not-populate or hand-fit. Placements declared in the manual inventory remain unverified against the schematic and the assembled board.
+- **Identity** — Whether the exact orderable part has been confirmed. Unresolved does not mean the wrong part is fitted; it means the confirmation is not on record, so a same-name part from another vendor may not be substituted on the strength of it.
+- **Sources** — Whether any document backing this line could be retrieved. A line whose sources are unavailable still publishes, so the gap stays visible rather than absent.
+- **Open domains** — How many of the record's published coverage domains are unresolved, out of how many were published at all. The denominator is the point: no open domains out of none published means nothing was checked, not that everything passed.
+
+## Parts at a glance
+
+<EvidenceAnchor id="catalog-index" />
+
+<EvidenceTable label="parts-index">
+  | Part                                                                                                                          | Record                        | Function                                   | Declared fit | Identity   | Sources   | Open domains |
+  | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------ | ------------ | ---------- | --------- | ------------ |
+  | <EvidenceAnchor id="rec-r01-xl-4008wwc" />[XL-4008WWC](/docs/components/records/r01-xl-4008wwc/)                              | `rec-r01-xl-4008wwc`          | R01 実装予定。暖白色の側面発光LED。設計案では3000 K。          | Fitted       | VERIFIED   | AVAILABLE | 3 of 5       |
+  | <EvidenceAnchor id="rec-r01-0603waf3302t5e" />[0603WAF3302T5E](/docs/components/records/r01-0603waf3302t5e/)                  | `rec-r01-0603waf3302t5e`      | R01 実装予定。各LEDの電流制限抵抗。33 kΩ、±1%、0603。       | Fitted       | UNRESOLVED | AVAILABLE | 3 of 5       |
+  | <EvidenceAnchor id="rec-r01-1n4148ws-c2128" />[1N4148WS](/docs/components/records/r01-1n4148ws-c2128/)                        | `rec-r01-1n4148ws-c2128`      | R01 実装予定。入力の逆接続に備える直列ダイオード。SOD-323。        | Fitted       | VERIFIED   | AVAILABLE | 2 of 4       |
+  | <EvidenceAnchor id="rec-r01-b2b-ph-sm4-tb-lf-sn" />[B2B-PH-SM4-TB(LF)(SN)](/docs/components/records/r01-b2b-ph-sm4-tb-lf-sn/) | `rec-r01-b2b-ph-sm4-tb-lf-sn` | R01 実装予定。電池ケース用の垂直型PHコネクター。2極、2 mmピッチ、SMT。 | Fitted       | VERIFIED   | AVAILABLE | 2 of 4       |
+</EvidenceTable>
+
+## Part entries
+
+One entry per record, carrying the orderable identity and every board placement. Each entry links to its record page, where the evidence itself is published.
+
+### XL-4008WWC
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-r01-xl-4008wwc`                  |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | XINGLIGHT                             |
+| Function       | R01 実装予定。暖白色の側面発光LED。設計案では3000 K。     |
+| Orderable ID   | `C5440667`                            |
+| Package        | `SMD,4x1.4mm`                         |
+| Inventory line | `line-r01-xl-4008wwc`                 |
+| Owner skill    | `component-r01-xl-4008wwc`            |
+
+**Placements:** LEDリング D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12
+
+**Declared fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 3 open of 5 published
+
+[XL-4008WWC record details](/docs/components/records/r01-xl-4008wwc/) — Stored in the `component-r01-xl-4008wwc` evidence bundle. Agent-resource links are disabled for this project.
+
+### 0603WAF3302T5E
+
+| Field          | Recorded value                        |
+| -------------- | ------------------------------------- |
+| Record ID      | `rec-r01-0603waf3302t5e`              |
+| Kind           | standalone — audited in its own right |
+| Manufacturer   | UNI-ROYAL(Uniroyal Elec)              |
+| Function       | R01 実装予定。各LEDの電流制限抵抗。33 kΩ、±1%、0603。  |
+| Orderable ID   | `C4216`                               |
+| Package        | `0603`                                |
+| Inventory line | `line-r01-0603waf3302t5e`             |
+| Owner skill    | `component-r01-0603waf3302t5e`        |
+
+**Placements:** LEDリング R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12
+
+**Declared fit:** Fitted
+
+**Identity state:** UNRESOLVED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 3 open of 5 published
+
+[0603WAF3302T5E record details](/docs/components/records/r01-0603waf3302t5e/) — Stored in the `component-r01-0603waf3302t5e` evidence bundle. Agent-resource links are disabled for this project.
+
+### 1N4148WS
+
+| Field          | Recorded value                                     |
+| -------------- | -------------------------------------------------- |
+| Record ID      | `rec-r01-1n4148ws-c2128`                           |
+| Kind           | standalone — audited in its own right              |
+| Manufacturer   | Jiangsu Changjing Electronics Technology Co., Ltd. |
+| Function       | R01 実装予定。入力の逆接続に備える直列ダイオード。SOD-323。                |
+| Orderable ID   | `C2128`                                            |
+| Package        | `SOD-323`                                          |
+| Inventory line | `line-r01-1n4148ws-c2128`                          |
+| Owner skill    | `component-r01-1n4148ws-c2128`                     |
+
+**Placements:** LEDリング D13
+
+**Declared fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 2 open of 4 published
+
+[1N4148WS record details](/docs/components/records/r01-1n4148ws-c2128/) — Stored in the `component-r01-1n4148ws-c2128` evidence bundle. Agent-resource links are disabled for this project.
+
+### B2B-PH-SM4-TB(LF)(SN)
+
+| Field          | Recorded value                             |
+| -------------- | ------------------------------------------ |
+| Record ID      | `rec-r01-b2b-ph-sm4-tb-lf-sn`              |
+| Kind           | standalone — audited in its own right      |
+| Manufacturer   | JST                                        |
+| Function       | R01 実装予定。電池ケース用の垂直型PHコネクター。2極、2 mmピッチ、SMT。 |
+| Orderable ID   | `C160352`                                  |
+| Package        | `SMD,P=2mm`                                |
+| Inventory line | `line-r01-b2b-ph-sm4-tb-lf-sn`             |
+| Owner skill    | `component-r01-b2b-ph-sm4-tb-lf-sn`        |
+
+**Placements:** LEDリング J1
+
+**Declared fit:** Fitted
+
+**Identity state:** VERIFIED
+
+**Source state:** AVAILABLE
+
+**Open coverage domains:** 2 open of 4 published
+
+[B2B-PH-SM4-TB(LF)(SN) record details](/docs/components/records/r01-b2b-ph-sm4-tb-lf-sn/) — Stored in the `component-r01-b2b-ph-sm4-tb-lf-sn` evidence bundle. Agent-resource links are disabled for this project.

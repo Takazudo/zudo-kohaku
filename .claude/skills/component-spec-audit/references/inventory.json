@@ -2,10 +2,179 @@
   "schema_version": 1,
   "generator_specs": [],
   "assertions": {
-    "orderable_lines": 0,
-    "fitted_lines": 0,
-    "dnp_or_hand_fit_lines": 0
+    "orderable_lines": 4,
+    "fitted_lines": 4,
+    "dnp_or_hand_fit_lines": 0,
+    "fitted_placements": 26,
+    "dnp_placements": 0
   },
-  "exclusions": [],
-  "lines": []
+  "exclusions": [
+    {
+      "board": "LEDリング",
+      "refdes": "JP1",
+      "reason": "通常導通の銅箔。偶数側6灯を切り離すための基板パターン。"
+    }
+  ],
+  "lines": [
+    {
+      "line_id": "line-r01-xl-4008wwc",
+      "mpn": "XL-4008WWC",
+      "manufacturer": "XINGLIGHT",
+      "lcsc": "C5440667",
+      "package": "SMD,4x1.4mm",
+      "dnp": false,
+      "owner_skill": "component-r01-xl-4008wwc",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "R01 実装予定。暖白色の側面発光LED。設計案では3000 K。",
+      "placements": [
+        {
+          "board": "LEDリング",
+          "refdes": "D1"
+        },
+        {
+          "board": "LEDリング",
+          "refdes": "D2"
+        },
+        {
+          "board": "LEDリング",
+          "refdes": "D3"
+        },
+        {
+          "board": "LEDリング",
+          "refdes": "D4"
+        },
+        {
+          "board": "LEDリング",
+          "refdes": "D5"
+        },
+        {
+          "board": "LEDリング",
+          "refdes": "D6"
+        },
+        {
+          "board": "LEDリング",
+          "refdes": "D7"
+        },
+        {
+          "board": "LEDリング",
+          "refdes": "D8"
+        },
+        {
+          "board": "LEDリング",
+          "refdes": "D9"
+        },
+        {
+          "board": "LEDリング",
+          "refdes": "D10"
+        },
+        {
+          "board": "LEDリング",
+          "refdes": "D11"
+        },
+        {
+          "board": "LEDリング",
+          "refdes": "D12"
+        }
+      ]
+    },
+    {
+      "line_id": "line-r01-0603waf3302t5e",
+      "mpn": "0603WAF3302T5E",
+      "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+      "lcsc": "C4216",
+      "package": "0603",
+      "dnp": false,
+      "owner_skill": "component-r01-0603waf3302t5e",
+      "identity_state": "UNRESOLVED",
+      "source_state": "AVAILABLE",
+      "function": "R01 実装予定。各LEDの電流制限抵抗。33 kΩ、±1%、0603。",
+      "placements": [
+        {
+          "board": "LEDリング",
+          "refdes": "R1"
+        },
+        {
+          "board": "LEDリング",
+          "refdes": "R2"
+        },
+        {
+          "board": "LEDリング",
+          "refdes": "R3"
+        },
+        {
+          "board": "LEDリング",
+          "refdes": "R4"
+        },
+        {
+          "board": "LEDリング",
+          "refdes": "R5"
+        },
+        {
+          "board": "LEDリング",
+          "refdes": "R6"
+        },
+        {
+          "board": "LEDリング",
+          "refdes": "R7"
+        },
+        {
+          "board": "LEDリング",
+          "refdes": "R8"
+        },
+        {
+          "board": "LEDリング",
+          "refdes": "R9"
+        },
+        {
+          "board": "LEDリング",
+          "refdes": "R10"
+        },
+        {
+          "board": "LEDリング",
+          "refdes": "R11"
+        },
+        {
+          "board": "LEDリング",
+          "refdes": "R12"
+        }
+      ]
+    },
+    {
+      "line_id": "line-r01-1n4148ws-c2128",
+      "mpn": "1N4148WS",
+      "manufacturer": "Jiangsu Changjing Electronics Technology Co., Ltd.",
+      "lcsc": "C2128",
+      "package": "SOD-323",
+      "dnp": false,
+      "owner_skill": "component-r01-1n4148ws-c2128",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "R01 実装予定。入力の逆接続に備える直列ダイオード。SOD-323。",
+      "placements": [
+        {
+          "board": "LEDリング",
+          "refdes": "D13"
+        }
+      ]
+    },
+    {
+      "line_id": "line-r01-b2b-ph-sm4-tb-lf-sn",
+      "mpn": "B2B-PH-SM4-TB(LF)(SN)",
+      "manufacturer": "JST",
+      "lcsc": "C160352",
+      "package": "SMD,P=2mm",
+      "dnp": false,
+      "owner_skill": "component-r01-b2b-ph-sm4-tb-lf-sn",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "R01 実装予定。電池ケース用の垂直型PHコネクター。2極、2 mmピッチ、SMT。",
+      "placements": [
+        {
+          "board": "LEDリング",
+          "refdes": "J1"
+        }
+      ]
+    }
+  ]
 }

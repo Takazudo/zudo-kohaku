@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-resistor-manufacturer",
+      "record_id": "rec-r01-0603waf3302t5e",
+      "source_id": "src-resistor-uniroyal",
+      "class": "PROJECT_STATE",
+      "value": "UNI-ROYAL(Uniroyal Elec)",
+      "unit": "NONE",
+      "conditions": "メーカー資料はUNI-ROYAL表記。販売元の括弧内の別名まで同じ表記では確認できない。",
+      "locator": "Sections 1–3, 14-code system, WA, F, resistance and T5E rows",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-resistor-ohms",
+      "record_id": "rec-r01-0603waf3302t5e",
+      "source_id": "src-resistor-uniroyal",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": 33000,
+      "unit": "Ω",
+      "conditions": "0603 WA F 3302 T5Eの公称抵抗値。330 × 10² Ω。",
+      "locator": "Sections 1–3, 14-code system, WA, F, resistance and T5E rows",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-resistor-tolerance",
+      "record_id": "rec-r01-0603waf3302t5e",
+      "source_id": "src-resistor-uniroyal",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": 1,
+      "unit": "%",
+      "conditions": "Fの許容差。公称値に対する±の幅。",
+      "locator": "Sections 1–3, 14-code system, WA, F, resistance and T5E rows",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-resistor-order",
+      "record_id": "rec-r01-0603waf3302t5e",
+      "source_id": "src-resistor-jlc",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C4216",
+        "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+        "mpn": "0603WAF3302T5E",
+        "variant": "0603"
+      },
+      "unit": "NONE",
+      "conditions": "R01の発注識別に限定。仕様、供給、実装、適合の裏付けには使わない。",
+      "locator": "Attributes table, Manufacturer, MFR.Part #, JLCPCB Part # and Package rows",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-resistor-cad",
+      "record_id": "rec-r01-0603waf3302t5e",
+      "source_id": "src-resistor-uniroyal",
+      "class": "PROJECT_STATE",
+      "value": "回路図・パッド・実装方向の対応は未確認。",
+      "unit": "NONE",
+      "conditions": "R01部品表のフットプリント名のみ。参照資料は部品側の情報で、基板への対応は未確認。",
+      "locator": "Sections 1–3, 14-code system, WA, F, resistance and T5E rows",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": "",
+      "project_state_source": "R01 / project/r01/r01.json / verification.state, verification.holdPointsJa, parts.byLcsc"
+    },
+    {
+      "fact_id": "fact-resistor-pilot",
+      "record_id": "rec-r01-0603waf3302t5e",
+      "source_id": "src-resistor-uniroyal",
+      "class": "PROJECT_STATE",
+      "value": "各抵抗の実測値と両端電圧を取り、各枝の電流を求める。",
+      "unit": "NONE",
+      "conditions": "R01の試作計画。参照資料の条件と実際の使用条件を区別する。測定記録なし。",
+      "locator": "Sections 1–3, 14-code system, WA, F, resistance and T5E rows",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": "",
+      "project_state_source": "R01 / project/r01/r01.json / verification.state, verification.holdPointsJa, parts.byLcsc"
+    }
+  ]
+}

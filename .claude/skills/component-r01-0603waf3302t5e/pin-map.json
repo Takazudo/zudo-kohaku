@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-resistor",
+      "record_id": "rec-r01-0603waf3302t5e",
+      "symbol": "未作成（R01）",
+      "footprint": "R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "未割当（一端）",
+          "footprint_pad": "未照合（一端）",
+          "name": "一端",
+          "function": "部品側のみ。無極性。番号なし"
+        },
+        {
+          "symbol_pin": "未割当（他端）",
+          "footprint_pad": "未照合（他端）",
+          "name": "他端",
+          "function": "部品側のみ。無極性。番号なし"
+        }
+      ],
+      "reviewed_by": "未レビュー。部品の端子説明のみ。基板のピン対応なし。"
+    }
+  ]
+}

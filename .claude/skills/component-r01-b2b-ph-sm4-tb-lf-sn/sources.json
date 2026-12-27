@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "src-ph-jst",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "document_title": "PH Connector, 2.0 mm pitch",
+      "document_number": "PH",
+      "revision": "版記載なし",
+      "document_date": "発行日記載なし",
+      "authoritative_url": "https://www.jst.com/wp-content/uploads/2021/09/ePH.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-26",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "1ad260cebec5780216c7ae52c1b4740f2ccb662eab974e98593a0bb82759c89e",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 2,
+      "printed_page_label": "3",
+      "locator": "p.3 Header (SMT type), Top entry figure, 2 circuits row and RoHS2 label note",
+      "evidence_extract": "JST。上向き2極のB2B-PH-SM4-TBはA = 2.0 mm、B = 7.95 mm。ラベルに(LF)(SN)を表示。"
+    },
+    {
+      "source_id": "src-ph-holder",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "document_title": "Battery Holder CH01-2032-ASTH150MM",
+      "document_number": "CH01ASTH-0917A",
+      "revision": "版記載なし",
+      "document_date": "2017-09-27",
+      "authoritative_url": "https://akizukidenshi.com/goodsaffix/CH01-2032-ASTH150MM.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-26",
+      "authority_class": "MANUFACTURER_MIRROR",
+      "sha256": "1a10024efa3cfe2bf2c33d5053516f6dcbc6ff318ec5b9494b40146fee145858",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "ページ番号なし（1枚）",
+      "locator": "Title block, specification rows 2, 5 and wire dimension figure",
+      "evidence_extract": "COMFの図面。赤・黒のリード線150 ±5 mm、PHR-2ハウジング。実物の極性や適合は未確認。"
+    },
+    {
+      "source_id": "src-ph-jlc",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "document_title": "B2B-PH-SM4-TB(LF)(SN) | JLCPCB",
+      "document_number": "C160352",
+      "revision": "随時更新",
+      "document_date": "日付なし",
+      "authoritative_url": "https://jlcpcb.com/partdetail/B2B-PH-SM4-TB%28LF%29%28SN%29/C160352",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-26",
+      "authority_class": "DISTRIBUTOR_IDENTITY",
+      "sha256": "499bea9d050f26406287f82771f4d8f1bdc04bd77bfdbc080ec52ef4435a4b6d",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "HTML（ページ番号なし）",
+      "locator": "Attributes table, Manufacturer, MFR.Part #, JLCPCB Part # and Package rows",
+      "evidence_extract": "JST / B2B-PH-SM4-TB(LF)(SN) / C160352 / SMD,P=2mm。発注識別のみ。",
+      "refresh_policy": "VOLATILE-HTML",
+      "refresh_note": "Rendered listing is not deterministic. Recheck the four identity fields before changing the snapshot hash.",
+      "identity_extract_sha256": "bc409e98d49995b49fb52621c6eb3580b1e88a996a0c6175852450fa0ba55ad7"
+    }
+  ]
+}

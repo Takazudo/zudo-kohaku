@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-ph-pilot",
+      "record_ids": [
+        "rec-r01-b2b-ph-sm4-tb-lf-sn"
+      ],
+      "fact_ids": [
+        "fact-ph-pilot"
+      ],
+      "conditions": "無通電でBT1の極性・かん合・固定脚・底面からの着脱と線の曲げを確認する。",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-resistor-name",
+      "record_id": "rec-r01-0603waf3302t5e",
+      "domain": "メーカー別名",
+      "status": "OPEN",
+      "reason": "販売元の表記は発注用にそのまま保持。",
+      "fact_ids": [
+        "fact-resistor-manufacturer"
+      ],
+      "blocking_fact_ids": [
+        "fact-resistor-manufacturer"
+      ]
+    },
+    {
+      "coverage_id": "cov-resistor-spec",
+      "record_id": "rec-r01-0603waf3302t5e",
+      "domain": "型番の読み方",
+      "status": "COVERED",
+      "reason": "14文字の型番規則を適用。個体の実測値は未取得。",
+      "fact_ids": [
+        "fact-resistor-ohms",
+        "fact-resistor-tolerance"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-resistor-order",
+      "record_id": "rec-r01-0603waf3302t5e",
+      "domain": "発注コード",
+      "status": "COVERED",
+      "reason": "販売ページで発注識別の4項目を確認。",
+      "fact_ids": [
+        "fact-resistor-order"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-resistor-cad",
+      "record_id": "rec-r01-0603waf3302t5e",
+      "domain": "CAD照合",
+      "status": "OPEN",
+      "reason": "シンボル、パッド番号、ネット、配置データを照合できない。",
+      "fact_ids": [
+        "fact-resistor-cad"
+      ],
+      "blocking_fact_ids": [
+        "fact-resistor-cad"
+      ]
+    },
+    {
+      "coverage_id": "cov-resistor-pilot",
+      "record_id": "rec-r01-0603waf3302t5e",
+      "domain": "枝電流",
+      "status": "OPEN",
+      "reason": "各抵抗の実測値と両端電圧を取り、各枝の電流を求める。",
+      "fact_ids": [
+        "fact-resistor-pilot"
+      ],
+      "blocking_fact_ids": [
+        "fact-resistor-pilot"
+      ]
+    }
+  ]
+}

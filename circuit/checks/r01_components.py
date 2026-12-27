@@ -77,6 +77,10 @@ def check_proposal(project, lines, footprints):
     print("R01 proposal, original BOM, authored BOM, supplier links, footprints and allowlist agree.")
 
 
+MANUAL_SCOPE = ("Placements declared in the manual inventory remain unverified "
+                "against the schematic and the assembled board.")
+
+
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
@@ -101,22 +105,26 @@ def check_built(dist, records, rules):
     urls = Counter(entry["url"] for entry in load(dist / "search-index.json"))
     pages = {p.parent.relative_to(base).as_posix(): Page(p) for p in base.rglob("index.html")}
     expected = {".", "catalog", "records", "integration"}
+    manual_pages = {"catalog"}
     for record, line in records.items():
         route = "records/" + record.removeprefix("rec-")
         expected.add(route)
+        manual_pages.add(route)
         check(urls[f"/docs/components/{route}/"] == 1, f"{record} trailing-slash search entry")
         check(pages[route].ids[record] == pages["catalog"].ids[record] == 1, f"{record} targets")
         text = " ".join(pages[route].words)
         check(all(line[k] in text for k in ("mpn", "manufacturer", "lcsc", "function")),
               f"{record} built identity")
     check(set(pages) == expected, "Unexpected built component routes")
+    for key in manual_pages:
+        text = " ".join(" ".join(pages[key].words).split())
+        check(MANUAL_SCOPE in text and "as-built design" not in text, f"Manual scope on {key}")
     for key, promise in ((".", "Each record page links to its own owning bundle"),
                          ("catalog", "and to the raw agent resource")):
         check(promise not in " ".join(pages[key].words), f"Disabled resource promise on {key}")
     for rule in rules:
         for target in [rule["rule_id"], *(c["calculation_id"] for c in rule["conditioned_calculations"])]:
             check(pages["integration"].ids[target] == 1, f"{target} missing")
-    print("Built identities, unique targets, trailing-slash search URLs and disabled resource text agree.")
 
 
 def reconcile(project, dist=None):
@@ -158,6 +166,7 @@ def reconcile(project, dist=None):
     check_proposal(project, lines, footprints)
     if dist:
         check_built(dist, records, rules)
+        print("Built identities, manual scope, unique targets, search URLs and disabled resource text agree.")
 
 
 if __name__ == "__main__":

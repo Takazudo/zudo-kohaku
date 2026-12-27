@@ -5,531 +5,550 @@
     "contractVersion": 1
   },
   "records": {
-    "available": 0,
-    "selected": 0,
-    "slugs": []
+    "available": 4,
+    "selected": 4,
+    "slugs": [
+      "r01-0603waf3302t5e",
+      "r01-1n4148ws-c2128",
+      "r01-b2b-ph-sm4-tb-lf-sn",
+      "r01-xl-4008wwc"
+    ]
   },
   "sources": {
-    "available": 0,
-    "selected": 0,
-    "linkable": 0,
-    "ids": []
+    "available": 13,
+    "selected": 13,
+    "linkable": 11,
+    "ids": [
+      "src-diode-jlc",
+      "src-diode-jscj",
+      "src-diode-vf",
+      "src-led-jlc",
+      "src-led-outline",
+      "src-led-r01-sheet",
+      "src-led-xinglight",
+      "src-led-xon",
+      "src-ph-holder",
+      "src-ph-jlc",
+      "src-ph-jst",
+      "src-resistor-jlc",
+      "src-resistor-uniroyal"
+    ]
   },
   "fields": [
     {
       "key": "record.recordId",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "record.slug",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "record.kind",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "record.parentRecordId",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "record.lineId",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "record.ownerSkill",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "record.mpn",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "record.manufacturer",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "record.lcsc",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "record.package",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "record.function",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "record.identityState",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "record.sourceState",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "record.dnp",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "record.placements",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "alias.mpn",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "alias.lcsc",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "alias.manufacturer",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "alias.function",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "routing.positivePrompts",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 0
+      "withheld": 4
     },
     {
       "key": "routing.negativePrompts",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 0
+      "withheld": 4
     },
     {
       "key": "source.sourceId",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 13,
       "withheld": 0
     },
     {
       "key": "source.documentTitle",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 13,
       "withheld": 0
     },
     {
       "key": "source.documentNumber",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 13,
       "withheld": 0
     },
     {
       "key": "source.revision",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 13,
       "withheld": 0
     },
     {
       "key": "source.documentDate",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 13,
       "withheld": 0
     },
     {
       "key": "source.retrievalDate",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 13,
       "withheld": 0
     },
     {
       "key": "source.authorityClass",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 13,
       "withheld": 0
     },
     {
       "key": "source.availability",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 13,
       "withheld": 0
     },
     {
       "key": "source.locator",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 13,
       "withheld": 0
     },
     {
       "key": "source.printedPageLabel",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 13,
       "withheld": 0
     },
     {
       "key": "source.physicalPdfPageIndex",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 0
+      "withheld": 13
     },
     {
       "key": "source.authoritativeUrl",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 11,
       "withheld": 0
     },
     {
       "key": "source.alternateAuthoritativeUrl",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 0
+      "withheld": 13
     },
     {
       "key": "source.sha256",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 0
+      "withheld": 13
     },
     {
       "key": "source.evidenceExtract",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 0
+      "withheld": 13
     },
     {
       "key": "fact.factId",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 31,
       "withheld": 0
     },
     {
       "key": "fact.class",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 31,
       "withheld": 0
     },
     {
       "key": "fact.value",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 31,
       "withheld": 0
     },
     {
       "key": "fact.unit",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 31,
       "withheld": 0
     },
     {
       "key": "fact.conditions",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 31,
       "withheld": 0
     },
     {
       "key": "fact.locator",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 31,
       "withheld": 0
     },
     {
       "key": "fact.provenance",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 31,
       "withheld": 0
     },
     {
       "key": "fact.verdict",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 31,
       "withheld": 0
     },
     {
       "key": "fact.dependsOn",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 31,
       "withheld": 0
     },
     {
       "key": "fact.expression",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 31,
       "withheld": 0
     },
     {
       "key": "coverage.coverageId",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 18,
       "withheld": 0
     },
     {
       "key": "coverage.domain",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 18,
       "withheld": 0
     },
     {
       "key": "coverage.status",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 18,
       "withheld": 0
     },
     {
       "key": "coverage.reason",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 18,
       "withheld": 0
     },
     {
       "key": "coverage.factIds",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 18,
       "withheld": 0
     },
     {
       "key": "coverage.blockingFactIds",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 18,
       "withheld": 0
     },
     {
       "key": "interaction.interactionId",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "interaction.recordIds",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "interaction.factIds",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "interaction.conditions",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "interaction.verdict",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "integration.ruleId",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 2,
       "withheld": 0
     },
     {
       "key": "integration.ownerSkill",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 2,
       "withheld": 0
     },
     {
       "key": "integration.domain",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 2,
       "withheld": 0
     },
     {
       "key": "integration.recordIds",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 2,
       "withheld": 0
     },
     {
       "key": "integration.factIds",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 2,
       "withheld": 0
     },
     {
       "key": "integration.conditions",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 2,
       "withheld": 0
     },
     {
       "key": "integration.verdict",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 2,
       "withheld": 0
     },
     {
       "key": "integration.refusal",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 2,
       "withheld": 0
     },
     {
       "key": "integration.calculationId",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 2,
       "withheld": 0
     },
     {
       "key": "integration.calculationFactIds",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 2,
       "withheld": 0
     },
     {
       "key": "integration.calculationExpression",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 2,
       "withheld": 0
     },
     {
       "key": "integration.calculationResultKey",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 2,
       "withheld": 0
     },
     {
       "key": "integration.calculationResults",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 2,
       "withheld": 0
     },
     {
       "key": "integration.calculationConditions",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 2,
       "withheld": 0
     },
     {
       "key": "integration.evidenceChainStage",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 9,
       "withheld": 0
     },
     {
       "key": "integration.evidenceChainStatus",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 9,
       "withheld": 0
     },
     {
       "key": "integration.evidenceChainFactIds",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 9,
       "withheld": 0
     },
     {
       "key": "pinMap.pinMapId",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "pinMap.symbol",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "pinMap.footprint",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "pinMap.pins",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "pinMap.reviewedBy",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 0
+      "withheld": 4
     },
     {
       "key": "reference.document.sourceId",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "reference.document.documentTitle",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "reference.document.label",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "reference.document.authorityClass",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "reference.document.url",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "reference.document.availability",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
       "key": "reference.document.documentKind",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
@@ -589,7 +608,7 @@
     {
       "key": "asset.datasheetPdf",
       "decision": "PUBLISH",
-      "emitted": 0,
+      "emitted": 4,
       "withheld": 0
     },
     {
@@ -611,15 +630,94 @@
       "withheld": 0
     }
   ],
-  "urls": [],
+  "urls": [
+    {
+      "sourceId": "src-diode-jlc",
+      "url": "https://jlcpcb.com/partdetail/2485-1N4148WS/C2128",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-diode-jscj",
+      "url": "https://www.jscj-elec.com/gallery/file/BAV16WS%201N4148WS%20SOD-323%20V2.0.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-diode-vf",
+      "url": "",
+      "decision": "DENY",
+      "reason": "SOURCE_NOT_LINKABLE"
+    },
+    {
+      "sourceId": "src-led-jlc",
+      "url": "https://jlcpcb.com/partdetail/XINGLIGHT-XL4008WWC/C5440667",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-led-outline",
+      "url": "",
+      "decision": "DENY",
+      "reason": "SOURCE_NOT_LINKABLE"
+    },
+    {
+      "sourceId": "src-led-r01-sheet",
+      "url": "https://atta.szlcsc.com/upload/public/pdf/source/20250303/94B8A13B1E0B5D58340C3D63BB303A23.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-led-xinglight",
+      "url": "https://www.xinglight.cn/uploadfile/202601/97703459fc3bfd9.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-led-xon",
+      "url": "https://xonstorage.z8.web.core.windows.net/pdf/xinglight_xl4008wwc_apr22_xonlink.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-ph-holder",
+      "url": "https://akizukidenshi.com/goodsaffix/CH01-2032-ASTH150MM.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-ph-jlc",
+      "url": "https://jlcpcb.com/partdetail/B2B-PH-SM4-TB%28LF%29%28SN%29/C160352",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-ph-jst",
+      "url": "https://www.jst.com/wp-content/uploads/2021/09/ePH.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-resistor-jlc",
+      "url": "https://jlcpcb.com/partdetail/C4216",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-resistor-uniroyal",
+      "url": "https://www.uni-royal.cn/jp/images/userfile/file/1578208154498b8b1a2d8dbe32.pdf",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    }
+  ],
   "counts": {
-    "generatedPages": 4,
-    "publishedCoverageDomains": 0,
-    "publishedFacts": 0,
-    "publishedIntegrationRules": 0,
-    "publishedInteractions": 0,
-    "publishedPinMaps": 0,
-    "publishedRecords": 0,
-    "publishedSources": 0
+    "generatedPages": 8,
+    "publishedCoverageDomains": 18,
+    "publishedFacts": 31,
+    "publishedIntegrationRules": 2,
+    "publishedInteractions": 4,
+    "publishedPinMaps": 4,
+    "publishedRecords": 4,
+    "publishedSources": 13
   }
 }

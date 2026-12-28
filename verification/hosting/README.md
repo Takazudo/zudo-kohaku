@@ -10,6 +10,9 @@ bash verification/hosting/dry-run.sh
 python3 verification/hosting/inspect_site.py --production
 ```
 
+`models.sha256` pins the exact path and bytes of each published 3D model. No other
+`.glb` file can ship. Update it only together with a reviewed rebuild of the models.
+
 The last command must fail on the scaffold. It requires the seven exact public
 R01 assets, reviewed paths and published component evidence. After integrating
 the documentation and evidence, run it again and verify the populated browser

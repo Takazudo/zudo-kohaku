@@ -73,7 +73,9 @@ def check_proposal(project, lines, footprints):
               == [url], f"{code} listing")
     approved = [a["path"] for a in load(PUBLICATION / "assets.json")["assets"]]
     expected = {"favicon.svg"} | {"r01/" + name for name in r01["artifacts"]}
-    check(len(approved) == len(expected) and set(approved) == expected, "R01 public asset allowlist")
+    # R02's 3D previews are the only later additions; the hosting check pins their bytes.
+    expected |= {"r02/lamp.glb", "r02/light-path.glb", "r02/ring.glb"}
+    check(len(approved) == len(expected) and set(approved) == expected, "Public asset allowlist")
     print("R01 proposal, original BOM, authored BOM, supplier links, footprints and allowlist agree.")
 
 

@@ -15,6 +15,12 @@ pnpm cad:views                # 作り直して、保存済みのファイルと
 
 DockerとuvがあるLinuxで動きます。CIでは実行しないので、リング、機構、契約を変えたら手動で作り直します。
 
+ファイルが変わったら、`verification/hosting/models.sha256` も更新します。一致しないファイルは公開前の検査が拒否します。
+
+```sh
+(cd doc/public && sha256sum r02/*.glb) > verification/hosting/models.sha256
+```
+
 - 座標は契約の `frame.mechanical` を、上が+Yの向きに変えたものです。`ring.glb` と `lamp.glb` は同じ原点なので、そのまま重なります。
 - 部品の名前は `D1~window` のように「部品~部位」です。画面のレイヤー、シーン、説明は `doc/src/r02-stages.tsx` にあります。
 - 色は見分けるためのものです。LED、J1、電池ケース、プラグ、電線は外形や経路だけの仮モデルです。

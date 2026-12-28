@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "kohaku-mech")(type "KiCad")(uri "${KIPRJMOD}/../kohaku-mech.pretty")(options "")(descr "Kohaku R02 mechanical footprints"))
+)

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "revision": "R02",
+  "status": "試作設計の入力。実機未検証。製造用データではありません。",
+  "note": "工程Cだけが決める寸法。リング、LED、J1、積み上げ、電池ケースの図面値は ../contract.json から読み、ここに重複させない。単位はmm。",
+  "case": {"wall": 2.5, "ceiling": 1.5, "mainBossDiameter": 9, "mainHole": 3.2, "nutSeatZ": 7.6, "nutSlotWidth": 5.7, "nutSlotHeight": 2.7},
+  "hardware": {
+    "mainScrew": {"name": "M3×20 なべ小ねじ", "length": 20, "headDiameter": 6.0, "headHeight": 2.4},
+    "lidScrew": {"name": "M3×10 なべ小ねじ", "length": 10, "headDiameter": 6.0, "headHeight": 2.4},
+    "nut": {"name": "M3 六角ナット（1種相当）", "acrossFlats": 5.5, "height": 2.4},
+    "captiveWasher": {"name": "M3用 脱落防止ワッシャー", "outsideDiameterMax": 7.0, "heightMax": 1.0},
+    "foot": {"diameter": 8, "height": 2.0, "radius": 56, "anglesDeg": [0, 90, 180, 270]}
+  },
+  "lid": {
+    "screwRadius": 64, "screwAnglesDeg": [45, 135, 225, 315], "padDiameter": 11, "padTopZ": 5.0,
+    "headRecessDiameter": 6.8, "headRecessDepth": 2.6, "hole": 3.4,
+    "bossDiameter": 11, "washerRecessDiameter": 7.8, "washerRecessTopZ": 8.6, "bossHole": 3.2, "nutSeatZ": 10.3, "nutPocketAcrossFlats": 5.7,
+    "lip": {"height": 1.5, "thickness": 1.6, "clearance": 0.3},
+    "holderStop": {"width": 10.0, "thickness": 2.5, "topZ": 10.5, "gapAtLongest": 1.5, "foamThickness": 3.0},
+    "foam": {"thickness": 5.0, "padHeight": 1.0, "length": 34, "width": 16, "centerY": 37}
+  },
+  "holder": {
+    "switchEndY": 62.5, "sideClearance": 0.55, "endClearance": 0.0, "railThickness": 1.6, "railBottomZ": 4.0,
+    "leverWindow": {"x": [-7.5, 2.5], "z": [7.2, 12.0]}, "leverWall": 1.0,
+    "niche": {"x": [-12.3, 3.8], "floorTopZ": 3.8, "partition": 1.5},
+    "assumedTravel": 2.0,
+    "measured": {"leverTravel": null, "leverProtrusion": null, "leverCenterFromWireSideEdge": null, "leverCenterFromLabelFace": null, "bodyLength": null, "bodyWidth": null, "bodyHeight": null, "coverOpenHeight": null, "wireOrderAtExit": null}
+  },
+  "wire": {"diameter": 1.3, "bendRadius": 4.0, "channelX": 15.7, "pegCenterY": 7.0, "routeRadius": 12.0, "pegDiameter": 21.0, "pegBottomZ": 3.2, "lip": 1.2, "clipY": 34.0, "clipSlot": 1.8},
+  "j1Well": {"radial": [55.5, 68.5], "tangential": 18.0},
+  "spacer": {
+    "wall": 1.8, "floor": 0.8, "bossDiameter": 9, "hole": 3.0,
+    "ledge": {"insideRadius": 53.5, "outsideRadius": 57.0, "height": 2.5},
+    "support": {"height": 2.8, "anglesDeg": [90, 210, 330], "halfAngleDeg": 5},
+    "locator": {"anglesDeg": [0, 60, 120, 180, 240, 300], "halfAngleDeg": 10, "clearance": 0.2, "topBelowRing": 0.3, "outsideRadius": 59.6},
+    "j1Relief": {"tangential": 11.0, "radius": 69.9, "bottomZ": 18.4}
+  },
+  "foamTop": {"stockThickness": [1.0, 1.5, 2.0], "compression": [0.3, 0.6], "width": 3.0, "length": 8.0, "radius": 55.0, "anglesDeg": [90, 210, 330]},
+  "acrylic": {"edgeToEngravingMin": 5.0, "engravedFace": "下面（底絵側）"},
+  "boards": {"screwHole": 3.4, "goldToHoleEdgeMin": 0.3},
+  "tolerances": {
+    "note": "計算に使う±値。sourceは資料の値、choiceは発注時・受入時に課す条件、assumedは3Dプリントの仮の値で、試し刷りで確かめる。",
+    "acrylicThickness": {"value": 0.2, "basis": "choice", "why": "市販の3 mm板の一般公差はこれより広い。届いた板を測り、2.8〜3.2だけを使う。"},
+    "acrylicDiameter": {"plus": 0.0, "minus": 0.2, "basis": "choice"},
+    "printZ": {"value": 0.15, "basis": "assumed"},
+    "printXY": {"value": 0.1, "basis": "assumed", "why": "位置決めの内径。±0.2（直径）に入るまで試し刷りで補正する。"},
+    "ledBodyHeight": {"value": 0.25, "basis": "source", "why": "契約 parts.LED.body.tolerance"},
+    "ledPlacement": {"value": 0.1, "basis": "assumed"},
+    "solderStandoff": {"value": 0.05, "basis": "assumed"},
+    "mainScrewLength": {"value": 0.42, "basis": "source", "why": "js15、長さ20"},
+    "lidScrewLength": {"value": 0.29, "basis": "source", "why": "js15、長さ10"},
+    "scaledReading": {"value": 0.3, "basis": "assumed", "why": "電池ケースの図の縮尺から読んだ寸法。契約の読み取り誤差"},
+    "boardThicknessPercent": {"value": 10, "basis": "source", "why": "JLCPCB公表値"},
+    "boardOutline": {"value": 0.2, "basis": "source", "why": "JLCPCB通常外形公差。内周の直径に当てる。"},
+    "npthHole": {"plus": 0.13, "minus": 0.08, "basis": "source", "why": "JLCPCB公表の穴径公差"},
+    "screwMajorDiameterMin": {"value": 2.87, "basis": "assumed", "why": "M3 6g程度の外径下限"},
+    "acrylicExpansionPerK": {"value": 0.00007, "basis": "assumed"},
+    "temperatureRiseK": {"value": 20, "basis": "choice"}
+  }
+}

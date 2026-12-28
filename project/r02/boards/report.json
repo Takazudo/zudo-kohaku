@@ -1,0 +1,18 @@
+{
+  "kicad": "10.0.9",
+  "note": "boards/check.py が生成。デジタル検査だけで、外観と製造可否は未確認。",
+  "bottom-art": {
+    "drc": 0,
+    "exposedGoldMm2": 486.3,
+    "exposedGoldPercentOfFace": 3.1,
+    "narrowestCopperGapMm": 0.343,
+    "narrowestGoldLineMm": 0.25
+  },
+  "top-frame": {
+    "drc": 0,
+    "exposedGoldMm2": 680.4,
+    "exposedGoldPercentOfFace": 9.4,
+    "narrowestCopperGapMm": 0.232,
+    "narrowestGoldLineMm": 0.25
+  }
+}

@@ -4,7 +4,7 @@
 
 ## 渡すファイル
 
-`python3 -B project/r02/fab/pack.py` で、次のZIPを `.circuit-cache/r02-fab/` に作ります。サイズとSHA-256は [manifest.json](./manifest.json) にあります。
+`python3 -B project/r02/fab/pack.py` で、次のZIPを `.circuit-cache/r02-fab/` に作ります。ZIPと、まとめたZIPの中の全ファイルのサイズとSHA-256は、リポジトリの `manifest.json` にあります。
 
 | 用途 | ファイル |
 | --- | --- |
@@ -73,13 +73,14 @@ CPLの角度は、JLCPCBの部品ライブラリの向きに合わせました�
 - [ ] 鯉、水紋、文字の採用を決める。変える場合は下の手順で作り直す
 - [ ] 照明リングと黒い仮板で、光り方を先に見る
 - [ ] **O2** 電池ケースのつまみ、カバー、外形を測り、`mechanics/params.json` に入れて作り直す
+- [ ] **O3** 電池ケースの現物と実装済みのJ1で、プラグをつまんで抜けることと、抜く力を確かめる。底絵基板の外形が決まるので、済むまで底絵基板を発注しない
 - [ ] 底ぶたのねじの脱落防止ワッシャーを選ぶ。合う品番が見つかっていない
 - [ ] 電池の警告表示とON/OFF表示を決める。まだ設計に入っていない
 - [ ] アクリルと3Dプリントの加工先に、[材料と仕上げ](../mechanics/README.md#材料と仕上げ)の条件を渡す
 
 ### 届いた後（NOT RUN）
 
-- [ ] 捨て板を外した後の縁とそり、J1の抜き差し（O3）、円板の板厚とすき間（O9）
+- [ ] 捨て板を外した後の縁とそり、円板の板厚とすき間（O9）。J1の抜き差し（O3）は、装飾基板を発注する前に済ませる
 - [ ] 底ぶたを閉めるとき、前側のスポンジがはがれたり、めくれたりしないか
 - [ ] 電流、明るさ、むら、電池の持ち、6灯との比較（O6）
 - [ ] 組立、強度、落下、電池の安全、外観
@@ -111,7 +112,7 @@ DockerとuvがあるLinuxで動きます。絵柄を変えるときは、先に�
 | `build_fab.py` | ERCとDRCの後、Gerber、ドリル、BOM、CPLを出力する |
 | `drawing.py` | 組立図を作る |
 | `lists.py`、`purchase.json` | 部品と費用の一覧を作る |
-| `pack.py` | ZIPと `manifest.json` を作る |
+| `pack.py`、`package-README.md` | ZIPと `manifest.json` を作る。`package-README.md` はまとめたZIPの案内になる |
 | `check_fab.py`、`test_check_fab.py` | 出力を読み戻して契約と照合する。壊したデータを拒否することも確かめる |
 
 KiCadが出力した外形線は、端点が最大約90 nmずれることがあります。このままだと、一部のGerber表示ツール（tracespace、gerbonara）で溝や開口が崩れて見えます。`build_fab.py` で端点をそろえ、tracespaceの表示で3枚とも正しい形になることを確かめました。寸法への影響はありません。

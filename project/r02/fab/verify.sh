@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Rebuild every manufacturing file with the pinned tools and compare it with the committed copy. Needs Docker and uv.
 # --write replaces the committed files, export.json, manifest.json and the ZIPs in .circuit-cache/r02-fab instead of comparing.
+# --unpacked compares inside the unpacked delivery ZIP, which has no manifest.json.
 set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 repo=$(cd "$here/../../.." && pwd)
@@ -23,4 +24,8 @@ elif ! diff -rq "$tmp/out" project/r02/fab/out; then
   echo "FAIL the committed files differ from a rebuild; run pnpm cad:fab --write if the design change is intended" >&2
   exit 1
 fi
-python3 -B "$here/check_fab.py"
+if [[ "${1:-}" == --unpacked ]]; then
+  python3 -B "$here/check_fab.py" --unpacked
+else
+  python3 -B "$here/check_fab.py"
+fi

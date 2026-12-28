@@ -327,7 +327,11 @@ def validate(files):
 
 if __name__ == "__main__":
     gap = validate(load())
-    pack.main(check_only=True)
+    # The unpacked delivery ZIP has no Git history and no manifest.json; there the hashes of export.json are the reference.
+    if "--unpacked" in sys.argv:
+        pack.check_export()
+    else:
+        pack.main(check_only=True)
     print(f"R02 manufacturing files: tracks, fills and vias match the saved ring board; nets, pads, openings, marks, holes, outlines, BOM and CPL match the contract; "
           f"the inputs are unchanged since the last pinned rebuild; library pads within {gap:.2f} mm. "
           "JLCPCB placement preview, DFM and physical tests: NOT RUN.")

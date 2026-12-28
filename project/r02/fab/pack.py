@@ -6,9 +6,12 @@ Usage: pack.py [output directory]   write manifest.json and the ZIPs (default .c
 export.json ties the files in out/ to the design files they were made from. Only verify.sh --write renews it, right after a
 rebuild with the pinned tools, so pack.py refuses to package an export that is older than the design.
 """
+import csv
 import hashlib
 import io
 import json
+import posixpath
+import re
 import subprocess
 import sys
 import zipfile
@@ -58,17 +61,30 @@ def zipped(entries):
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_STORED) as z:
         for name in sorted(entries):
             info = zipfile.ZipInfo(name, (2026, 12, 29, 0, 0, 0))
-            info.create_system, info.external_attr = 3, 0o644 << 16
+            info.create_system, info.external_attr = 3, (0o755 if name.endswith(".sh") else 0o644) << 16
             z.writestr(info, entries[name])
     return buffer.getvalue()
 
 
 def sources():
-    """Committed or staged design files, so that local leftovers never reach the package."""
-    names = subprocess.run(["git", "ls-files", "-z", "project/r02", "circuit/toolchain"], cwd=REPO, check=True, capture_output=True, text=True).stdout.split("\0")
-    # viewer/ only feeds the website's 3D preview; fab/out and mechanics/out are packed in the numbered folders.
-    skip = ("project/r02/fab/out/", "project/r02/fab/manifest.json", "project/r02/mechanics/out/", "project/r02/viewer/")
+    """Committed or staged design files with the exports beside them, so that the checks also run in the unpacked ZIP."""
+    paths = ["project/r02", "project/r01/r01.json", "circuit/toolchain"]
+    names = subprocess.run(["git", "ls-files", "-z", *paths], cwd=REPO, check=True, capture_output=True, text=True).stdout.split("\0")
+    # viewer/ only feeds the website's 3D preview. manifest.json holds the hash of this very ZIP, so it cannot be inside.
+    skip = ("project/r02/fab/manifest.json", "project/r02/fab/package-README.md", "project/r02/viewer/")
     return {f"source/{n}": (REPO / n).read_bytes() for n in names if n and not n.startswith(skip)}
+
+
+def check_links(bundle):
+    """Every relative link in a packed document leads to a file or folder of the package."""
+    folders = {posixpath.dirname(n)[:k] for n in bundle for k in [m.start() for m in re.finditer("/", n)]}
+    for name in (n for n in bundle if n.endswith(".md")):
+        for target in re.findall(r"\]\(([^)\s]+)\)", bundle[name].decode()):
+            path = target.split("#")[0]
+            if path and "://" not in path:
+                full = posixpath.normpath(posixpath.join(posixpath.dirname(name), path))
+                if full not in bundle and full not in folders:
+                    raise ValueError(f"{name} links to {target}, which is not in the package")
 
 
 def collect():
@@ -82,8 +98,12 @@ def collect():
         bundle[f"{folder}/{path.name}"] = path.read_bytes()
     bundle |= {f"5-assembly/{Path(n).name}": d for n, d in files.items() if n.startswith("assembly/")}
     bundle |= {f"5-assembly/{n}": files[n] for n in ("parts-list.csv", "cost.csv", "rules.json")}
-    bundle["README.md"] = (HERE / "README.md").read_bytes()
+    bundle["README.md"] = (HERE / "package-README.md").read_bytes()
     bundle |= sources()
+    check_links({**bundle, "FILES.csv": b"", "SHA256SUMS": b""})
+    listed = io.StringIO()
+    csv.writer(listed, lineterminator="\n").writerows([("path", "size", "sha256"), *((n, *digest(d).values()) for n, d in sorted(bundle.items()))])
+    bundle["FILES.csv"] = listed.getvalue().encode()
     listing = "".join(f"{hashlib.sha256(d).hexdigest()}  {n}\n" for n, d in sorted(bundle.items()))
     bundle["SHA256SUMS"] = listing.encode()
     zips = {**uploads, BUNDLE: zipped(bundle)}
@@ -91,8 +111,8 @@ def collect():
         "schema": 1, "revision": "R02", "status": "試作の製造候補。製造承認ではない。発注前の確認が残っている（README.md）。",
         "note": "pack.pyが生成。ZIPはリポジトリに入れず、pack.pyで同じバイト列を作り直せる。",
         "zips": {n: digest(d) for n, d in zips.items()},
-        "contents": {n: digest(d) for n, d in sorted(bundle.items()) if not n.startswith("source/")},
-        "sourceFiles": sum(n.startswith("source/") for n in bundle)}
+        "contentsOf": BUNDLE,
+        "contents": {n: digest(d) for n, d in sorted(bundle.items())}}
     return zips, manifest
 
 

@@ -13,6 +13,7 @@ MEDIA = {
     ".csv": "text/csv", ".pdf": "application/pdf", ".png": "image/png",
     ".svg": "image/svg+xml", ".ico": "application/octet-stream", ".css": "text/css",
     ".js": "application/javascript", ".mjs": "application/javascript", ".wasm": "application/wasm",
+    ".glb": "model/gltf-binary",
 }
 
 # Pin the observed Insights module and SRI together. Review provider changes

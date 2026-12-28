@@ -5,7 +5,8 @@
 // `chromeBindingsModule`.
 import { defineChromeBindings } from "@takazudo/zudo-doc/chrome-bindings";
 import { circuitDocMdxExtras } from "@takazudo/zudo-circuit-doc/mdx-extras";
+import { R02LampStage, R02LightPathStage, R02RingStage } from "./r02-stages";
 
 export const chromeBindings = defineChromeBindings({
-  mdxExtras: { ...circuitDocMdxExtras },
+  mdxExtras: { ...circuitDocMdxExtras, R02LampStage, R02LightPathStage, R02RingStage },
 });

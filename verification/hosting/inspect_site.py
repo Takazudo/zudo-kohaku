@@ -9,6 +9,11 @@ DIST = Path("doc/dist")
 PUBLIC = {name: digest for digest, name in (
     line.split() for line in Path(__file__).with_name("public.sha256").read_text().splitlines()
 )}
+# The only .glb files that may ship: exact paths with exact bytes.
+MODELS = {
+    name: digest for digest, name in (
+        line.split() for line in Path(__file__).with_name("models.sha256").read_text().splitlines())
+}
 WORKER = {
     "name": "zudo-kohaku", "compatibilityDate": "2026-12-12",
     "workersDev": False, "previewUrls": False,
@@ -59,6 +64,8 @@ def inspect(tree, production):
             require(name == f"r01/{base}" and name in allowed and base not in downloads and hashlib.sha256(data).hexdigest() == PUBLIC[base],
                     "Unapproved R01 bytes, duplicate or path")
             downloads[base] = name
+        elif name in MODELS:
+            require(name in allowed and hashlib.sha256(data).hexdigest() == MODELS[name], "Unapproved 3D model bytes")
         else:
             require(STATIC.fullmatch(name), f"Unexpected output type: {Path(name).suffix}")
         require(not PRIVATE.search(data), "Private source reference")
@@ -67,6 +74,7 @@ def inspect(tree, production):
     require(not downloads or downloads.keys() == PUBLIC.keys(), "Incomplete R01 downloads")
     if production:
         require(downloads.keys() == PUBLIC.keys(), "Placeholder build: missing R01 assets")
+        require(MODELS.keys() <= tree.keys(), "Missing 3D model")
         selection = json.loads(Path("circuit/publication/selection.json").read_text())
         records = [data for path, data in tree.items() if re.fullmatch("docs/components/records/[^/]+/index.html", path)]
         require(len(records) == len(selection["recordIds"]) >= 4 and selection["sourceIds"],

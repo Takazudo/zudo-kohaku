@@ -19,6 +19,7 @@
     "previews:generate": "zudo-circuit-doc footprints generate",
     "cad:smoke": "bash circuit/toolchain/smoke.sh",
     "cad:ring": "bash project/r02/ring/verify.sh",
+    "cad:views": "bash project/r02/viewer/build.sh --check",
     "cad:fab": "bash project/r02/fab/verify.sh"
   },
   "devDependencies": {

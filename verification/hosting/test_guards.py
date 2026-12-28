@@ -10,7 +10,7 @@ from unittest.mock import Mock, call, patch
 
 import preflight
 import smoke
-from inspect_site import DIST, PUBLIC, files, inspect, verify_output, CONFIG, WORKER
+from inspect_site import DIST, MODELS, PUBLIC, files, inspect, verify_output, CONFIG, WORKER
 
 
 class Preflight(unittest.TestCase):
@@ -106,7 +106,8 @@ class Guards(unittest.TestCase):
             inspect({k: v for k, v in tree.items() if Path(k).name not in PUBLIC}, True)
         for name in ["private/demo.html", "docs/claude-skills/index.html", "_headers",
                      "_redirects", "source.zip", "docs/.hidden/index.html", "raw.pdf",
-                     "docs/files/index.html", "assets/islands-extra.js.map"]:
+                     "docs/files/index.html", "assets/islands-extra.js.map",
+                     "r02/extra.glb", "ring.glb", "r02/ring.stl"]:
             with self.subTest(name=name), self.assertRaises(ValueError):
                 inspect({**tree, name: b"test"}, False)
         with self.assertRaises(ValueError):
@@ -115,6 +116,12 @@ class Guards(unittest.TestCase):
             if Path(name).name in PUBLIC:
                 with self.assertRaises(ValueError):
                     inspect({**tree, name: b"changed"}, False)
+
+        for name in MODELS:
+            with self.subTest(model=name), self.assertRaises(ValueError):
+                inspect({**tree, name: b"changed"}, False)
+            with self.subTest(missing=name), self.assertRaisesRegex(ValueError, "Missing 3D model"):
+                inspect({k: v for k, v in tree.items() if k != name}, True)
 
     def test_output(self):
         with TemporaryDirectory() as tmp:

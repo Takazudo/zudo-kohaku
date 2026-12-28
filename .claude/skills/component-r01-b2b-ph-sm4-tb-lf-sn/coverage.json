@@ -51,6 +51,34 @@
         "fact-ph-mating",
         "fact-ph-pilot"
       ]
+    },
+    {
+      "coverage_id": "cov-ph-mechanical",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "domain": "外形と推奨パターン",
+      "status": "COVERED",
+      "reason": "JSTの公称図に限る。",
+      "fact_ids": [
+        "fact-ph-body",
+        "fact-ph-land",
+        "fact-ph-mated"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-ph-holder",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "domain": "電池ケースの現物照合",
+      "status": "OPEN",
+      "reason": "図面と写真の読み取りだけでは、赤線の極性と外形を確定できない。",
+      "fact_ids": [
+        "fact-ph-holder-size",
+        "fact-ph-red"
+      ],
+      "blocking_fact_ids": [
+        "fact-ph-holder-size",
+        "fact-ph-red"
+      ]
     }
   ]
 }

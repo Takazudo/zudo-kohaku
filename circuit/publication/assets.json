@@ -32,6 +32,18 @@
     {
       "path": "r01/plan.png",
       "reason": "上から見た配置案。背面にスイッチ、外周に6本のねじと内向きのLEDを12個配置。原寸確認にはPDFの2ページ目を使う。"
+    },
+    {
+      "path": "r02/lamp.glb",
+      "reason": "R02の完成組立（照明リングを除く）の3D表示用モデル。機構の原本から project/r02/viewer/build.sh で生成。鯉と水紋は未承認の候補。製造用データではない。"
+    },
+    {
+      "path": "r02/light-path.glb",
+      "reason": "LEDと円板の位置関係を示す断面の3D表示用モデル。生成方法は lamp.glb と同じ。製造用データではない。"
+    },
+    {
+      "path": "r02/ring.glb",
+      "reason": "R02照明リングの3D表示用モデル。KiCadの原本から project/r02/viewer/build.sh で生成。製造用データではない。"
     }
   ]
 }

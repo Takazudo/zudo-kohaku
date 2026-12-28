@@ -69,6 +69,7 @@ Run these from the project root.
 | `pnpm previews:generate` | Render footprint SVG previews with the pinned KiCad Docker image (`zudo-circuit-doc footprints generate`) | Image pull only |
 | `pnpm cad:smoke` | Prove the pinned KiCad and CadQuery work on this machine; see [toolchain/README.md](./toolchain/README.md) | First run only (image and packages) |
 | `pnpm cad:ring` | Rebuild and check the R02 lighting ring with the pinned KiCad; see [project/r02/ring/README.md](../project/r02/ring/README.md) | First run only (image) |
+| `pnpm cad:views` | Rebuild the R02 3D previews from the CAD sources and compare them with `doc/public/r02/`; see [project/r02/viewer/README.md](../project/r02/viewer/README.md) | First run only (image and packages) |
 | `pnpm exec zudo-circuit-doc new-component <suffix>` | Create an owner bundle `.claude/skills/component-<suffix>/` from the package template | No |
 | `pnpm exec zudo-circuit-doc validate --online` | Re-download every non-volatile source and compare hashes; never alters retained evidence | **Yes** |
 | `pnpm exec zudo-circuit-doc validate --refresh-source <SOURCE_ID>` | Re-download named sources only | **Yes** |

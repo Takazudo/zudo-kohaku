@@ -18,7 +18,8 @@
     "check:components": "python3 -B circuit/checks/r01_components.py --built && python3 -B circuit/checks/test_r01_components.py && python3 -B project/r02/check_r02.py && python3 -B project/r02/test_check_r02.py && python3 -B project/r02/ring/check_ring.py && python3 -B project/r02/ring/test_check_ring.py",
     "previews:generate": "zudo-circuit-doc footprints generate",
     "cad:smoke": "bash circuit/toolchain/smoke.sh",
-    "cad:ring": "bash project/r02/ring/verify.sh"
+    "cad:ring": "bash project/r02/ring/verify.sh",
+    "cad:views": "bash project/r02/viewer/build.sh --check"
   },
   "devDependencies": {
     "@takazudo/zudo-circuit-doc": "0.7.1"

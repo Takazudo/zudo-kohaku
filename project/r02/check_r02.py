@@ -51,6 +51,8 @@ def check_circuit(d):
         check(len(v["fitted"]) == len(set(v["fitted"])) == count, f"{name} count")
         check(set(v["fitted"]) | set(v["dnp"]) == everything and not set(v["fitted"]) & set(v["dnp"]),
               f"{name} partition")
+        lit = range(1, 13) if name == "L12" else range(1, 13, 2)
+        check({r for r in v["fitted"] if r[0] == "R"} == {f"R{n}" for n in lit}, f"{name} lit branches")
         check(all(("D" + r[1:] in v["dnp"]) == (r in v["dnp"])
                   for r in (f"R{n}" for n in range(1, 13))), f"{name} branch halves")
 
@@ -66,6 +68,7 @@ def check_polarity(d):
     parts = d["parts"]
     for name in ("LED", "DIO"):
         check([parts[name]["pads"][n][0] for n in "12"] == ["K", "A"], f"{name} pad polarity")
+    check(parts["CONN"]["pads"] == {"1": "回路番号1", "2": "回路番号2", "MP": "固定脚"}, "J1 pads")
     check(facts("component-r01-xl-4008wwc")["fact-led-drawing"] == "②＋、①−（マーク側）", "LED evidence")
     check("右が①−" in facts("component-r01-xl-4008wwc")["fact-led-front"]
           and parts["LED"]["padCentersLocal"]["1"][0] > 0 > parts["LED"]["padCentersLocal"]["2"][0],
@@ -87,7 +90,7 @@ def check_r01_carryover(d):
           "R01 diameters")
     check([v for v in m["stackBottomUp"].values()] == [x["thickness"] for x in old["stackBottomUp"]]
           and ring["thickness"] == m["stackBottomUp"]["ring"], "R01 stack")
-    check((m["acrylic"]["diameter"], m["acrylic"]["thickness"], m["acrylic"]["bottomZ"]) ==
+    check((m["acrylic"]["diameter"], m["acrylic"]["thickness"], m["acrylic"]["r01BottomZ"]) ==
           (old["acrylic"]["diameter"], old["acrylic"]["thickness"], old["acrylic"]["bottom"]), "R01 acrylic")
     keys = ("count", "firstDeg", "pitchDeg")
     check([at["leds"][k] for k in (*keys, "emittingFaceRadius")] ==
@@ -144,8 +147,11 @@ def check_geometry(d):
     bottom = acrylic["bottomZ"] - art_top
     close(bottom + acrylic["thickness"] / 2, guide["acrylicCenterAboveArtBoard"], "Acrylic centre")
     low, high = led["windowHeightFromBoard"]
-    margin = min(s["spacer"] - high - bottom, bottom + acrylic["thickness"] - s["spacer"] + low)
-    close(margin, guide["windowToAcrylicFaceNominal"], "Window margin")
+    below, above = s["spacer"] - high - bottom, bottom + acrylic["thickness"] - s["spacer"] + low
+    close(below, guide["windowMarginBelow"], "Window margin below")
+    close(above, guide["windowMarginAbove"], "Window margin above")
+    close(s["spacer"] + s["ring"] - bottom - acrylic["thickness"], guide["topGap"], "Gap above acrylic")
+    close(min(below, above), guide["windowToAcrylicFaceNominal"], "Window margin")
     close(face - acrylic["diameter"] / 2, guide["gapToAcrylic"], "Optical gap")
     close(inner - acrylic["diameter"] / 2, guide["ringToAcrylic"], "Ring gap")
     hole = m["j1Opening"]
@@ -200,6 +206,9 @@ def check_articles(d):
     parts = (DOCS / "research/r02-parts.mdx").read_text(encoding="utf-8")
     for row in d["circuit"]["estimatesMa"]:
         check(f"| {row['supplyV']:.1f} | {row['lit12']:.2f} | {row['lit6']:.2f} |" in contract, "Current table")
+    guide = d["mechanical"]["lightGuide"]
+    check(f"円板の中央は {guide['acrylicCenterAboveArtBoard']}" in contract and f"公称で下 {guide['windowMarginBelow']}、"
+          f"上 {guide['windowMarginAbove']} です" in contract, "Light guide text")
     for item in d["open"]:
         check(f"| {item['id']} | {item['owner']} | {item['item']} | {item['blocks']} |" in contract, item["id"])
     for code, p in d["catalog"]["parts"].items():

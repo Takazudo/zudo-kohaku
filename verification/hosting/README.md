@@ -64,3 +64,45 @@ token is checked. The module URL, integrity digest, attributes, configuration
 and surrounding bytes must match exactly. A provider revision requires a new
 review of the public markup and an updated synthetic fixture. Do not store the
 live token or response bodies. The verifier never downloads the beacon script.
+
+## Diagnose the four production reads
+
+After review and integration, the owner can select **Kohaku read-only preflight**
+in Actions and dispatch it on protected `main`. Keep deployment disabled during
+investigation. The diagnostic ignores the deployment gate and accepts no inputs.
+It uses the existing main-only production environment. It checks the current
+main SHA before the credentialed step, performs four fixed GETs without following
+redirects and evaluates the existing `remote.jq` policy. It cannot publish or
+rotate the pin. Use `python3 -B verification/hosting/test_guards.py -v` for
+offline tests with synthetic responses.
+
+Each label reports its HTTP status and whether the API returned a successful
+envelope. `000` means no HTTP status was received. A failed read does not stop
+the other three reads. Any failed read fails the job. Four successful reads
+still require a passing target policy, including the pinned deployment ID.
+Investigate any mismatch privately. Do not print response bodies or credentials.
+
+| Label | Fixed read under the account Workers API | Individual Workers Editor listed |
+| --- | --- | --- |
+| settings | [scripts/zudo-kohaku/settings](https://developers.cloudflare.com/api/workers/legacy/scripts/script-and-version-settings/methods/get/) | Yes |
+| subdomain | [scripts/zudo-kohaku/subdomain](https://developers.cloudflare.com/api/workers/legacy/scripts/subdomain/methods/get/) | Yes |
+| domains | [domains?service=zudo-kohaku](https://developers.cloudflare.com/api/workers/domains/methods/list/) | No |
+| deployments | [scripts/zudo-kohaku/deployments](https://developers.cloudflare.com/api/workers/deployments/methods/list/) | Yes |
+
+Wait for endpoint evidence before changing access. If only domains returns 403,
+review whether a separately approved metadata-only read is acceptable. The
+service filter limits results but does not narrow account-level authorization.
+Keep writes scoped to this Worker. [Get Worker](https://developers.cloudflare.com/api/workers/methods/get/)
+accepts the individual role and reports associated hostnames, but the documented
+domain references omit production routing and preview flags. They cannot replace
+the current domain policy. A [single domain lookup](https://developers.cloudflare.com/api/workers/domains/methods/get/)
+also cannot establish that no other domain is attached.
+
+### Rotation between releases
+
+Before the next main push, the owner verifies the successful production run,
+the deployed SHA and artifact, and a matching active deployment receipt with
+one expected version at 100% traffic. Repeat the exposure and smoke checks
+above. Use the existing GitHub owner session to update only the expected
+deployment ID. Confirm the new pin with the read-only preflight. Stop on any
+uncertainty. This manual step prevents unattended consecutive releases.

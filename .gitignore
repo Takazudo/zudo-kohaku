@@ -27,3 +27,7 @@ pnpm-debug.log*
 # Source materials must stay outside this public repository.
 private/
 *.zip
+
+# KiCad per-user state
+*.kicad_prl
+fp-info-cache

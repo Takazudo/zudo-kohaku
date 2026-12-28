@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "note": "照明リングの基板だけで決める値。部品、極性、外形、配置は ../contract.json が正本。角度と半径の基準も同じ。単位は mm。",
+  "sheetCenter": [150, 100],
+  "mechanicalKeepout": {"wallInnerRadius": 69.2, "screwRadius": 4.6, "note": "工程Cと合意した範囲。壁より外とねじの周囲に、部品、はんだ、露出銅、極性の印を置かない。"},
+  "resistor": {"radius": 64},
+  "d13": {"angleDeg": 38, "radius": 67.2},
+  "testPads": {
+    "TP1": {"net": "BAT+", "angleDeg": 36.5, "radius": 64},
+    "TP2": {"net": "VLED", "angleDeg": 67.5, "radius": 64},
+    "TP3": {"net": "GND", "angleDeg": 22.5, "radius": 65}
+  },
+  "vled": {"radius": 67.2, "radiusAtScrew": 69.3, "screwHalfDeg": 3.0, "transitionHalfDeg": 4.7, "width": 0.5},
+  "copper": {"gndInnerRadius": 58.6, "gndOuterRadius": 70.5, "signalWidth": 0.3, "viaDrill": 0.3, "viaDiameter": 0.6},
+  "screwCopperKeepoutRadius": 3.5,
+  "panel": {
+    "size": [160, 160],
+    "slotWidth": 2,
+    "tabs": {"count": 8, "firstDeg": 7.5, "pitchDeg": 45, "neck": 5.1},
+    "mouseBites": {"count": 6, "drill": 0.6, "pitch": 0.95, "radius": 70.9},
+    "tabCopperKeepout": {"radius": 69.6, "width": 9},
+    "fiducials": [[15, 3.85], [145, 3.85], [15, 156.15]],
+    "toolingHoles": [[5, 5], [155, 5], [5, 155], [155, 155]]
+  }
+}

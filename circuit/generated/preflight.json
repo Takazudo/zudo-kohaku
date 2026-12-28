@@ -15,8 +15,8 @@
     ]
   },
   "sources": {
-    "available": 13,
-    "selected": 13,
+    "available": 16,
+    "selected": 16,
     "linkable": 11,
     "ids": [
       "src-diode-jlc",
@@ -25,11 +25,14 @@
       "src-led-jlc",
       "src-led-outline",
       "src-led-r01-sheet",
+      "src-led-reflow",
+      "src-led-tape",
       "src-led-xinglight",
       "src-led-xon",
       "src-ph-holder",
       "src-ph-jlc",
       "src-ph-jst",
+      "src-ph-land",
       "src-resistor-jlc",
       "src-resistor-uniroyal"
     ]
@@ -164,68 +167,68 @@
     {
       "key": "source.sourceId",
       "decision": "PUBLISH",
-      "emitted": 13,
+      "emitted": 16,
       "withheld": 0
     },
     {
       "key": "source.documentTitle",
       "decision": "PUBLISH",
-      "emitted": 13,
+      "emitted": 16,
       "withheld": 0
     },
     {
       "key": "source.documentNumber",
       "decision": "PUBLISH",
-      "emitted": 13,
+      "emitted": 16,
       "withheld": 0
     },
     {
       "key": "source.revision",
       "decision": "PUBLISH",
-      "emitted": 13,
+      "emitted": 16,
       "withheld": 0
     },
     {
       "key": "source.documentDate",
       "decision": "PUBLISH",
-      "emitted": 13,
+      "emitted": 16,
       "withheld": 0
     },
     {
       "key": "source.retrievalDate",
       "decision": "PUBLISH",
-      "emitted": 13,
+      "emitted": 16,
       "withheld": 0
     },
     {
       "key": "source.authorityClass",
       "decision": "PUBLISH",
-      "emitted": 13,
+      "emitted": 16,
       "withheld": 0
     },
     {
       "key": "source.availability",
       "decision": "PUBLISH",
-      "emitted": 13,
+      "emitted": 16,
       "withheld": 0
     },
     {
       "key": "source.locator",
       "decision": "PUBLISH",
-      "emitted": 13,
+      "emitted": 16,
       "withheld": 0
     },
     {
       "key": "source.printedPageLabel",
       "decision": "PUBLISH",
-      "emitted": 13,
+      "emitted": 16,
       "withheld": 0
     },
     {
       "key": "source.physicalPdfPageIndex",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 13
+      "withheld": 16
     },
     {
       "key": "source.authoritativeUrl",
@@ -237,114 +240,114 @@
       "key": "source.alternateAuthoritativeUrl",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 13
+      "withheld": 16
     },
     {
       "key": "source.sha256",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 13
+      "withheld": 16
     },
     {
       "key": "source.evidenceExtract",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 13
+      "withheld": 16
     },
     {
       "key": "fact.factId",
       "decision": "PUBLISH",
-      "emitted": 31,
+      "emitted": 41,
       "withheld": 0
     },
     {
       "key": "fact.class",
       "decision": "PUBLISH",
-      "emitted": 31,
+      "emitted": 41,
       "withheld": 0
     },
     {
       "key": "fact.value",
       "decision": "PUBLISH",
-      "emitted": 31,
+      "emitted": 41,
       "withheld": 0
     },
     {
       "key": "fact.unit",
       "decision": "PUBLISH",
-      "emitted": 31,
+      "emitted": 41,
       "withheld": 0
     },
     {
       "key": "fact.conditions",
       "decision": "PUBLISH",
-      "emitted": 31,
+      "emitted": 41,
       "withheld": 0
     },
     {
       "key": "fact.locator",
       "decision": "PUBLISH",
-      "emitted": 31,
+      "emitted": 41,
       "withheld": 0
     },
     {
       "key": "fact.provenance",
       "decision": "PUBLISH",
-      "emitted": 31,
+      "emitted": 41,
       "withheld": 0
     },
     {
       "key": "fact.verdict",
       "decision": "PUBLISH",
-      "emitted": 31,
+      "emitted": 41,
       "withheld": 0
     },
     {
       "key": "fact.dependsOn",
       "decision": "PUBLISH",
-      "emitted": 31,
+      "emitted": 41,
       "withheld": 0
     },
     {
       "key": "fact.expression",
       "decision": "PUBLISH",
-      "emitted": 31,
+      "emitted": 41,
       "withheld": 0
     },
     {
       "key": "coverage.coverageId",
       "decision": "PUBLISH",
-      "emitted": 18,
+      "emitted": 21,
       "withheld": 0
     },
     {
       "key": "coverage.domain",
       "decision": "PUBLISH",
-      "emitted": 18,
+      "emitted": 21,
       "withheld": 0
     },
     {
       "key": "coverage.status",
       "decision": "PUBLISH",
-      "emitted": 18,
+      "emitted": 21,
       "withheld": 0
     },
     {
       "key": "coverage.reason",
       "decision": "PUBLISH",
-      "emitted": 18,
+      "emitted": 21,
       "withheld": 0
     },
     {
       "key": "coverage.factIds",
       "decision": "PUBLISH",
-      "emitted": 18,
+      "emitted": 21,
       "withheld": 0
     },
     {
       "key": "coverage.blockingFactIds",
       "decision": "PUBLISH",
-      "emitted": 18,
+      "emitted": 21,
       "withheld": 0
     },
     {
@@ -668,6 +671,18 @@
       "reason": "ABSOLUTE_HTTP_URL"
     },
     {
+      "sourceId": "src-led-reflow",
+      "url": "",
+      "decision": "DENY",
+      "reason": "SOURCE_NOT_LINKABLE"
+    },
+    {
+      "sourceId": "src-led-tape",
+      "url": "",
+      "decision": "DENY",
+      "reason": "SOURCE_NOT_LINKABLE"
+    },
+    {
       "sourceId": "src-led-xinglight",
       "url": "https://www.xinglight.cn/uploadfile/202601/97703459fc3bfd9.pdf",
       "decision": "ALLOW",
@@ -698,6 +713,12 @@
       "reason": "ABSOLUTE_HTTP_URL"
     },
     {
+      "sourceId": "src-ph-land",
+      "url": "",
+      "decision": "DENY",
+      "reason": "SOURCE_NOT_LINKABLE"
+    },
+    {
       "sourceId": "src-resistor-jlc",
       "url": "https://jlcpcb.com/partdetail/C4216",
       "decision": "ALLOW",
@@ -712,12 +733,12 @@
   ],
   "counts": {
     "generatedPages": 8,
-    "publishedCoverageDomains": 18,
-    "publishedFacts": 31,
+    "publishedCoverageDomains": 21,
+    "publishedFacts": 41,
     "publishedIntegrationRules": 2,
     "publishedInteractions": 4,
     "publishedPinMaps": 4,
     "publishedRecords": 4,
-    "publishedSources": 13
+    "publishedSources": 16
   }
 }

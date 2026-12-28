@@ -70,6 +70,21 @@
       "blocking_fact_ids": [
         "fact-led-pilot"
       ]
+    },
+    {
+      "coverage_id": "cov-led-mechanical",
+      "record_id": "rec-r01-xl-4008wwc",
+      "domain": "外形と実装条件",
+      "status": "COVERED",
+      "reason": "メーカー掲載版の図と推奨条件に限る。発光中心の高さは寸法記載がない。",
+      "fact_ids": [
+        "fact-led-size",
+        "fact-led-land",
+        "fact-led-front",
+        "fact-led-reflow",
+        "fact-led-tape"
+      ],
+      "blocking_fact_ids": []
     }
   ]
 }

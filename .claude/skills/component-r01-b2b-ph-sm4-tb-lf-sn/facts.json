@@ -91,6 +91,95 @@
       "depends_on": [],
       "expression": "",
       "project_state_source": "R01 / project/r01/r01.json / verification.state, verification.holdPointsJa, parts.byLcsc"
+    },
+    {
+      "fact_id": "fact-ph-body",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "source_id": "src-ph-jst",
+      "class": "PROJECT_STATE",
+      "value": {
+        "width": 7.95,
+        "depth": 5,
+        "height": 6.6,
+        "tail": 2
+      },
+      "unit": "mm",
+      "conditions": "上向き2極の公称外形。tailは本体から出る端子の参考寸法。",
+      "locator": "p.3 Header (SMT type), Top entry figure, 2 circuits row and RoHS2 label note",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ph-land",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "source_id": "src-ph-land",
+      "class": "PROJECT_STATE",
+      "value": {
+        "tab_width": 1.6,
+        "tab_length": 3,
+        "tab_to_contact": 1.6,
+        "contact_pitch": 2,
+        "contact_width_min": 1,
+        "span_min": 7.5
+      },
+      "unit": "mm",
+      "conditions": "実装面から見た推奨パターン。固定脚が上、接点が下の向きで回路番号1は左端。",
+      "locator": "p.1 PC board layout and Assembly layout, SMT type, SM4 top entry figures",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ph-mated",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "source_id": "src-ph-land",
+      "class": "PROJECT_STATE",
+      "value": 8.6,
+      "unit": "mm",
+      "conditions": "基板面からかん合後のハウジング上端までの参考寸法。電線の曲げを含まない。",
+      "locator": "p.1 PC board layout and Assembly layout, SMT type, SM4 top entry figures",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ph-holder-size",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "source_id": "src-ph-holder",
+      "class": "PROJECT_STATE",
+      "value": {
+        "length": 52.0,
+        "width": 23.5,
+        "height": 6.2,
+        "tolerance": 0.5,
+        "lead": 150,
+        "lead_tolerance": 5
+      },
+      "unit": "mm",
+      "conditions": "BT1の図面の外形。スイッチつまみの出代とストロークは寸法記載がない。",
+      "locator": "Title block, specification rows 2, 5 and wire dimension figure",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-ph-red",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "source_id": "src-ph-holder",
+      "class": "PROJECT_STATE",
+      "value": "赤線はPHR-2の回路番号1に入る。",
+      "unit": "NONE",
+      "conditions": "BT1図面のハウジングの向きとJST p.2の番号図を照合した読み取り。秋月の商品写真とも一致。赤が正極であることを含め、現物をテスターで確認する。",
+      "locator": "Title block, specification rows 2, 5 and wire dimension figure",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
     }
   ]
 }

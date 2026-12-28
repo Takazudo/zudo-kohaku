@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "revision": "R02",
+  "stage": "A",
+  "date": "2026-12-29",
+  "status": "試作設計の入力。実機未検証。製造用データではありません。",
+  "precedence": "R01から変えない値もここに再掲する。BとCはこのファイルを参照し、変更が必要なら先にこのファイルを改訂する。R01の履歴ファイルは変更しない。",
+  "confidence": {
+    "source": "メーカー資料に数値がある",
+    "derived": "メーカー資料の図または複数資料から読み取った、または計算した",
+    "choice": "R02の設計上の選択",
+    "r01": "R01から引き継ぐ寸法案",
+    "bench": "現物で確かめるまで確定しない"
+  },
+  "frame": {
+    "units": "mm",
+    "mechanical": "原点は中心軸と底ぶた下面。上から見て右が+x、背面が+y、角度は右が0度で反時計回りが正。zは上向き。",
+    "kicad": "F.Cuを下向きの実装面とする。KiCadの画面（右がX、下がY）は基板を下から見た図になる。中心(Xc, Yc)に対し X = Xc - x、Y = Yc - y。",
+    "footprintAngle": "下のlocalFrameで描いたフットプリントを角度thetaに置くとき、KiCadの回転角は 270 - theta 度。",
+    "basis": "choice"
+  },
+  "circuit": {
+    "nets": ["BAT+", "VLED", "GND", "LED1_A", "LED2_A", "LED3_A", "LED4_A", "LED5_A", "LED6_A", "LED7_A", "LED8_A", "LED9_A", "LED10_A", "LED11_A", "LED12_A"],
+    "connections": {
+      "J1": {"1": "BAT+", "2": "GND", "MP": "無接続（機械固定）"},
+      "D13": {"2": "BAT+", "1": "VLED"},
+      "R1-R12": {"1": "VLED", "2": "LEDn_A"},
+      "D1-D12": {"2": "LEDn_A", "1": "GND"}
+    },
+    "testPads": ["BAT+", "VLED", "GND"],
+    "model": {"ledV": 2.7, "d13V": 0.6, "resistorOhms": 33000, "note": "R01の仮定値。実測ではない。"},
+    "estimatesMa": [
+      {"supplyV": 6.0, "lit12": 0.98, "lit6": 0.49},
+      {"supplyV": 5.6, "lit12": 0.84, "lit6": 0.42},
+      {"supplyV": 4.8, "lit12": 0.55, "lit6": 0.27}
+    ],
+    "upperBoundMa": {"supplyV": 6.4, "resistorTolerance": 0.01, "branch": 0.196, "lit12": 2.351, "basis": "LEDとD13の電圧降下を0とした比較用上限"}
+  },
+  "variants": {
+    "basis": "choice",
+    "sharedBareBoard": true,
+    "L12": {"fitted": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11", "D12", "D13", "R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11", "R12", "J1"], "dnp": []},
+    "L6": {"fitted": ["D1", "D3", "D5", "D7", "D9", "D11", "D13", "R1", "R3", "R5", "R7", "R9", "R11", "J1"], "dnp": ["D2", "D4", "D6", "D8", "D10", "D12", "R2", "R4", "R6", "R8", "R10", "R12"]}
+  },
+  "parts": {
+    "LED": {
+      "refs": "D1-D12", "manufacturer": "XINGLIGHT", "mpn": "XL-4008WWC", "lcsc": "C5440667",
+      "pads": {"1": "K（マーク側）", "2": "A"},
+      "localFrame": "基板を下、発光面を画面上(-Y)に向ける。原点は2つのパッドの中心。パッド1(K)は右、パッド2(A)は左。",
+      "padCentersLocal": {"1": [1.85, 0], "2": [-1.85, 0]},
+      "padSize": [1.6, 1.1],
+      "body": {"length": 4.0, "depth": 1.4, "height": 0.8, "tolerance": 0.25},
+      "emittingFaceFromPadCenter": 1.0,
+      "windowWidth": 1.8,
+      "windowHeightFromBoard": [0.11, 0.73],
+      "opticalAxisFromBoard": 0.42,
+      "reflowC": {"peak": 240, "tolerance": 5, "maxSeconds": 6, "maxCycles": 2},
+      "moisture": "MSL 2a-3",
+      "basis": {"pads": "source", "body": "source", "padSize": "source", "reflowC": "source", "localFrame": "derived", "emittingFaceFromPadCenter": "derived", "windowHeightFromBoard": "derived", "opticalAxisFromBoard": "derived"}
+    },
+    "RES": {"refs": "R1-R12", "manufacturer": "UNI-ROYAL", "mpn": "0603WAF3302T5E", "lcsc": "C4216", "ohms": 33000, "package": "0603", "polarity": null},
+    "DIO": {"refs": "D13", "manufacturer": "Jiangsu Changjing", "mpn": "1N4148WS", "lcsc": "C2128", "package": "SOD-323", "pads": {"1": "K（帯側）", "2": "A"}},
+    "CONN": {
+      "refs": "J1", "manufacturer": "JST", "mpn": "B2B-PH-SM4-TB(LF)(SN)", "lcsc": "C160352",
+      "footprint": "JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical",
+      "footprintSource": "KiCad公式 kicad-footprints コミット a2aff252521d9e11c0b157b3d99c910e47f3ccfc で寸法を照合",
+      "pads": {"1": "回路番号1", "2": "回路番号2", "MP": "固定脚"},
+      "localFrame": "KiCad公式フットプリントの向き。接点の端子が画面下(+Y)、パッド1が左。",
+      "bodyCenterLocal": [0, -1.75],
+      "body": {"width": 7.95, "depth": 5, "height": 6.6},
+      "matedHeight": 8.6,
+      "matingHousing": {"mpn": "PHR-2", "width": 5.8, "depth": 4.5},
+      "matingDirection": "下向き(-z)に抜き差し",
+      "basis": {"pads": "source", "body": "source", "matedHeight": "source"}
+    }
+  },
+  "placement": {
+    "assembledFace": "下面のみ",
+    "ring": {"insideDiameter": 116.2, "outsideDiameter": 142, "thickness": 1.6, "layers": 2, "bottomZ": 20.6, "basis": "r01"},
+    "leds": {"count": 12, "firstDeg": 15, "pitchDeg": 30, "order": "D1が15度、番号順に反時計回り", "emittingFaceRadius": 58.5, "padCenterRadius": 59.5, "opticalAxisZ": 20.18, "basis": "r01"},
+    "j1": {"angleDeg": 30, "bodyCenterRadius": 64, "footprintOriginRadius": 65.75, "tail": "接点の端子を外周へ向ける。パッド1は角度が大きい側になる。", "basis": "choice"},
+    "screws": {"thread": "M3", "count": 6, "radius": 65, "firstDeg": 0, "pitchDeg": 60, "hole": 3.4, "basis": "r01"},
+    "ledKeepout": "各LEDの発光面から内周まで部品、シルク、タブを置かない。"
+  },
+  "mechanical": {
+    "outsideDiameter": 142,
+    "windowDiameter": 104.4,
+    "acrylic": {"diameter": 115.2, "thickness": 3, "bottomZ": 18.7},
+    "stackBottomUp": {"lid": 2, "batteryRoom": 12, "artBoard": 1.6, "spacer": 5, "ring": 1.6, "topFrame": 1.6},
+    "lightGuide": {
+      "note": "底絵基板の上面を基準にすると、ふたや電池室の公差は光軸に影響しない。",
+      "opticalAxisAboveArtBoard": 4.58, "acrylicCenterAboveArtBoard": 4.6,
+      "windowToAcrylicFaceMin": 1.17, "gapToAcrylic": 0.9, "ringToAcrylic": 0.5
+    },
+    "j1Opening": {"tangential": 12, "radial": 9, "centerRadius": 64, "angleDeg": 30, "headerEndZ": 14.0, "matedEndZ": 12.0, "belowArtBoard": 2.0, "wireSpace": 10.0},
+    "basis": "r01"
+  },
+  "batteryHolder": {
+    "ref": "BT1", "manufacturer": "COMF", "mpn": "CH01-2032-ASTH150MM", "orderCode": "秋月電子 112666",
+    "drawing": "CH01ASTH-0917A, 2017-09-27",
+    "body": {"length": 52.0, "width": 23.5, "height": 6.2, "tolerance": 0.5},
+    "end": "スイッチと電線のある端は平ら、反対端は半円",
+    "lead": {"length": 150, "tolerance": 5, "wire": "UL1007 AWG26 赤・黒"},
+    "plug": "JST PHR-2 + SPH-002T-P0.5S",
+    "switch": "SS-12D01G4",
+    "screwBosses": {"count": 2, "spacing": 14.5, "fromSwitchEnd": 29.0, "counterbore": 4.0, "hole": 1.6},
+    "scaledFromDrawing": {
+      "note": "図面に数値がなく、図の縮尺から測った参考値。±0.3程度の読み取り誤差がある。Cは余裕を取り、現物で確かめる。",
+      "view": "ON/OFFの文字がある面を手前、スイッチ端を右に見た向き",
+      "leverProtrusion": 2.6, "leverWidth": 1.6, "leverHeight": 1.5,
+      "leverCenterFromWireSideEdge": 15.1, "leverCenterFromLabelFace": 3.4,
+      "redWireFromWireSideEdge": 4.0, "blackWireFromWireSideEdge": 5.3,
+      "drawnPosition": "OFF", "onDirection": "電線側", "travel": null
+    },
+    "polarity": {"red": "PHR-2 回路番号1 = J1パッド1 = BAT+", "black": "PHR-2 回路番号2 = J1パッド2 = GND", "basis": "derived", "confirm": "bench"},
+    "cover": "秋月の写真では、ON/OFFの文字がある側のカバーが半円端から起き上がる。"
+  },
+  "assembly": {
+    "supplier": "JLCPCB",
+    "process": "Standard PCBA",
+    "reason": "LEDの推奨最高温度は240±5 ℃。Economicのリフローは255±5 ℃固定、Standardは240±5 ℃。",
+    "reflowC": {"economic": [255, 5], "standard": [240, 5]},
+    "requirements": {"edgeRailMin": 5, "fiducials": "3-4個、銅1 mm・開口2 mm", "fiducialEdgeClearanceMin": 3.35, "panelMm": [70, 250], "toolingHole": 2},
+    "inBorePanelRule": "内周側の捨て板タブの切り残しを、LEDの正面とアクリルの位置決め3点に置かない。リングとアクリルのすき間は0.5しかない。",
+    "polarityMarks": "D1-D13のカソード側とJ1の1番をシルクで示す。JLCPCBはCPLとシルクが食い違うとシルクを優先する。",
+    "confirmPlacement": "Confirm Parts PlacementをYes、自動確定なしで依頼する。",
+    "easyedaPadNumbers": "JLCPCB側のライブラリはLEDのパッド番号がメーカー図と逆（1=A、2=K）。物理的な左右は一致する。J1の0度は180度異なる。"
+  },
+  "catalog": {
+    "retrievedAt": "2026-12-28T18:25Z",
+    "fields": "JLCPCB部品ページのoverseasStockCount、canPresaleNumber、componentLibraryTypeと最小数量帯の単価。発注時まで変動する参考値。",
+    "parts": {
+      "C5440667": {"stock": 9355, "available": 9305, "class": "Extended", "usdEach": 0.0623, "perSet": 12},
+      "C4216": {"stock": 1684874, "available": 1434962, "class": "Basic", "usdEach": 0.0018, "perSet": 12},
+      "C2128": {"stock": 3600683, "available": 3079053, "class": "Basic", "usdEach": 0.0099, "perSet": 1},
+      "C160352": {"stock": 115291, "available": 112713, "class": "Extended", "usdEach": 0.2056, "perSet": 1}
+    },
+    "alternatives": {
+      "C2843774": {"mpn": "XL-4008UWC", "stock": 4461, "use": "LEDと同じ外形だが6000-6500 K。色が要件に合わないため不採用。"},
+      "C31850": {"mpn": "0603WAF2202T5E", "stock": 2681097, "use": "22 kΩの比較用"},
+      "C25819": {"mpn": "0603WAF4702T5E", "stock": 4451913, "use": "47 kΩの比較用"},
+      "C191023": {"mpn": "1N5819WS", "stock": 5170056, "use": "D13の順電圧を下げる候補。逆漏れ電流が大きいため、初回は使わない。"},
+      "C295747": {"mpn": "S2B-PH-SM4-TB(LF)(SN)", "stock": 24000, "use": "J1の横向き品。抜き差し方向が変わるため不採用。"}
+    },
+    "holder": {"priceJpy": 190, "webStock": 1057}
+  },
+  "cost": {
+    "basis": "JLCPCB PCB Assembly Cost（2026-10-22更新）の単価でL12を5台・20台実装した計算。基板代、送料、税、部品の最低数量とロスを含まない。",
+    "feesUsd": {
+      "standard": {"setup": 25.56, "stencil": 8.21, "feederPerPart": 1.53, "minPerBoard": 0.48, "packing": 0.5, "confirm": 0.45, "fixture": 16.42},
+      "economic": {"setup": 8.18, "stencil": 1.53, "feederPerExtended": 3.07, "joint": 0.0016, "confirm": 0.45}
+    },
+    "jointsPerBoard": 54,
+    "assemblyUsd": {
+      "5": {"standard": 43.24, "standardWithFixture": 59.66, "economic": 16.73},
+      "20": {"standard": 50.44, "standardWithFixture": 66.86, "economic": 18.03}
+    },
+    "partsUsdPerBoard": 0.98,
+    "unknown": ["治具費（2個分16.42）が必ずかかるか", "EconomicとStandardの差額が小さい場合の手数料（14.93以上）", "捨て板の除去費"]
+  },
+  "open": [
+    {"id": "O1", "owner": "発注前", "item": "BT1の現物1個で、赤線がJ1の1番かつ正極であることをテスターで確認する。違う場合はJ1のネットを入れ替える。", "blocks": "発注"},
+    {"id": "O2", "owner": "C", "item": "BT1のつまみのストローク、カバーの開き方と必要な高さ、外形を現物で測る。", "blocks": "筐体の確定"},
+    {"id": "O3", "owner": "C", "item": "開口12×9でPHR-2をつかんで抜けるか。底絵基板の下に出るのは2.0だけで、電線を引いて抜かない方法が必要。", "blocks": "底絵基板の外形"},
+    {"id": "O4", "owner": "B", "item": "リングの支持方法と捨て板の可否。工場の個別判断が必要。", "blocks": "面付け"},
+    {"id": "O5", "owner": "B", "item": "J1に吸着用キャップがない（TBはテープなし品）。JLCPCBが自動実装できるかをDFMで確認する。", "blocks": "発注"},
+    {"id": "O6", "owner": "試作後", "item": "約0.1 mAでの明るさ、色、むら、枝ごとの電流、電池の持ち。", "blocks": "量産判断"},
+    {"id": "O7", "owner": "発注前", "item": "暖白色で同じ外形の代替LEDは見つかっていない。発注時に在庫と納入ロットの仕様を再確認する。", "blocks": "発注"}
+  ]
+}

@@ -55,7 +55,7 @@
       "windowHeightFromBoard": [0.11, 0.73],
       "opticalAxisFromBoard": 0.42,
       "reflowC": {"peak": 240, "tolerance": 5, "maxSeconds": 6, "maxCycles": 2},
-      "moisture": "MSL 2a-3",
+      "moisture": "MSL 3",
       "basis": {"pads": "source", "body": "source", "padSize": "source", "reflowC": "source", "localFrame": "derived", "emittingFaceFromPadCenter": "derived", "windowHeightFromBoard": "derived", "opticalAxisFromBoard": "derived"}
     },
     "RES": {"refs": "R1-R12", "manufacturer": "UNI-ROYAL", "mpn": "0603WAF3302T5E", "lcsc": "C4216", "ohms": 33000, "package": "0603", "polarity": null},
@@ -90,7 +90,7 @@
     "lightGuide": {
       "note": "底絵基板の上面を基準にすると、ふたや電池室の公差は光軸に影響しない。",
       "opticalAxisAboveArtBoard": 4.58, "acrylicCenterAboveArtBoard": 4.6,
-      "windowToAcrylicFaceMin": 1.17, "gapToAcrylic": 0.9, "ringToAcrylic": 0.5
+      "windowToAcrylicFaceNominal": 1.17, "gapToAcrylic": 0.9, "ringToAcrylic": 0.5
     },
     "j1Opening": {"tangential": 12, "radial": 9, "centerRadius": 64, "angleDeg": 30, "headerEndZ": 14.0, "matedEndZ": 12.0, "belowArtBoard": 2.0, "wireSpace": 10.0},
     "basis": "r01"
@@ -109,7 +109,8 @@
       "view": "ON/OFFの文字がある面を手前、スイッチ端を右に見た向き",
       "leverProtrusion": 2.6, "leverWidth": 1.6, "leverHeight": 1.5,
       "leverCenterFromWireSideEdge": 15.1, "leverCenterFromLabelFace": 3.4,
-      "redWireFromWireSideEdge": 4.0, "blackWireFromWireSideEdge": 5.3,
+      "wireExitFromWireSideEdge": [4.0, 5.3], "wireOrderAtExit": null,
+      "wireOrderNote": "図面は赤が側面に近く、秋月の写真1、3、4は黒が側面に近い。並びは未確定。プラグ側の並びは図面と写真で一致する。",
       "drawnPosition": "OFF", "onDirection": "電線側", "travel": null
     },
     "polarity": {"red": "PHR-2 回路番号1 = J1パッド1 = BAT+", "black": "PHR-2 回路番号2 = J1パッド2 = GND", "basis": "derived", "confirm": "bench"},
@@ -118,13 +119,22 @@
   "assembly": {
     "supplier": "JLCPCB",
     "process": "Standard PCBA",
-    "reason": "LEDの推奨最高温度は240±5 ℃。Economicのリフローは255±5 ℃固定、Standardは240±5 ℃。",
+    "reason": "LEDの推奨最高温度は240±5 ℃。Economicのリフローは255±5 ℃固定、Standardは240±5 ℃。LED資料p.6の無鉛リフロー試験は255 +0/-5 ℃、5-10秒で、Economicの上限260 ℃はこれも超える。",
     "reflowC": {"economic": [255, 5], "standard": [240, 5]},
-    "requirements": {"edgeRailMin": 5, "fiducials": "3-4個、銅1 mm・開口2 mm", "fiducialEdgeClearanceMin": 3.35, "panelMm": [70, 250], "toolingHole": 2},
+    "requirements": {"edgeRailMin": 5, "fiducials": "3-4個、銅1 mm・開口2 mm", "fiducialCopperToPanelEdgeMin": 3.35, "fiducialCenterToPanelEdge": 3.85, "fiducialCopperDiameter": 1, "fiducialMaskDiameter": 2, "panelMm": [70, 250], "toolingHole": 2},
     "inBorePanelRule": "内周側の捨て板タブの切り残しを、LEDの正面とアクリルの位置決め3点に置かない。リングとアクリルのすき間は0.5しかない。",
     "polarityMarks": "D1-D13のカソード側とJ1の1番をシルクで示す。JLCPCBはCPLとシルクが食い違うとシルクを優先する。",
     "confirmPlacement": "Confirm Parts PlacementをYes、自動確定なしで依頼する。",
-    "easyedaPadNumbers": "JLCPCB側のライブラリはLEDのパッド番号がメーカー図と逆（1=A、2=K）。物理的な左右は一致する。J1の0度は180度異なる。"
+    "easyeda": {
+      "finding": "EasyEDAのライブラリはLEDのパッド番号がメーカー図と逆（1=A、2=K）。物理的な左右は一致する。J1の0度は180度異なる。",
+      "source": "easyeda2kicad 1.0.1 でC5440667とC160352を取得し、変換後のフットプリントを確認",
+      "retrievedAt": "2026-12-28T18:24Z",
+      "sha256": {
+        "C5440667": "3b5e031660a0b38386c0b599478b326dc2f00d8d07c8043bfefd12e49ba1143c",
+        "C160352": "794e1e1248073ff8a87088677cc073b6a6a3bc41d0a83f27765b3aa153c4ebce"
+      },
+      "limit": "独立した再取得は403で未確認。CPLの回転はO8で照合する。"
+    }
   },
   "catalog": {
     "retrievedAt": "2026-12-28T18:25Z",
@@ -156,15 +166,17 @@
       "20": {"standard": 50.44, "standardWithFixture": 66.86, "economic": 18.03}
     },
     "partsUsdPerBoard": 0.98,
-    "unknown": ["治具費（2個分16.42）が必ずかかるか", "EconomicとStandardの差額が小さい場合の手数料（14.93以上）", "捨て板の除去費"]
+    "unknown": ["治具費（2個分16.42）が必ずかかるか", "捨て板の除去費"]
   },
   "open": [
     {"id": "O1", "owner": "発注前", "item": "BT1の現物1個で、赤線がJ1の1番かつ正極であることをテスターで確認する。違う場合はJ1のネットを入れ替える。", "blocks": "発注"},
-    {"id": "O2", "owner": "C", "item": "BT1のつまみのストローク、カバーの開き方と必要な高さ、外形を現物で測る。", "blocks": "筐体の確定"},
+    {"id": "O2", "owner": "C", "item": "BT1のつまみのストローク、カバーの開き方と必要な高さ、外形、ケース出口の赤黒の並びを現物で測る。並びは図面と写真で逆になっている。", "blocks": "筐体の確定"},
     {"id": "O3", "owner": "C", "item": "開口12×9でPHR-2をつかんで抜けるか。底絵基板の下に出るのは2.0だけで、電線を引いて抜かない方法が必要。", "blocks": "底絵基板の外形"},
     {"id": "O4", "owner": "B", "item": "リングの支持方法と捨て板の可否。工場の個別判断が必要。", "blocks": "面付け"},
     {"id": "O5", "owner": "B", "item": "J1に吸着用キャップがない（TBはテープなし品）。JLCPCBが自動実装できるかをDFMで確認する。", "blocks": "発注"},
     {"id": "O6", "owner": "試作後", "item": "約0.1 mAでの明るさ、色、むら、枝ごとの電流、電池の持ち。", "blocks": "量産判断"},
-    {"id": "O7", "owner": "発注前", "item": "暖白色で同じ外形の代替LEDは見つかっていない。発注時に在庫と納入ロットの仕様を再確認する。", "blocks": "発注"}
+    {"id": "O7", "owner": "発注前", "item": "暖白色で同じ外形の代替LEDは見つかっていない。発注時に在庫と納入ロットの仕様を再確認する。", "blocks": "発注"},
+    {"id": "O8", "owner": "D", "item": "CPLの回転を、JLCPCBの部品配置図でD1-D13のカソードとJ1の1番について照合する。EasyEDA側の番号と0度は1回の取得だけで確認した。", "blocks": "発注"},
+    {"id": "O9", "owner": "C", "item": "光軸の余裕1.17は公称値。LED外形の±0.25、円板の板厚、支持高さの公差を含めて計算する。", "blocks": "円板と支持部の確定"}
   ]
 }

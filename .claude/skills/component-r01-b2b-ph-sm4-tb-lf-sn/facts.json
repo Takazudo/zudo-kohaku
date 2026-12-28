@@ -174,7 +174,7 @@
       "class": "PROJECT_STATE",
       "value": "赤線はPHR-2の回路番号1に入る。",
       "unit": "NONE",
-      "conditions": "BT1図面のハウジングの向きとJST p.2の番号図を照合した読み取り。秋月の商品写真とも一致。赤が正極であることを含め、現物をテスターで確認する。",
+      "conditions": "BT1図面のハウジングの向きとJST p.2の番号図を照合した読み取り。秋月の商品写真とも、プラグ側の並びは一致。ケース出口の並びは図面と写真で逆。赤が正極であることを含め、現物をテスターで確認する。",
       "locator": "Title block, specification rows 2, 5 and wire dimension figure",
       "provenance": "UNVERIFIED",
       "verdict": "NEEDS BENCH",

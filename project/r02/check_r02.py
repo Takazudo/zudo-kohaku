@@ -7,6 +7,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+R01 = json.loads((ROOT / "project/r01/r01.json").read_text(encoding="utf-8"))
 SKILLS = ROOT / ".claude/skills"
 DOCS = ROOT / "doc/src/content/docs"
 
@@ -54,6 +55,66 @@ def check_circuit(d):
                   for r in (f"R{n}" for n in range(1, 13))), f"{name} branch halves")
 
 
+def check_polarity(d):
+    """Pin numbers and nets reviewed against the manufacturer drawings; edit only with new evidence."""
+    check(d["circuit"]["connections"] == {
+        "J1": {"1": "BAT+", "2": "GND", "MP": "無接続（機械固定）"},
+        "D13": {"2": "BAT+", "1": "VLED"},
+        "R1-R12": {"1": "VLED", "2": "LEDn_A"},
+        "D1-D12": {"2": "LEDn_A", "1": "GND"},
+    }, "Net assignment")
+    parts = d["parts"]
+    for name in ("LED", "DIO"):
+        check([parts[name]["pads"][n][0] for n in "12"] == ["K", "A"], f"{name} pad polarity")
+    check(facts("component-r01-xl-4008wwc")["fact-led-drawing"] == "②＋、①−（マーク側）", "LED evidence")
+    check("右が①−" in facts("component-r01-xl-4008wwc")["fact-led-front"]
+          and parts["LED"]["padCentersLocal"]["1"][0] > 0 > parts["LED"]["padCentersLocal"]["2"][0],
+          "LED cathode side")
+    check("帯がカソード" in facts("component-r01-1n4148ws-c2128")["fact-diode-stripe"], "D13 evidence")
+    check("回路番号1" in facts("component-r01-b2b-ph-sm4-tb-lf-sn")["fact-ph-red"], "BT1 evidence")
+    wires = d["batteryHolder"]["polarity"]
+    check(wires["red"].endswith("回路番号1 = J1パッド1 = BAT+")
+          and wires["black"].endswith("回路番号2 = J1パッド2 = GND")
+          and wires["confirm"] == "bench", "BT1 wire colours")
+    check(d["batteryHolder"]["scaledFromDrawing"]["wireOrderAtExit"] is None, "Wire order is unresolved")
+
+
+def check_r01_carryover(d):
+    old, at, m, bt1 = R01["mechanical"], d["placement"], d["mechanical"], d["batteryHolder"]
+    ring = at["ring"]
+    check((ring["insideDiameter"], ring["outsideDiameter"], m["outsideDiameter"], m["windowDiameter"]) ==
+          (old["ringInsideDiameter"], old["outsideDiameter"], old["outsideDiameter"], old["windowDiameter"]),
+          "R01 diameters")
+    check([v for v in m["stackBottomUp"].values()] == [x["thickness"] for x in old["stackBottomUp"]]
+          and ring["thickness"] == m["stackBottomUp"]["ring"], "R01 stack")
+    check((m["acrylic"]["diameter"], m["acrylic"]["thickness"], m["acrylic"]["bottomZ"]) ==
+          (old["acrylic"]["diameter"], old["acrylic"]["thickness"], old["acrylic"]["bottom"]), "R01 acrylic")
+    keys = ("count", "firstDeg", "pitchDeg")
+    check([at["leds"][k] for k in (*keys, "emittingFaceRadius")] ==
+          [old["leds"][k] for k in (*keys, "emittingFaceRadius")], "R01 LED pattern")
+    check([at["screws"][k] for k in ("thread", *keys, "radius", "hole")] ==
+          [old["screws"][k] for k in ("thread", *keys, "radius", "provisionalHoleDiameter")], "R01 screws")
+    j1, hole = old["connector"], m["j1Opening"]
+    check((at["j1"]["angleDeg"], at["j1"]["bodyCenterRadius"], hole["angleDeg"], hole["centerRadius"],
+           hole["tangential"], hole["radial"]) ==
+          (j1["angleDeg"], j1["centerRadius"], j1["angleDeg"], j1["centerRadius"],
+           j1["openingTangential"], j1["openingRadial"]), "R01 J1")
+    check([bt1["body"]["length"], bt1["body"]["width"]] == old["holder"]["bodyPlan"], "R01 holder")
+    check(d["circuit"]["model"]["resistorOhms"] == R01["electrical"]["model"]["resistorOhms"]
+          == d["parts"]["RES"]["ohms"], "R01 resistor")
+
+
+def check_assembly(d):
+    need, reflow = d["assembly"]["requirements"], d["assembly"]["reflowC"]
+    centre = need["fiducialCenterToPanelEdge"]
+    close(centre - need["fiducialCopperDiameter"] / 2, need["fiducialCopperToPanelEdgeMin"], "Fiducial edge")
+    check(centre + need["fiducialMaskDiameter"] / 2 <= need["edgeRailMin"], "Fiducial fits the rail")
+    check(d["assembly"]["process"] == "Standard PCBA" and reflow["economic"] == [255, 5], "Process")
+    check(d["parts"]["LED"]["moisture"] == "MSL 3", "LED moisture level")
+    std, eco = d["cost"]["assemblyUsd"]["5"]["standard"], d["cost"]["assemblyUsd"]["5"]["economic"]
+    check(std - eco >= 14.93, "Handling fee does not apply")
+
+
 def check_geometry(d):
     led, conn, at, m = d["parts"]["LED"], d["parts"]["CONN"], d["placement"], d["mechanical"]
     face = at["leds"]["emittingFaceRadius"]
@@ -63,6 +124,9 @@ def check_geometry(d):
         x, y = place((0, -led["emittingFaceFromPadCenter"]), at["leds"]["padCenterRadius"], theta)
         close(math.hypot(x, y), face, "Emitting face radius")
         close(math.degrees(math.atan2(y, x)) % 360, theta % 360, "LED angle")
+        x, y = place(led["padCentersLocal"]["1"], at["leds"]["padCenterRadius"], theta)
+        turn = (math.degrees(math.atan2(y, x)) - theta + 180) % 360 - 180
+        check(-5 < turn < 0, "LED cathode lies at the smaller angle")
     inner = at["ring"]["insideDiameter"] / 2
     check(at["leds"]["padCenterRadius"] - led["padSize"][1] / 2 - inner >= 0.3, "LED pad to edge")
     j1 = at["j1"]
@@ -81,7 +145,7 @@ def check_geometry(d):
     close(bottom + acrylic["thickness"] / 2, guide["acrylicCenterAboveArtBoard"], "Acrylic centre")
     low, high = led["windowHeightFromBoard"]
     margin = min(s["spacer"] - high - bottom, bottom + acrylic["thickness"] - s["spacer"] + low)
-    close(margin, guide["windowToAcrylicFaceMin"], "Window margin")
+    close(margin, guide["windowToAcrylicFaceNominal"], "Window margin")
     close(face - acrylic["diameter"] / 2, guide["gapToAcrylic"], "Optical gap")
     close(inner - acrylic["diameter"] / 2, guide["ringToAcrylic"], "Ring gap")
     hole = m["j1Opening"]
@@ -145,8 +209,13 @@ def check_articles(d):
               in parts, "Cost table")
 
 
+def validate(d):
+    for step in (check_circuit, check_polarity, check_r01_carryover, check_assembly,
+                 check_geometry, check_cost, check_evidence, check_articles):
+        step(d)
+
+
 if __name__ == "__main__":
     data = json.loads((HERE / "contract.json").read_text(encoding="utf-8"))
-    for step in (check_circuit, check_geometry, check_cost, check_evidence, check_articles):
-        step(data)
+    validate(data)
     print("R02 contract: circuit, variants, geometry, cost, evidence and articles agree. Physical testing: NOT RUN.")

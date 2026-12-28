@@ -31,3 +31,4 @@ private/
 # KiCad per-user state
 *.kicad_prl
 fp-info-cache
+__pycache__/

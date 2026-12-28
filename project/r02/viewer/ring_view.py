@@ -28,6 +28,8 @@ MATERIALS = {
 CAD_COLOR = {  # sRGB-ish keys as KiCad writes them, rounded
     (0.42, 0.45, 0.29): "fr4", (0.70, 0.61, 0.0): "copper", (0.5, 0.5, 0.5): "pads", (0.08, 0.20, 0.14): "mask", (1.0, 1.0, 1.0): "silk",
 }
+# KiCad leaves 0.015 mm between copper and mask, which flickers at normal viewing distance. Display only.
+LIFT = {"mask": 0.08, "silk": 0.12}
 BODY = {"body": "led", "window": "window", "cathode_mark": "mark", "housing": "connector"}
 
 
@@ -79,6 +81,7 @@ def main(source, target):
     for (part, kind), chunks in found.items():
         points = np.concatenate(chunks)
         x, y, z = points[..., 0], points[..., 1], points[..., 2]
+        y = y + np.where(y > seat / 2, 1, -1) * LIFT.get(kind, 0)
         parts.append((part, kind, np.stack([XC - x, RING_BOTTOM + seat - y, z - YC], axis=-1)))
     glb.write(target, parts, MATERIALS)
     print(f"{target.name}: {len(parts)} pieces, {sum(len(p[2]) for p in parts)} triangles, {target.stat().st_size} bytes")

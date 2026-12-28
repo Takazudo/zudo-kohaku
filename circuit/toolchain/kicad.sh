@@ -3,7 +3,7 @@
 set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 repo=$(cd "$here/../.." && pwd)
-image=${KICAD_IMAGE:-$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["kicad"]["image"])' "$here/toolchain.json")}
+image=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["kicad"]["image"])' "$here/toolchain.json")
 work=$(pwd)
 if [[ "$work" != "$repo" && "$work" != "$repo"/* ]]; then
   echo "kicad.sh: run this from inside $repo; nothing else is mounted" >&2

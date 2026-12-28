@@ -15,4 +15,5 @@ mkdir -p "$cache"
     touch "$venv/.ready"
   fi
 ) 9>"$cache/.lock"
+unset PYTHONPATH PYTHONHOME
 exec "$venv/bin/python" "$@"

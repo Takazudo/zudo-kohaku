@@ -1,0 +1,1290 @@
+(kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0") (uuid "74fd0862-fcfb-547e-b589-4f3231bb0910") (paper "A3")
+(title_block (title "Kohaku R02 lighting ring") (date "2026-12-29") (rev "R02") (comment 1 "Prototype design data. Physical tests: NOT RUN."))
+(lib_symbols
+(symbol "kohaku-ring:XL-4008WWC"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "XL-4008WWC"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "kohaku-ring:LED_XL-4008WWC"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "LED diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "XL-4008WWC_0_1"
+			(polyline
+				(pts
+					(xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 -0.762) (xy -3.302 -2.286) (xy -2.54 -2.286) (xy -3.302 -2.286) (xy -3.302 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 0) (xy 1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 -1.27) (xy -1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "XL-4008WWC_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "kohaku-ring:0603WAF3302T5E"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0603WAF3302T5E"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "kohaku-ring:R_0603_1608Metric"
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "0603WAF3302T5E_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "0603WAF3302T5E_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "kohaku-ring:1N4148WS"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "kohaku-ring:D_SOD-323"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" "D"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "1N4148WS_0_1"
+			(polyline
+				(pts
+					(xy -1.27 1.27) (xy -1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "1N4148WS_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "kohaku-ring:B2B-PH-SM4-TB"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "B2B-PH-SM4-TB"
+			(at 1.27 -5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "kohaku-ring:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connectable mounting pin connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??-1MP*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "B2B-PH-SM4-TB_1_1"
+			(rectangle
+				(start -1.27 1.27)
+				(end 1.27 -3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.016 -4.572) (xy 1.016 -4.572)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(text "Mounting"
+				(at 0 -4.191 0)
+				(effects
+					(font
+						(size 0.381 0.381)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -7.62 90)
+				(length 3.048)
+				(name "MountPin"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "MP"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "kohaku-ring:TestPad"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.762)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "TP"
+			(at 0 6.858 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TestPad"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "kohaku-ring:TestPoint_Pad_D1.5mm"
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "test point tp"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Pin* Test*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "TestPad_0_1"
+			(circle
+				(center 0 3.302)
+				(radius 0.762)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "TestPad_1_1"
+			(pin passive line
+				(at 0 0 90)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
+(symbol (lib_id "kohaku-ring:B2B-PH-SM4-TB") (at 35.56 101.60 0) (mirror y) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "1c0e0587-9c62-5e8c-aa90-72f75b728dae")
+(property "Reference" "J1" (at 29.56 94.60 0) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Value" "B2B-PH-SM4-TB(LF)(SN)" (at 29.56 96.80 0) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Footprint" "kohaku-ring:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical" (at 29.56 96.80 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Datasheet" "" (at 29.56 96.80 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Description" "" (at 29.56 96.80 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Manufacturer" "JST" (at 29.56 96.80 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "MPN" "B2B-PH-SM4-TB(LF)(SN)" (at 29.56 96.80 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "LCSC" "C160352" (at 29.56 96.80 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "J1") (unit 1) ))))
+(no_connect (at 35.56 109.22) (uuid "62ee7356-f14e-5479-90c4-6d4fb6da7448"))
+(symbol (lib_id "kohaku-ring:1N4148WS") (at 63.50 101.60 180)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "5e79762a-a6db-5952-beda-0e11cb18f837")
+(property "Reference" "D13" (at 60.50 95.60 0) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Value" "1N4148WS" (at 60.50 97.80 0) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Footprint" "kohaku-ring:D_SOD-323" (at 60.50 97.80 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Datasheet" "" (at 60.50 97.80 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Description" "" (at 60.50 97.80 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Manufacturer" "Jiangsu Changjing" (at 60.50 97.80 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "MPN" "1N4148WS" (at 60.50 97.80 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "LCSC" "C2128" (at 60.50 97.80 0) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "D13") (unit 1) ))))
+(wire (pts (xy 40.64 101.60) (xy 50.80 101.60)) (stroke (width 0) (type default)) (uuid "498d044c-6aac-5071-bb43-b34cc7afa650"))
+(wire (pts (xy 50.80 101.60) (xy 59.69 101.60)) (stroke (width 0) (type default)) (uuid "f3490815-3f03-5b43-b6e9-d7b870cca1ea"))
+(symbol (lib_id "kohaku-ring:TestPad") (at 50.80 101.60 0)  (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files no) (dnp no) (uuid "244e180c-085a-51d7-9925-6efab7b03ef2")
+(property "Reference" "TP1" (at 53.80 100.10 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "BAT+" (at 53.80 102.30 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "kohaku-ring:TestPoint_Pad_D1.5mm" (at 53.80 102.30 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Datasheet" "" (at 53.80 102.30 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Description" "" (at 53.80 102.30 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "TP1") (unit 1) ))))
+(global_label "BAT+" (shape passive) (at 45.72 106.68 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "ba99d229-ef01-5ff0-a6a5-984bf301c1be"))
+(wire (pts (xy 45.72 101.60) (xy 45.72 106.68)) (stroke (width 0) (type default)) (uuid "68d374ab-dc90-52ca-995f-5822da4dc387"))
+(symbol (lib_id "kohaku-ring:TestPad") (at 73.66 101.60 0)  (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files no) (dnp no) (uuid "6075889b-d875-596a-9530-7d3e3bff70df")
+(property "Reference" "TP2" (at 76.66 100.10 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "VLED" (at 76.66 102.30 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "kohaku-ring:TestPoint_Pad_D1.5mm" (at 76.66 102.30 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Datasheet" "" (at 76.66 102.30 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Description" "" (at 76.66 102.30 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "TP2") (unit 1) ))))
+(wire (pts (xy 67.31 101.60) (xy 73.66 101.60)) (stroke (width 0) (type default)) (uuid "d2e1f5ad-5bbf-5ff3-aa28-7b536be157fe"))
+(wire (pts (xy 73.66 101.60) (xy 83.82 101.60)) (stroke (width 0) (type default)) (uuid "538b3763-9f6d-5600-be74-b70873d76c8b"))
+(wire (pts (xy 83.82 101.60) (xy 106.68 101.60)) (stroke (width 0) (type default)) (uuid "28c5dce4-5d55-5730-97e4-fee3276b3927"))
+(wire (pts (xy 106.68 101.60) (xy 129.54 101.60)) (stroke (width 0) (type default)) (uuid "657c17e1-113f-560a-97ee-8c31dc82a00e"))
+(wire (pts (xy 129.54 101.60) (xy 152.40 101.60)) (stroke (width 0) (type default)) (uuid "98855a2d-bcb7-5ba2-8cff-f45260fab6d0"))
+(wire (pts (xy 152.40 101.60) (xy 175.26 101.60)) (stroke (width 0) (type default)) (uuid "444c8f52-b922-5848-9efb-4cb5a7b83800"))
+(wire (pts (xy 175.26 101.60) (xy 198.12 101.60)) (stroke (width 0) (type default)) (uuid "19d32c17-499d-55e0-a604-e58a6804a75f"))
+(wire (pts (xy 198.12 101.60) (xy 220.98 101.60)) (stroke (width 0) (type default)) (uuid "e327da35-056b-520d-a8e2-dd213a15b69a"))
+(wire (pts (xy 220.98 101.60) (xy 243.84 101.60)) (stroke (width 0) (type default)) (uuid "ff6dc2f8-1a26-53c6-81e3-c2edf760bcf0"))
+(wire (pts (xy 243.84 101.60) (xy 266.70 101.60)) (stroke (width 0) (type default)) (uuid "86f23ef8-773c-5445-b04d-0d1fe4fd9ff6"))
+(wire (pts (xy 266.70 101.60) (xy 289.56 101.60)) (stroke (width 0) (type default)) (uuid "c5494dfa-fdce-5314-877e-f00c36eff272"))
+(wire (pts (xy 289.56 101.60) (xy 312.42 101.60)) (stroke (width 0) (type default)) (uuid "fcf570d8-edcd-588f-ae98-ab15a0f4b713"))
+(wire (pts (xy 312.42 101.60) (xy 335.28 101.60)) (stroke (width 0) (type default)) (uuid "5d0decde-ebc0-546a-a953-92e14a0e4e88"))
+(global_label "VLED" (shape passive) (at 337.82 101.60 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "ada53310-239b-5c2c-aad7-a7bf39fc2c7d"))
+(wire (pts (xy 335.28 101.60) (xy 337.82 101.60)) (stroke (width 0) (type default)) (uuid "5fcb20d1-e30b-5477-a27b-8df07f203666"))
+(wire (pts (xy 40.64 104.14) (xy 43.18 104.14)) (stroke (width 0) (type default)) (uuid "bd382007-ae72-52eb-b490-5d464cd36e46"))
+(wire (pts (xy 43.18 104.14) (xy 43.18 132.08)) (stroke (width 0) (type default)) (uuid "8d173680-bc9c-531c-9f0c-c3ef9965d1b8"))
+(wire (pts (xy 43.18 132.08) (xy 73.66 132.08)) (stroke (width 0) (type default)) (uuid "e8cb32c2-f64d-545d-939f-d93d68f3a2a3"))
+(wire (pts (xy 73.66 132.08) (xy 83.82 132.08)) (stroke (width 0) (type default)) (uuid "561487be-a459-53bc-89c8-d60ae2361d7f"))
+(wire (pts (xy 83.82 132.08) (xy 106.68 132.08)) (stroke (width 0) (type default)) (uuid "327e6203-d830-5bae-9086-4263adece48b"))
+(wire (pts (xy 106.68 132.08) (xy 129.54 132.08)) (stroke (width 0) (type default)) (uuid "cc0a0e5d-e6c4-53a6-a2dc-32f307ba6fff"))
+(wire (pts (xy 129.54 132.08) (xy 152.40 132.08)) (stroke (width 0) (type default)) (uuid "aed690b6-6a65-58d9-86f1-5da2f91d6eb0"))
+(wire (pts (xy 152.40 132.08) (xy 175.26 132.08)) (stroke (width 0) (type default)) (uuid "a3b0dfa2-020e-5c67-8a50-ab0114203db3"))
+(wire (pts (xy 175.26 132.08) (xy 198.12 132.08)) (stroke (width 0) (type default)) (uuid "45702fa9-96e4-5129-8974-b006d61b463e"))
+(wire (pts (xy 198.12 132.08) (xy 220.98 132.08)) (stroke (width 0) (type default)) (uuid "75e812b7-cff5-59c2-a127-c434f5f9267e"))
+(wire (pts (xy 220.98 132.08) (xy 243.84 132.08)) (stroke (width 0) (type default)) (uuid "57a32e29-dbf6-5c9e-a824-41e782c7172c"))
+(wire (pts (xy 243.84 132.08) (xy 266.70 132.08)) (stroke (width 0) (type default)) (uuid "93fb6260-d036-52b6-ab65-427a6e31a6de"))
+(wire (pts (xy 266.70 132.08) (xy 289.56 132.08)) (stroke (width 0) (type default)) (uuid "d097d43c-f4f8-5847-917b-550ef87fd531"))
+(wire (pts (xy 289.56 132.08) (xy 312.42 132.08)) (stroke (width 0) (type default)) (uuid "2406648c-8d35-501c-9023-fc28f71cbff0"))
+(wire (pts (xy 312.42 132.08) (xy 335.28 132.08)) (stroke (width 0) (type default)) (uuid "18f8fefc-c1f7-5e7b-b530-174df9b26ba8"))
+(symbol (lib_id "kohaku-ring:TestPad") (at 73.66 132.08 0)  (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files no) (dnp no) (uuid "6965d186-13c1-59ba-b1d4-25ed1cbd8627")
+(property "Reference" "TP3" (at 76.66 130.58 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "GND" (at 76.66 132.78 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "kohaku-ring:TestPoint_Pad_D1.5mm" (at 76.66 132.78 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Datasheet" "" (at 76.66 132.78 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Description" "" (at 76.66 132.78 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "TP3") (unit 1) ))))
+(global_label "GND" (shape passive) (at 337.82 132.08 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "97df9905-923a-5605-8569-e66a50fdefd1"))
+(wire (pts (xy 335.28 132.08) (xy 337.82 132.08)) (stroke (width 0) (type default)) (uuid "51d99808-daf6-5f5c-8173-1a9916e129f2"))
+(symbol (lib_id "kohaku-ring:0603WAF3302T5E") (at 83.82 107.95 0)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "862915db-6160-5d16-9d55-4d6ac3c2d9e3")
+(property "Reference" "R1" (at 86.02 106.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "33k 1%" (at 86.02 109.15 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "kohaku-ring:R_0603_1608Metric" (at 86.02 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Datasheet" "" (at 86.02 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Description" "" (at 86.02 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Manufacturer" "UNI-ROYAL" (at 86.02 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "MPN" "0603WAF3302T5E" (at 86.02 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "LCSC" "C4216" (at 86.02 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "R1") (unit 1) ))))
+(symbol (lib_id "kohaku-ring:XL-4008WWC") (at 83.82 121.92 90)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "7a0d26a3-1029-548e-b58e-42cae84ad0fa")
+(property "Reference" "D1" (at 88.02 121.92 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Value" "XL-4008WWC" (at 88.02 124.12 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Footprint" "kohaku-ring:LED_XL-4008WWC" (at 88.02 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Datasheet" "" (at 88.02 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Description" "" (at 88.02 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Manufacturer" "XINGLIGHT" (at 88.02 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "MPN" "XL-4008WWC" (at 88.02 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "LCSC" "C5440667" (at 88.02 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "D1") (unit 1) ))))
+(wire (pts (xy 83.82 101.60) (xy 83.82 104.14)) (stroke (width 0) (type default)) (uuid "fa264050-5445-57eb-b20f-2b366f6b3a5f"))
+(wire (pts (xy 83.82 111.76) (xy 83.82 114.30)) (stroke (width 0) (type default)) (uuid "d524d1b9-20ab-5162-acc8-b5d0781f844a"))
+(wire (pts (xy 83.82 114.30) (xy 83.82 118.11)) (stroke (width 0) (type default)) (uuid "2a6012b3-1cfa-5feb-85c3-1105b15430f4"))
+(global_label "LED1_A" (shape passive) (at 86.36 114.30 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "30ccc529-1705-545a-9965-2af0784ff4db"))
+(wire (pts (xy 83.82 114.30) (xy 86.36 114.30)) (stroke (width 0) (type default)) (uuid "b35c8c66-f949-59b0-9ffd-90d02fd2211d"))
+(wire (pts (xy 83.82 125.73) (xy 83.82 132.08)) (stroke (width 0) (type default)) (uuid "e25eece7-ceb4-5f6c-bb37-599a1adc3bdf"))
+(symbol (lib_id "kohaku-ring:0603WAF3302T5E") (at 106.68 107.95 0)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "8f731265-1d33-5998-b1e7-a20e41b92272")
+(property "Reference" "R2" (at 108.88 106.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "33k 1%" (at 108.88 109.15 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "kohaku-ring:R_0603_1608Metric" (at 108.88 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Datasheet" "" (at 108.88 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Description" "" (at 108.88 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Manufacturer" "UNI-ROYAL" (at 108.88 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "MPN" "0603WAF3302T5E" (at 108.88 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "LCSC" "C4216" (at 108.88 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "R2") (unit 1) (variant (name "L6") (dnp yes))))))
+(symbol (lib_id "kohaku-ring:XL-4008WWC") (at 106.68 121.92 90)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "a9769840-31ea-5ac6-8a28-487442d91026")
+(property "Reference" "D2" (at 110.88 121.92 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Value" "XL-4008WWC" (at 110.88 124.12 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Footprint" "kohaku-ring:LED_XL-4008WWC" (at 110.88 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Datasheet" "" (at 110.88 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Description" "" (at 110.88 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Manufacturer" "XINGLIGHT" (at 110.88 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "MPN" "XL-4008WWC" (at 110.88 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "LCSC" "C5440667" (at 110.88 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "D2") (unit 1) (variant (name "L6") (dnp yes))))))
+(wire (pts (xy 106.68 101.60) (xy 106.68 104.14)) (stroke (width 0) (type default)) (uuid "cc97039d-ca75-5de7-83ba-1cba1cf6f612"))
+(wire (pts (xy 106.68 111.76) (xy 106.68 114.30)) (stroke (width 0) (type default)) (uuid "d7898fbf-bed8-5a40-87e8-7bf2d2aa5abb"))
+(wire (pts (xy 106.68 114.30) (xy 106.68 118.11)) (stroke (width 0) (type default)) (uuid "df2e59a5-09cb-5628-94fd-44f7689576e9"))
+(global_label "LED2_A" (shape passive) (at 109.22 114.30 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "d9f8b6c9-ed5a-59b9-a421-9d908f46916e"))
+(wire (pts (xy 106.68 114.30) (xy 109.22 114.30)) (stroke (width 0) (type default)) (uuid "aa37e4ec-638a-5caa-a19f-211ae742b554"))
+(wire (pts (xy 106.68 125.73) (xy 106.68 132.08)) (stroke (width 0) (type default)) (uuid "c2ee9b65-e240-5ea5-8ca4-9514c8befef0"))
+(symbol (lib_id "kohaku-ring:0603WAF3302T5E") (at 129.54 107.95 0)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "9662e930-9090-5e07-a78a-73a707632f5c")
+(property "Reference" "R3" (at 131.74 106.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "33k 1%" (at 131.74 109.15 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "kohaku-ring:R_0603_1608Metric" (at 131.74 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Datasheet" "" (at 131.74 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Description" "" (at 131.74 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Manufacturer" "UNI-ROYAL" (at 131.74 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "MPN" "0603WAF3302T5E" (at 131.74 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "LCSC" "C4216" (at 131.74 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "R3") (unit 1) ))))
+(symbol (lib_id "kohaku-ring:XL-4008WWC") (at 129.54 121.92 90)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "a7b16aeb-8f6b-5a22-babe-f6d0fa7b12d8")
+(property "Reference" "D3" (at 133.74 121.92 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Value" "XL-4008WWC" (at 133.74 124.12 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Footprint" "kohaku-ring:LED_XL-4008WWC" (at 133.74 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Datasheet" "" (at 133.74 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Description" "" (at 133.74 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Manufacturer" "XINGLIGHT" (at 133.74 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "MPN" "XL-4008WWC" (at 133.74 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "LCSC" "C5440667" (at 133.74 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "D3") (unit 1) ))))
+(wire (pts (xy 129.54 101.60) (xy 129.54 104.14)) (stroke (width 0) (type default)) (uuid "b3d58626-8840-559e-a618-2edb72210fe5"))
+(wire (pts (xy 129.54 111.76) (xy 129.54 114.30)) (stroke (width 0) (type default)) (uuid "6cd5998e-9fb3-5d8a-be14-704719e34cf4"))
+(wire (pts (xy 129.54 114.30) (xy 129.54 118.11)) (stroke (width 0) (type default)) (uuid "131e920d-d068-5584-9307-0238cc5f7d89"))
+(global_label "LED3_A" (shape passive) (at 132.08 114.30 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "22c716ce-30d2-55e1-9fe2-cc5d5bbed589"))
+(wire (pts (xy 129.54 114.30) (xy 132.08 114.30)) (stroke (width 0) (type default)) (uuid "8b68a8a3-db5e-543c-919b-5d66f579139b"))
+(wire (pts (xy 129.54 125.73) (xy 129.54 132.08)) (stroke (width 0) (type default)) (uuid "5a8a4ee5-5764-533a-b36d-640c8185e6de"))
+(symbol (lib_id "kohaku-ring:0603WAF3302T5E") (at 152.40 107.95 0)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "b183303c-61ce-55c2-a0cf-1ece0ee8b885")
+(property "Reference" "R4" (at 154.60 106.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "33k 1%" (at 154.60 109.15 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "kohaku-ring:R_0603_1608Metric" (at 154.60 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Datasheet" "" (at 154.60 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Description" "" (at 154.60 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Manufacturer" "UNI-ROYAL" (at 154.60 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "MPN" "0603WAF3302T5E" (at 154.60 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "LCSC" "C4216" (at 154.60 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "R4") (unit 1) (variant (name "L6") (dnp yes))))))
+(symbol (lib_id "kohaku-ring:XL-4008WWC") (at 152.40 121.92 90)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "154a2210-d5fc-52ec-9308-02ec8819b755")
+(property "Reference" "D4" (at 156.60 121.92 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Value" "XL-4008WWC" (at 156.60 124.12 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Footprint" "kohaku-ring:LED_XL-4008WWC" (at 156.60 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Datasheet" "" (at 156.60 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Description" "" (at 156.60 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Manufacturer" "XINGLIGHT" (at 156.60 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "MPN" "XL-4008WWC" (at 156.60 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "LCSC" "C5440667" (at 156.60 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "D4") (unit 1) (variant (name "L6") (dnp yes))))))
+(wire (pts (xy 152.40 101.60) (xy 152.40 104.14)) (stroke (width 0) (type default)) (uuid "f3ecb549-6dd8-545a-ac8d-69496e4e23c8"))
+(wire (pts (xy 152.40 111.76) (xy 152.40 114.30)) (stroke (width 0) (type default)) (uuid "b68ecd23-5cdc-5eab-916e-a2626c2d2208"))
+(wire (pts (xy 152.40 114.30) (xy 152.40 118.11)) (stroke (width 0) (type default)) (uuid "a6c26b36-0909-5da2-8bc4-53584d790265"))
+(global_label "LED4_A" (shape passive) (at 154.94 114.30 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "229199c0-90ad-51f3-810c-96a587281d19"))
+(wire (pts (xy 152.40 114.30) (xy 154.94 114.30)) (stroke (width 0) (type default)) (uuid "a288b252-8b58-59b0-ac34-eef9940ebdf6"))
+(wire (pts (xy 152.40 125.73) (xy 152.40 132.08)) (stroke (width 0) (type default)) (uuid "ee23409a-5acb-54b8-96f0-982428a33b39"))
+(symbol (lib_id "kohaku-ring:0603WAF3302T5E") (at 175.26 107.95 0)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "d876a85a-0be2-5f6e-abb4-9b37a86e55ba")
+(property "Reference" "R5" (at 177.46 106.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "33k 1%" (at 177.46 109.15 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "kohaku-ring:R_0603_1608Metric" (at 177.46 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Datasheet" "" (at 177.46 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Description" "" (at 177.46 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Manufacturer" "UNI-ROYAL" (at 177.46 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "MPN" "0603WAF3302T5E" (at 177.46 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "LCSC" "C4216" (at 177.46 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "R5") (unit 1) ))))
+(symbol (lib_id "kohaku-ring:XL-4008WWC") (at 175.26 121.92 90)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "6c4ea406-47c0-5701-bfa3-024027bdc7fc")
+(property "Reference" "D5" (at 179.46 121.92 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Value" "XL-4008WWC" (at 179.46 124.12 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Footprint" "kohaku-ring:LED_XL-4008WWC" (at 179.46 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Datasheet" "" (at 179.46 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Description" "" (at 179.46 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Manufacturer" "XINGLIGHT" (at 179.46 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "MPN" "XL-4008WWC" (at 179.46 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "LCSC" "C5440667" (at 179.46 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "D5") (unit 1) ))))
+(wire (pts (xy 175.26 101.60) (xy 175.26 104.14)) (stroke (width 0) (type default)) (uuid "a048a018-06f5-5db2-acaf-cadc42fa5291"))
+(wire (pts (xy 175.26 111.76) (xy 175.26 114.30)) (stroke (width 0) (type default)) (uuid "3b865a50-e4f4-5ca9-b90d-9352c0bc212a"))
+(wire (pts (xy 175.26 114.30) (xy 175.26 118.11)) (stroke (width 0) (type default)) (uuid "d502f838-221e-5e1a-ab56-0238e58000f7"))
+(global_label "LED5_A" (shape passive) (at 177.80 114.30 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "dec52486-28e1-5dc8-b2fb-b1579bb3e151"))
+(wire (pts (xy 175.26 114.30) (xy 177.80 114.30)) (stroke (width 0) (type default)) (uuid "bf6cc584-610b-5d91-b5e3-1857ce4a972c"))
+(wire (pts (xy 175.26 125.73) (xy 175.26 132.08)) (stroke (width 0) (type default)) (uuid "a5feca6b-0f38-5eb8-b590-916a8432c3f2"))
+(symbol (lib_id "kohaku-ring:0603WAF3302T5E") (at 198.12 107.95 0)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "6d3d4f35-3556-5a18-84c4-be8bc86e0b20")
+(property "Reference" "R6" (at 200.32 106.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "33k 1%" (at 200.32 109.15 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "kohaku-ring:R_0603_1608Metric" (at 200.32 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Datasheet" "" (at 200.32 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Description" "" (at 200.32 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Manufacturer" "UNI-ROYAL" (at 200.32 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "MPN" "0603WAF3302T5E" (at 200.32 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "LCSC" "C4216" (at 200.32 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "R6") (unit 1) (variant (name "L6") (dnp yes))))))
+(symbol (lib_id "kohaku-ring:XL-4008WWC") (at 198.12 121.92 90)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "be3dbaea-a459-5007-9bcb-83bb464fb6b0")
+(property "Reference" "D6" (at 202.32 121.92 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Value" "XL-4008WWC" (at 202.32 124.12 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Footprint" "kohaku-ring:LED_XL-4008WWC" (at 202.32 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Datasheet" "" (at 202.32 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Description" "" (at 202.32 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Manufacturer" "XINGLIGHT" (at 202.32 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "MPN" "XL-4008WWC" (at 202.32 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "LCSC" "C5440667" (at 202.32 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "D6") (unit 1) (variant (name "L6") (dnp yes))))))
+(wire (pts (xy 198.12 101.60) (xy 198.12 104.14)) (stroke (width 0) (type default)) (uuid "57d257f3-a4dc-5be3-86ee-8649bf019815"))
+(wire (pts (xy 198.12 111.76) (xy 198.12 114.30)) (stroke (width 0) (type default)) (uuid "d4f155df-b1c7-5209-a769-5baf38972068"))
+(wire (pts (xy 198.12 114.30) (xy 198.12 118.11)) (stroke (width 0) (type default)) (uuid "3bfa34b6-190a-57c1-a11c-76cd0f2ded0a"))
+(global_label "LED6_A" (shape passive) (at 200.66 114.30 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "68d46996-671f-537d-aaff-7fe33c5eb093"))
+(wire (pts (xy 198.12 114.30) (xy 200.66 114.30)) (stroke (width 0) (type default)) (uuid "0b10c234-5ec1-5b1b-9ed2-5fb6897fc492"))
+(wire (pts (xy 198.12 125.73) (xy 198.12 132.08)) (stroke (width 0) (type default)) (uuid "a5b441d9-b788-5760-90ca-47322debca9e"))
+(symbol (lib_id "kohaku-ring:0603WAF3302T5E") (at 220.98 107.95 0)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "12c9c399-6ff1-5c1a-9e94-ae2679e5c38f")
+(property "Reference" "R7" (at 223.18 106.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "33k 1%" (at 223.18 109.15 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "kohaku-ring:R_0603_1608Metric" (at 223.18 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Datasheet" "" (at 223.18 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Description" "" (at 223.18 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Manufacturer" "UNI-ROYAL" (at 223.18 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "MPN" "0603WAF3302T5E" (at 223.18 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "LCSC" "C4216" (at 223.18 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "R7") (unit 1) ))))
+(symbol (lib_id "kohaku-ring:XL-4008WWC") (at 220.98 121.92 90)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "d84830ae-9fd5-5ebf-b99d-13df8ae9a7b5")
+(property "Reference" "D7" (at 225.18 121.92 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Value" "XL-4008WWC" (at 225.18 124.12 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Footprint" "kohaku-ring:LED_XL-4008WWC" (at 225.18 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Datasheet" "" (at 225.18 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Description" "" (at 225.18 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Manufacturer" "XINGLIGHT" (at 225.18 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "MPN" "XL-4008WWC" (at 225.18 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "LCSC" "C5440667" (at 225.18 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "D7") (unit 1) ))))
+(wire (pts (xy 220.98 101.60) (xy 220.98 104.14)) (stroke (width 0) (type default)) (uuid "cc9339a9-591a-5732-8bee-9f52aa586c2e"))
+(wire (pts (xy 220.98 111.76) (xy 220.98 114.30)) (stroke (width 0) (type default)) (uuid "f598713d-486f-5d1c-9d58-e079227dc2bb"))
+(wire (pts (xy 220.98 114.30) (xy 220.98 118.11)) (stroke (width 0) (type default)) (uuid "a9c91ebf-c8e4-5003-880a-687f138040db"))
+(global_label "LED7_A" (shape passive) (at 223.52 114.30 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "64e1a729-b9a9-5f7c-adcb-087f4025f046"))
+(wire (pts (xy 220.98 114.30) (xy 223.52 114.30)) (stroke (width 0) (type default)) (uuid "bde4da5f-ee70-5d5d-9cbb-6ea7375f4eae"))
+(wire (pts (xy 220.98 125.73) (xy 220.98 132.08)) (stroke (width 0) (type default)) (uuid "23c3296e-35d9-5740-a14b-c88ec30cbd21"))
+(symbol (lib_id "kohaku-ring:0603WAF3302T5E") (at 243.84 107.95 0)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "ba65496b-5c73-5035-a556-1325967fb3d0")
+(property "Reference" "R8" (at 246.04 106.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "33k 1%" (at 246.04 109.15 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "kohaku-ring:R_0603_1608Metric" (at 246.04 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Datasheet" "" (at 246.04 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Description" "" (at 246.04 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Manufacturer" "UNI-ROYAL" (at 246.04 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "MPN" "0603WAF3302T5E" (at 246.04 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "LCSC" "C4216" (at 246.04 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "R8") (unit 1) (variant (name "L6") (dnp yes))))))
+(symbol (lib_id "kohaku-ring:XL-4008WWC") (at 243.84 121.92 90)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "3f9879f1-6aaf-53a8-af50-0064f948f5aa")
+(property "Reference" "D8" (at 248.04 121.92 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Value" "XL-4008WWC" (at 248.04 124.12 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Footprint" "kohaku-ring:LED_XL-4008WWC" (at 248.04 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Datasheet" "" (at 248.04 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Description" "" (at 248.04 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Manufacturer" "XINGLIGHT" (at 248.04 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "MPN" "XL-4008WWC" (at 248.04 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "LCSC" "C5440667" (at 248.04 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "D8") (unit 1) (variant (name "L6") (dnp yes))))))
+(wire (pts (xy 243.84 101.60) (xy 243.84 104.14)) (stroke (width 0) (type default)) (uuid "d27bbdfa-c5f9-5292-9ad6-7eb7294cc6c2"))
+(wire (pts (xy 243.84 111.76) (xy 243.84 114.30)) (stroke (width 0) (type default)) (uuid "5ee8e58b-71fd-55c5-9909-6aad8c1fb5f1"))
+(wire (pts (xy 243.84 114.30) (xy 243.84 118.11)) (stroke (width 0) (type default)) (uuid "0b7838f5-209d-52da-9d99-e8259db95ba7"))
+(global_label "LED8_A" (shape passive) (at 246.38 114.30 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "a66f42de-e294-564f-9fad-5378aeb4117c"))
+(wire (pts (xy 243.84 114.30) (xy 246.38 114.30)) (stroke (width 0) (type default)) (uuid "bd5969f5-26ed-599f-bffd-1b115383c05f"))
+(wire (pts (xy 243.84 125.73) (xy 243.84 132.08)) (stroke (width 0) (type default)) (uuid "edf2936e-3494-517a-b6a9-6ce78f978d71"))
+(symbol (lib_id "kohaku-ring:0603WAF3302T5E") (at 266.70 107.95 0)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "18e718a3-5db4-56c2-b8a4-3a7b061406c9")
+(property "Reference" "R9" (at 268.90 106.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "33k 1%" (at 268.90 109.15 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "kohaku-ring:R_0603_1608Metric" (at 268.90 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Datasheet" "" (at 268.90 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Description" "" (at 268.90 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Manufacturer" "UNI-ROYAL" (at 268.90 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "MPN" "0603WAF3302T5E" (at 268.90 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "LCSC" "C4216" (at 268.90 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "R9") (unit 1) ))))
+(symbol (lib_id "kohaku-ring:XL-4008WWC") (at 266.70 121.92 90)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "c726850a-eca2-5455-89de-dad4cdc34930")
+(property "Reference" "D9" (at 270.90 121.92 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Value" "XL-4008WWC" (at 270.90 124.12 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Footprint" "kohaku-ring:LED_XL-4008WWC" (at 270.90 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Datasheet" "" (at 270.90 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Description" "" (at 270.90 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Manufacturer" "XINGLIGHT" (at 270.90 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "MPN" "XL-4008WWC" (at 270.90 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "LCSC" "C5440667" (at 270.90 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "D9") (unit 1) ))))
+(wire (pts (xy 266.70 101.60) (xy 266.70 104.14)) (stroke (width 0) (type default)) (uuid "05a93cec-23b6-5ae0-a7d0-aa41923db797"))
+(wire (pts (xy 266.70 111.76) (xy 266.70 114.30)) (stroke (width 0) (type default)) (uuid "bbc389d9-f2dd-51dd-b61f-7c10a71731b9"))
+(wire (pts (xy 266.70 114.30) (xy 266.70 118.11)) (stroke (width 0) (type default)) (uuid "3df64b6a-5c82-5db8-97b8-6b302f54fbc3"))
+(global_label "LED9_A" (shape passive) (at 269.24 114.30 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "97b72c2d-3953-5033-bd7b-f1c3bf2ca440"))
+(wire (pts (xy 266.70 114.30) (xy 269.24 114.30)) (stroke (width 0) (type default)) (uuid "4c4a39e8-cd71-5d9a-b1eb-d5da4eac98ad"))
+(wire (pts (xy 266.70 125.73) (xy 266.70 132.08)) (stroke (width 0) (type default)) (uuid "ad78c023-4a73-5de7-86df-9498f3ccab90"))
+(symbol (lib_id "kohaku-ring:0603WAF3302T5E") (at 289.56 107.95 0)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "fadd16a6-4d60-5a87-860c-8a65f6d6dc73")
+(property "Reference" "R10" (at 291.76 106.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "33k 1%" (at 291.76 109.15 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "kohaku-ring:R_0603_1608Metric" (at 291.76 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Datasheet" "" (at 291.76 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Description" "" (at 291.76 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Manufacturer" "UNI-ROYAL" (at 291.76 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "MPN" "0603WAF3302T5E" (at 291.76 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "LCSC" "C4216" (at 291.76 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "R10") (unit 1) (variant (name "L6") (dnp yes))))))
+(symbol (lib_id "kohaku-ring:XL-4008WWC") (at 289.56 121.92 90)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "2dd8ed3d-5a1d-5d09-9186-5a4dd89da490")
+(property "Reference" "D10" (at 293.76 121.92 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Value" "XL-4008WWC" (at 293.76 124.12 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Footprint" "kohaku-ring:LED_XL-4008WWC" (at 293.76 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Datasheet" "" (at 293.76 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Description" "" (at 293.76 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Manufacturer" "XINGLIGHT" (at 293.76 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "MPN" "XL-4008WWC" (at 293.76 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "LCSC" "C5440667" (at 293.76 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "D10") (unit 1) (variant (name "L6") (dnp yes))))))
+(wire (pts (xy 289.56 101.60) (xy 289.56 104.14)) (stroke (width 0) (type default)) (uuid "bb8d3861-bcbe-568d-9fa6-2e77d95b85c1"))
+(wire (pts (xy 289.56 111.76) (xy 289.56 114.30)) (stroke (width 0) (type default)) (uuid "d478d9dd-ed5a-56bd-a973-ec5bbab46990"))
+(wire (pts (xy 289.56 114.30) (xy 289.56 118.11)) (stroke (width 0) (type default)) (uuid "e60169c6-4122-5a21-af57-7883a74a4951"))
+(global_label "LED10_A" (shape passive) (at 292.10 114.30 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "eb2896a0-d58f-5a5d-94b1-c277baead68f"))
+(wire (pts (xy 289.56 114.30) (xy 292.10 114.30)) (stroke (width 0) (type default)) (uuid "4dc0bb7c-96bf-5ec0-87c4-05e483675b35"))
+(wire (pts (xy 289.56 125.73) (xy 289.56 132.08)) (stroke (width 0) (type default)) (uuid "dd6c4bc9-7df3-5cb8-a195-d3bca1d58d22"))
+(symbol (lib_id "kohaku-ring:0603WAF3302T5E") (at 312.42 107.95 0)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "759369d0-2536-5b6b-a5de-0bb76b9c1c72")
+(property "Reference" "R11" (at 314.62 106.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "33k 1%" (at 314.62 109.15 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "kohaku-ring:R_0603_1608Metric" (at 314.62 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Datasheet" "" (at 314.62 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Description" "" (at 314.62 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Manufacturer" "UNI-ROYAL" (at 314.62 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "MPN" "0603WAF3302T5E" (at 314.62 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "LCSC" "C4216" (at 314.62 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "R11") (unit 1) ))))
+(symbol (lib_id "kohaku-ring:XL-4008WWC") (at 312.42 121.92 90)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "62dfd465-3bea-5c85-ba25-09a35f853fbc")
+(property "Reference" "D11" (at 316.62 121.92 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Value" "XL-4008WWC" (at 316.62 124.12 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Footprint" "kohaku-ring:LED_XL-4008WWC" (at 316.62 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Datasheet" "" (at 316.62 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Description" "" (at 316.62 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Manufacturer" "XINGLIGHT" (at 316.62 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "MPN" "XL-4008WWC" (at 316.62 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "LCSC" "C5440667" (at 316.62 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "D11") (unit 1) ))))
+(wire (pts (xy 312.42 101.60) (xy 312.42 104.14)) (stroke (width 0) (type default)) (uuid "cdc70974-4a70-56b1-ad37-67e4066bce16"))
+(wire (pts (xy 312.42 111.76) (xy 312.42 114.30)) (stroke (width 0) (type default)) (uuid "66457b33-d3b1-5b40-897a-3d0fbbb62ce5"))
+(wire (pts (xy 312.42 114.30) (xy 312.42 118.11)) (stroke (width 0) (type default)) (uuid "b10f7b14-bf18-51b9-b1cf-ed71f76d6ed5"))
+(global_label "LED11_A" (shape passive) (at 314.96 114.30 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "0058aa6e-3fbc-51c6-9fc7-46e6ed069860"))
+(wire (pts (xy 312.42 114.30) (xy 314.96 114.30)) (stroke (width 0) (type default)) (uuid "5f76f666-5d39-5507-acb9-73252e5951c7"))
+(wire (pts (xy 312.42 125.73) (xy 312.42 132.08)) (stroke (width 0) (type default)) (uuid "94c3ca18-4573-5324-a35d-b185e9cfd6a2"))
+(symbol (lib_id "kohaku-ring:0603WAF3302T5E") (at 335.28 107.95 0)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "b84e3f86-bd51-5e47-a544-13f9460c80ea")
+(property "Reference" "R12" (at 337.48 106.95 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Value" "33k 1%" (at 337.48 109.15 0) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Footprint" "kohaku-ring:R_0603_1608Metric" (at 337.48 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Datasheet" "" (at 337.48 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Description" "" (at 337.48 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "Manufacturer" "UNI-ROYAL" (at 337.48 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "MPN" "0603WAF3302T5E" (at 337.48 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(property "LCSC" "C4216" (at 337.48 109.15 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "R12") (unit 1) (variant (name "L6") (dnp yes))))))
+(symbol (lib_id "kohaku-ring:XL-4008WWC") (at 335.28 121.92 90)  (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "862d51d6-aed6-550f-8739-542bc2cfa291")
+(property "Reference" "D12" (at 339.48 121.92 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Value" "XL-4008WWC" (at 339.48 124.12 90) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Footprint" "kohaku-ring:LED_XL-4008WWC" (at 339.48 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Datasheet" "" (at 339.48 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Description" "" (at 339.48 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "Manufacturer" "XINGLIGHT" (at 339.48 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "MPN" "XL-4008WWC" (at 339.48 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(property "LCSC" "C5440667" (at 339.48 124.12 90) (hide yes) (effects (font (size 1.27 1.27)) (justify right)))
+(instances (project "kohaku-ring" (path "/74fd0862-fcfb-547e-b589-4f3231bb0910" (reference "D12") (unit 1) (variant (name "L6") (dnp yes))))))
+(wire (pts (xy 335.28 101.60) (xy 335.28 104.14)) (stroke (width 0) (type default)) (uuid "a1dd97f6-5c9e-5639-b60d-d58f0fa828ab"))
+(wire (pts (xy 335.28 111.76) (xy 335.28 114.30)) (stroke (width 0) (type default)) (uuid "e1ff4796-3e7c-592e-afda-1dd44c78b19c"))
+(wire (pts (xy 335.28 114.30) (xy 335.28 118.11)) (stroke (width 0) (type default)) (uuid "befd0683-116d-5e13-9b96-5c5cea59462c"))
+(global_label "LED12_A" (shape passive) (at 337.82 114.30 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f1f56ea7-f1b8-5e20-b7d1-d847a41f653b"))
+(wire (pts (xy 335.28 114.30) (xy 337.82 114.30)) (stroke (width 0) (type default)) (uuid "37e8f81c-0dd8-55dd-9acd-267c7a5f668f"))
+(wire (pts (xy 335.28 125.73) (xy 335.28 132.08)) (stroke (width 0) (type default)) (uuid "f3acd472-45cb-5d9e-9023-7acc5ffae7f0"))
+(junction (at 50.80 101.60) (diameter 0) (color 0 0 0 0) (uuid "d8f89bfe-b8f8-5f0a-aacf-cd439b3e734c"))
+(junction (at 73.66 101.60) (diameter 0) (color 0 0 0 0) (uuid "96d72859-4de4-52c1-83b0-8573187874c5"))
+(junction (at 45.72 101.60) (diameter 0) (color 0 0 0 0) (uuid "48018aa6-6a0c-5d22-93c4-8f1a856fb52c"))
+(junction (at 73.66 132.08) (diameter 0) (color 0 0 0 0) (uuid "6ec6e167-4037-515c-9567-1b673e4c36c5"))
+(junction (at 83.82 101.60) (diameter 0) (color 0 0 0 0) (uuid "ca0c25b9-9181-5188-b534-627bdc937119"))
+(junction (at 83.82 114.30) (diameter 0) (color 0 0 0 0) (uuid "88c47202-b868-5fed-90c7-8da1bf47974e"))
+(junction (at 83.82 132.08) (diameter 0) (color 0 0 0 0) (uuid "c4438e90-2b33-5291-a538-d0b977cd1e4a"))
+(junction (at 106.68 101.60) (diameter 0) (color 0 0 0 0) (uuid "48a47eb8-f6b2-58e3-a8ab-c06ac1e647f5"))
+(junction (at 106.68 114.30) (diameter 0) (color 0 0 0 0) (uuid "3ff23005-42c3-52b8-98b1-da358228b742"))
+(junction (at 106.68 132.08) (diameter 0) (color 0 0 0 0) (uuid "7fea5b0e-e22e-595d-bd26-0b3da8391976"))
+(junction (at 129.54 101.60) (diameter 0) (color 0 0 0 0) (uuid "ff7a0640-b119-576f-a8cc-2575370bbde3"))
+(junction (at 129.54 114.30) (diameter 0) (color 0 0 0 0) (uuid "17cfcc8b-8a8d-5776-89fd-58e7aa76c495"))
+(junction (at 129.54 132.08) (diameter 0) (color 0 0 0 0) (uuid "74a4ac04-db1f-5d6a-98a2-bbe27ae2d23b"))
+(junction (at 152.40 101.60) (diameter 0) (color 0 0 0 0) (uuid "204cfb49-b1af-5e91-a908-e0d19a1abfcc"))
+(junction (at 152.40 114.30) (diameter 0) (color 0 0 0 0) (uuid "6d460246-e17c-5dae-8355-b318e27fe8ff"))
+(junction (at 152.40 132.08) (diameter 0) (color 0 0 0 0) (uuid "f7c92c4a-bcc1-5c3a-a597-7c4d39f57aaf"))
+(junction (at 175.26 101.60) (diameter 0) (color 0 0 0 0) (uuid "9bd73ee5-cc59-527c-b4d0-d7a9c0f1abe0"))
+(junction (at 175.26 114.30) (diameter 0) (color 0 0 0 0) (uuid "50d19901-d8c2-5671-baac-48d17ab3bd99"))
+(junction (at 175.26 132.08) (diameter 0) (color 0 0 0 0) (uuid "821e7cbf-959c-534d-99dd-7269dfe602cf"))
+(junction (at 198.12 101.60) (diameter 0) (color 0 0 0 0) (uuid "a69e8d3d-d7b3-50f6-a1c8-0ef01130550b"))
+(junction (at 198.12 114.30) (diameter 0) (color 0 0 0 0) (uuid "56e5c6aa-43f2-5832-828a-53f71e9e80f2"))
+(junction (at 198.12 132.08) (diameter 0) (color 0 0 0 0) (uuid "5ad61d0f-0adc-51e5-8bc2-6b216ce3eccd"))
+(junction (at 220.98 101.60) (diameter 0) (color 0 0 0 0) (uuid "e591faaf-ecbd-5acd-88c6-11b68ac80d1a"))
+(junction (at 220.98 114.30) (diameter 0) (color 0 0 0 0) (uuid "6058ddd4-3b6c-593d-ad7f-a987dd5dc14e"))
+(junction (at 220.98 132.08) (diameter 0) (color 0 0 0 0) (uuid "9d9bd378-275e-550d-85d7-63a9b90921ac"))
+(junction (at 243.84 101.60) (diameter 0) (color 0 0 0 0) (uuid "f5f28195-7496-5074-a5ab-8ae501dd7596"))
+(junction (at 243.84 114.30) (diameter 0) (color 0 0 0 0) (uuid "71964e77-b04a-5105-967a-c6724aceac78"))
+(junction (at 243.84 132.08) (diameter 0) (color 0 0 0 0) (uuid "0c0b58d0-79f1-5990-a1fd-ef199acf1551"))
+(junction (at 266.70 101.60) (diameter 0) (color 0 0 0 0) (uuid "b066f582-6d81-50eb-8f71-ca381385956c"))
+(junction (at 266.70 114.30) (diameter 0) (color 0 0 0 0) (uuid "2a2061c0-7d5c-5c36-b88e-240d027308a7"))
+(junction (at 266.70 132.08) (diameter 0) (color 0 0 0 0) (uuid "a354e3c9-366d-537f-9011-4bbdf5e0bc91"))
+(junction (at 289.56 101.60) (diameter 0) (color 0 0 0 0) (uuid "c12242c9-d4ab-5ee4-8e00-37f913dbaaf7"))
+(junction (at 289.56 114.30) (diameter 0) (color 0 0 0 0) (uuid "3bf4c932-e2ed-55f4-b9eb-6070115b3f7a"))
+(junction (at 289.56 132.08) (diameter 0) (color 0 0 0 0) (uuid "e9b2f8e9-17c1-5586-93a0-2ea38c5a6012"))
+(junction (at 312.42 101.60) (diameter 0) (color 0 0 0 0) (uuid "7d5bfabb-ab81-55ea-bb26-ca0a59955042"))
+(junction (at 312.42 114.30) (diameter 0) (color 0 0 0 0) (uuid "1e7b16ac-51fe-5100-8e82-aa987ff49b81"))
+(junction (at 312.42 132.08) (diameter 0) (color 0 0 0 0) (uuid "7783e9bf-2810-5dc7-931c-cf05e1e2cc39"))
+(junction (at 335.28 101.60) (diameter 0) (color 0 0 0 0) (uuid "9df6fae5-68f1-5a9f-bb2b-72a42148f7b7"))
+(junction (at 335.28 114.30) (diameter 0) (color 0 0 0 0) (uuid "36f8ab9f-ede2-5559-a154-076fef0dc2d6"))
+(junction (at 335.28 132.08) (diameter 0) (color 0 0 0 0) (uuid "967e67a8-1126-5d59-b935-57dde721b551"))
+(text "Kohaku R02 lighting ring" (exclude_from_sim no) (at 35.56 50.80 0) (effects (font (size 4 4)) (justify left)) (uuid "32755b7f-c1b7-5347-8ade-d13ca518fa57"))
+(text "Default = L12 (12 LEDs). Variant L6: even D and R of D1-D12 / R1-R12 are DNP. Same bare board." (exclude_from_sim no) (at 35.56 58.42 0) (effects (font (size 2 2)) (justify left)) (uuid "7353e3dd-cb9c-5371-9bb9-74270f501418"))
+(text "J1 pin 1 = red wire = BAT+, pin 2 = black wire = GND. Confirm on the real holder before ordering (O1)." (exclude_from_sim no) (at 35.56 63.50 0) (effects (font (size 2 2)) (justify left)) (uuid "2545f005-3a7f-5d16-b0de-5971d79c192d"))
+(text "LED pin 1 = cathode (mark side), pin 2 = anode. EasyEDA numbers this part the other way round." (exclude_from_sim no) (at 35.56 68.58 0) (effects (font (size 2 2)) (justify left)) (uuid "7482194e-264f-5dda-952e-79ba807b2e84"))
+(text "The battery holder with switch (BT1) and 2 x CR2032 are bought separately and plug into J1." (exclude_from_sim no) (at 35.56 73.66 0) (effects (font (size 2 2)) (justify left)) (uuid "b44acf29-1768-5bee-86f9-5fd4cd314e9a"))
+(sheet_instances (path "/" (page "1")))
+(embedded_fonts no))

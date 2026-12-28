@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "kohaku-ring")(type "KiCad")(uri "${KIPRJMOD}/kohaku-ring.pretty")(options "")(descr "Kohaku R02 lighting ring"))
+)

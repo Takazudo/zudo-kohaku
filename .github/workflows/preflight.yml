@@ -11,7 +11,7 @@ jobs:
       github.event_name == 'workflow_dispatch' &&
       github.repository == 'Takazudo/zudo-kohaku' &&
       github.ref == 'refs/heads/main' && github.ref_protected
-    environment: production
+    environment: {name: production, deployment: false}
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     steps:

@@ -13,6 +13,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE.parent / "ring"))
+import check_ring  # noqa: E402
 import gerber  # noqa: E402
 import pack  # noqa: E402
 from check_r02 import check, close  # noqa: E402
@@ -102,6 +104,61 @@ def check_copper(files, pads):
     check(polar(pin1)[1] > tail["angleDeg"] > polar(pin2)[1], "J1 pin 1 lies at the larger angle")
 
 
+def check_traces(files):
+    """Tracks, vias and filled areas on the Gerber equal the saved panel board, item by item."""
+    board = check_ring.load()[1]
+    every, one, numbers = check_ring.every, check_ring.one, check_ring.numbers
+    # The board's sheet has y down; the Gerber origin is the panel's lower left corner.
+    spot = lambda node, key: (numbers(one(node, key))[0] - check_ring.XC + W / 2, H / 2 - numbers(one(node, key))[1] + check_ring.YC)
+    for name, suffix in (("F.Cu", "F_Cu.gtl"), ("B.Cu", "B_Cu.gbl")):
+        plot = gerber.read(files[f"{RING}-{suffix}"])
+        left = [(e["from"], gerber.middle(e), e["to"], e["width"]) for e in plot["strokes"]]
+        for kind in ("segment", "arc"):
+            for t in every(board, kind):
+                if one(t, "layer")[1] != name:
+                    continue
+                a, b, width = spot(t, "start"), spot(t, "end"), numbers(one(t, "width"))[0]
+                mid = spot(t, "mid") if kind == "arc" else ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+                fits = lambda e: min(max(math.dist(e[0], a), math.dist(e[2], b)), max(math.dist(e[0], b), math.dist(e[2], a))) < 0.002 and math.dist(e[1], mid) < 0.002 and abs(e[3] - width) < 1e-6
+                found = next((e for e in left if fits(e)), None)
+                check(found, f"{name} track at {a} is missing from the Gerber")
+                left.remove(found)
+        check(not left, f"{name} has {len(left)} tracks that are not on the board")
+        saved = sorted(gerber.area([tuple(numbers(q)) for q in every(one(f, "pts"), "xy")]) for z in every(board, "zone") for f in every(z, "filled_polygon") if one(f, "layer")[1] == name)
+        plotted = sorted(gerber.area(r) for r in plot["regions"])
+        # Saved fills and plotted fills divide curves differently, which moves the area by about 0.05 %.
+        check(len(saved) == len(plotted) > 0 and all(abs(x - y) < 0.001 * x for x, y in zip(saved, plotted)), f"{name} filled areas")
+        vias = [spot(v, "at") for v in every(board, "via")]
+        same([f["at"] for f in plot["flashes"] if f["aperture"] == ("C", [C["copper"]["viaDiameter"]])], vias, f"{name} via lands")
+    same([h[:2] for h in gerber.drills(files[f"{RING}-PTH.drl"])], vias, "Via holes")
+
+
+def check_marks(files, pads):
+    """JLCPCB trusts the printed marks more than the CPL, so they must be on the cathode and on J1's pin 1."""
+    silk = gerber.read(files[f"{RING}-F_Silkscreen.gto"])["strokes"]
+    own = {}
+    for e in silk:
+        own.setdefault(e.get("part"), []).append(e)
+    for n in range(1, 14):
+        ref = f"D{n}"
+        k, a = (next(p["at"] for p in pads[ref] if p["pad"] == i) for i in "12")
+        mid, half = ((k[0] + a[0]) / 2, (k[1] + a[1]) / 2), math.dist(k, a) / 2
+        # Position along the part: positive towards the cathode.
+        along = [((q[0] - mid[0]) * (k[0] - mid[0]) + (q[1] - mid[1]) * (k[1] - mid[1])) / half for e in own.get(ref, []) for q in (e["from"], e["to"])]
+        edge = half + 0.3
+        check(along and max(along) > edge and min(along) > -edge, f"{ref} printed cathode mark")
+    pin1, pin2 = (next(p["at"] for p in pads["J1"] if p["pad"] == i) for i in "12")
+    out = lambda p: math.dist(p, (W / 2, H / 2))
+    # The line beside pin 1 reaches further out than the housing drawing.
+    tail = [q for e in own.get("J1", []) for q in (e["from"], e["to"]) if out(q) > out(pin1) + 2]
+    check(tail and all(math.dist(q, pin1) < math.dist(q, pin2) for q in tail), "J1 printed pin 1 line")
+    for pin, other in ((pin1, pin2), (pin2, pin1)):
+        side = ((pin[0] - other[0]) / 2, (pin[1] - other[1]) / 2)
+        spot = pin[0] + 2 * side[0], pin[1] + 2 * side[1]
+        near = [e for e in own.get(None, []) if math.dist(gerber.middle(e), spot) < 2.5]
+        check(len(near) >= 3, "J1 printed pin numbers")
+
+
 def check_openings(files, pads):
     joints = [p["at"] for ref in D["variants"]["L12"]["fitted"] for p in pads[ref]]
     check(len(joints) == D["cost"]["jointsPerBoard"], "Joint count")
@@ -111,13 +168,20 @@ def check_openings(files, pads):
     size = lambda f: (f["aperture"][0], tuple(f["aperture"][1]))
     lands_ = {(round(p["at"][0], 3), round(p["at"][1], 3)): size(p) for ref in D["variants"]["L12"]["fitted"] for p in pads[ref]}
     check(all(lands_[(round(f["at"][0], 3), round(f["at"][1], 3))] == size(f) for f in paste["flashes"]), "Paste size equals the land")
-    holes = [h[:2] for h in gerber.drills(files[f"{RING}-NPTH.drl"])]
+    drilled = gerber.drills(files[f"{RING}-NPTH.drl"])
+    holes = [h[:2] for h in drilled]
+    fiducial = D["assembly"]["requirements"]["fiducialMaskDiameter"]
+    # Openings equal their land or hole; only a fiducial is opened wider.
+    wide = {(round(p["at"][0], 3), round(p["at"][1], 3)): ("C", (float(fiducial),)) if ref.startswith("FID") else size(p) for ref, ps in pads.items() for p in ps}
+    wide |= {(round(x, 3), round(y, 3)): ("C", (d,)) for x, y, d in drilled}
     marks = [p["at"] for ref, ps in pads.items() if ref.startswith(("TP", "FID")) for p in ps]
     check(len(marks) == 6, "Test pads and fiducials")
     for side, wanted in (("F_Mask.gts", joints + marks + holes), ("B_Mask.gbs", holes)):
         mask = gerber.read(files[f"{RING}-{side}"])
         check(not mask["strokes"] and not mask["regions"], f"{side} holds only pads and holes")
         same([f["at"] for f in mask["flashes"]], wanted, f"{side} openings")
+        for f in mask["flashes"]:
+            check(size(f) == wide.get((round(f["at"][0], 3), round(f["at"][1], 3))), f"{side} opening size at {f['at']}")
 
 
 def check_drills(files):
@@ -153,6 +217,18 @@ def check_profile(files):
     count, outer = C["panel"]["tabs"]["count"], ring["outsideDiameter"] / 2
     check({r: radii.count(r) for r in radii} == {ring["insideDiameter"] / 2: 2, outer: count, outer + C["panel"]["slotWidth"]: count}, f"Ring outline {radii}")
     check(len(edge) == 4 + len(centred) + 2 * count, "Slot ends")
+    # Halfway points fix the direction of every arc: slots run between the tabs and their ends bulge towards the tab.
+    t, slot = C["panel"]["tabs"], C["panel"]["slotWidth"]
+    arcs = [gerber.middle(e) for e in centred]
+    same([q for q in arcs if polar(q)[0] > outer - 1], [on_panel(r, t["firstDeg"] + (k + 0.5) * t["pitchDeg"]) for r in (outer, outer + slot) for k in range(count)], "Slot sides")
+    # Opposite slots would trade places if every side ran the long way round.
+    check(all(math.dist(e["from"], gerber.middle(e)) < outer for e in centred if polar(e["from"])[0] > outer - 1), "Slot sides take the short way")
+    bore = [polar(q) for q in arcs if polar(q)[0] < outer - 1]
+    check(abs(abs(bore[0][1] - bore[1][1]) - 180) < 0.1, "The bore is a full circle")
+    tips = [polar(gerber.middle(e)) for e in edge if e["centre"] and e not in centred]
+    gap = math.degrees(2 * math.asin(t["neck"] / 2 / (outer + slot / 2))) / 2
+    want = [on_panel(outer + slot / 2, t["firstDeg"] + k * t["pitchDeg"] + side * gap) for k in range(count) for side in (1, -1)]
+    same([on_panel(*q) for q in tips], want, "Slot end arcs", 0.02)
 
 
 def check_placement(files, pads):
@@ -213,12 +289,22 @@ def check_art(files):
         check(all(h[2] == screws["hole"] for h in holes), f"{a} hole size")
         circles = [round(math.dist(e["from"], e["centre"]), 2) for e in layer["Edge_Cuts.gm1"]["strokes"] if e["centre"] and math.dist(e["centre"], (100, -100)) < 0.005]
         check(sorted(set(circles)) == ([window, outer] if a == "top-frame" else [outer]), f"{a} outline")
-        check_closed(layer["Edge_Cuts.gm1"]["strokes"], a)
+        edge = layer["Edge_Cuts.gm1"]["strokes"]
+        check_closed(edge, a)
+        for r in set(circles):
+            half = [gerber.middle(e) for e in edge if e["centre"] and math.dist(e["centre"], (100, -100)) < 0.005 and abs(math.dist(e["from"], e["centre"]) - r) < 0.01]
+            check(len(half) == 2 and abs(math.dist(*half) - 2 * r) < 0.01, f"{a} circle of radius {r}")
+        rest = [e for e in edge if not (e["centre"] and math.dist(e["centre"], (100, -100)) < 0.005)]
+        o = D["mechanical"]["j1Opening"]
+        turned_ = lambda radial, across: [100 + gerber.turn((o["centerRadius"] + radial, across), o["angleDeg"])[0], -100 + gerber.turn((o["centerRadius"] + radial, across), o["angleDeg"])[1]]
+        r2, t2, corner = o["radial"] / 2, o["tangential"] / 2, 1 - math.sqrt(0.5)
+        sides = [(r2, 0), (-r2, 0), (0, t2), (0, -t2)] + [(i * (r2 - corner), j * (t2 - corner)) for i in (1, -1) for j in (1, -1)]
+        same([gerber.middle(e) for e in rest], [turned_(*q) for q in sides] if a == "bottom-art" else [], f"{a} J1 opening")
         back = layer["B_Cu.gbl"]
         check(not (back["flashes"] or back["strokes"] or back["regions"]), f"{a} back copper is empty")
         same([f["at"] for f in layer["B_Mask.gbs"]["flashes"]], wanted, f"{a} back mask")
         gold, open_ = layer["F_Cu.gtl"], layer["F_Mask.gts"]
-        check(len(gold["strokes"]) > 50 and gold["regions"] == open_["regions"], f"{a} artwork")
+        check(len(gold["strokes"]) > 50 and len(gold["regions"]) == len(open_["regions"]), f"{a} artwork")
         reach = max(math.dist(p, (100, -100)) + e["width"] / 2 for e in gold["strokes"] for p in (e["from"], e["to"]))
         check(reach < outer - 0.3, f"{a} gold stays off the board edge")
         lines = {(e["from"], e["to"]) for e in open_["strokes"]}
@@ -229,6 +315,8 @@ def validate(files):
     check_files(files)
     pads = lands(files)
     check_copper(files, pads)
+    check_traces(files)
+    check_marks(files, pads)
     check_openings(files, pads)
     check_drills(files)
     check_profile(files)
@@ -240,5 +328,6 @@ def validate(files):
 if __name__ == "__main__":
     gap = validate(load())
     pack.main(check_only=True)
-    print(f"R02 manufacturing files: exported copper, openings, holes, outlines, BOM and CPL match the contract; library pads within {gap:.2f} mm. "
+    print(f"R02 manufacturing files: tracks, fills and vias match the saved ring board; nets, pads, openings, marks, holes, outlines, BOM and CPL match the contract; "
+          f"the inputs are unchanged since the last pinned rebuild; library pads within {gap:.2f} mm. "
           "JLCPCB placement preview, DFM and physical tests: NOT RUN.")

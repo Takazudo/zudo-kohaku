@@ -93,18 +93,18 @@ CPLの角度は、JLCPCBの部品ライブラリの向きに合わせました�
 | 12灯 | 48.16 | 70.13 |
 | 6灯 | 46.24 | 62.44 |
 
-治具費16.42と、Economicとの差額を埋める手数料（最大14.93）が加わる可能性があります。捨て板付きの基板代、送料、税、アクリルと3Dプリントの加工費は未見積です。
+治具費16.42が加わる可能性があります。StandardとEconomicの差が14.93未満なら不足分の手数料がかかりますが、契約の単価では差が26.51（5台）と32.41（20台）なので、この計算では0です。捨て板付きの基板代、送料、税、アクリルと3Dプリントの加工費は未見積です。
 
 ## 作り直す
 
 ```sh
 pnpm cad:fab           # 固定版ツールで作り直し、保存済みのファイルと比べる
-pnpm cad:fab --write   # 設計や絵柄を変えた後、保存済みのファイル、manifest.json、ZIPを更新する
+pnpm cad:fab --write   # 設計や絵柄を変えた後、保存済みのファイル、export.json、manifest.json、ZIPを更新する
 ```
 
 DockerとuvがあるLinuxで動きます。絵柄を変えるときは、先に機構のREADMEの手順で装飾基板とアクリルを作り直します。
 
-`check_fab.py` はKiCadなしで動き、CIでも実行します。設計ファイルだけを変えて製造データを作り直していない場合も、ここで失敗します。`project/r02/`（`viewer/` を除く）の文書だけを変えた場合は、`python3 -B project/r02/fab/pack.py` で `manifest.json` を更新します。
+`check_fab.py` はKiCadなしで動き、CIでも実行します。[export.json](./export.json) に、製造データと、その元になった設計ファイルのSHA-256を記録しています。更新するのは `pnpm cad:fab --write` だけです。設計、契約、生成スクリプトを変えて製造データを作り直していない場合は、`check_fab.py` も `pack.py` も失敗します。それ以外の `project/r02/` のファイル（文書など。`viewer/` を除く）を変えた場合は、`python3 -B project/r02/fab/pack.py` で `manifest.json` を更新します。
 
 | ファイル | 役割 |
 | --- | --- |
@@ -114,7 +114,7 @@ DockerとuvがあるLinuxで動きます。絵柄を変えるときは、先に�
 | `pack.py` | ZIPと `manifest.json` を作る |
 | `check_fab.py`、`test_check_fab.py` | 出力を読み戻して契約と照合する。壊したデータを拒否することも確かめる |
 
-KiCadが出力した外形線は、端点が約10 nmずれることがあります。このままだと、一部のGerber表示ツール（tracespace、gerbonara）で溝や開口が崩れて見えます。`build_fab.py` で端点をそろえ、tracespaceの表示で3枚とも正しい形になることを確かめました。寸法への影響はありません。
+KiCadが出力した外形線は、端点が最大約90 nmずれることがあります。このままだと、一部のGerber表示ツール（tracespace、gerbonara）で溝や開口が崩れて見えます。`build_fab.py` で端点をそろえ、tracespaceの表示で3枚とも正しい形になることを確かめました。寸法への影響はありません。
 
 出力した日時は、同じ内容なら同じSHA-256になるように固定値へ置き換えています。
 

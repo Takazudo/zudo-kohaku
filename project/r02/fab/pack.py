@@ -1,7 +1,10 @@
 """Build the delivery ZIPs and manifest.json. Standard library only.
 
 Usage: pack.py [output directory]   write manifest.json and the ZIPs (default .circuit-cache/r02-fab)
-       pack.py --check              compare the committed files with manifest.json; CI runs this through check_fab.py
+       pack.py --check              compare the committed files with export.json and manifest.json; CI runs this through check_fab.py
+
+export.json ties the files in out/ to the design files they were made from. Only verify.sh --write renews it, right after a
+rebuild with the pinned tools, so pack.py refuses to package an export that is older than the design.
 """
 import hashlib
 import io
@@ -15,16 +18,38 @@ HERE = Path(__file__).resolve().parent
 R02 = HERE.parent
 REPO = R02.parents[1]
 OUT, MECH = HERE / "out", R02 / "mechanics/out"
-MANIFEST = HERE / "manifest.json"
+MANIFEST, EXPORT = HERE / "manifest.json", HERE / "export.json"
 BUNDLE = "kohaku-r02-prototype-data.zip"
 UPLOADS = {"kohaku-r02-ring-gerber.zip": "ring/gerber", "kohaku-r02-bottom-art-gerber-CANDIDATE.zip": "bottom-art-candidate/gerber",
            "kohaku-r02-top-frame-gerber-CANDIDATE.zip": "top-frame-candidate/gerber"}
-# Saved design files that the exports are made from. A change here without a new export must fail the check.
-INPUTS = ["ring/kicad/*.kicad_*", "ring/kicad/*.pretty/*", "boards/*/*.kicad_*", "boards/*.pretty/*", "fab/jlc-library.json", "fab/purchase.json"]
+# Everything that build_fab.py, drawing.py and lists.py read, relative to the repository.
+INPUTS = ["project/r02/contract.json", "project/r02/ring/kicad/**/*", "project/r02/boards/*/*.kicad_*", "project/r02/boards/*.pretty/*",
+          "project/r02/mechanics/params.json", "project/r02/mechanics/model.py", "project/r01/r01.json", "circuit/toolchain/*.*",
+          *(f"project/r02/fab/{n}" for n in ("build_fab.py", "drawing.py", "lists.py", "gerber.py", "verify.sh", "jlc-library.json", "purchase.json"))]
+
 
 
 def digest(data):
     return {"size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+
+def export_state():
+    files = {p for pattern in INPUTS for p in REPO.glob(pattern) if p.is_file() and p.suffix not in (".kicad_prl", ".md") and p.name not in ("fp-info-cache", "smoke.sh")}
+    return {"schema": 1, "note": "verify.sh --writeだけが更新する。製造データと、その元になった設計ファイルのSHA-256。",
+            "inputs": {p.relative_to(REPO).as_posix(): digest(p.read_bytes())["sha256"] for p in sorted(files)},
+            "outputs": {p.relative_to(OUT).as_posix(): digest(p.read_bytes())["sha256"] for p in sorted(OUT.rglob("*")) if p.is_file()}}
+
+
+def differences(old, new):
+    return sorted(n for n in old.keys() | new.keys() if old.get(n) != new.get(n))
+
+
+def check_export():
+    saved, now = json.loads(EXPORT.read_text(encoding="utf-8")), export_state()
+    for group in ("inputs", "outputs"):
+        if changed := differences(saved[group], now[group]):
+            raise ValueError(f"The manufacturing files no longer match their design files ({group}): {', '.join(changed[:6])}. "
+                             "Rebuild them with: pnpm cad:fab --write (needs Docker and uv)")
 
 
 def zipped(entries):
@@ -62,29 +87,25 @@ def collect():
     listing = "".join(f"{hashlib.sha256(d).hexdigest()}  {n}\n" for n, d in sorted(bundle.items()))
     bundle["SHA256SUMS"] = listing.encode()
     zips = {**uploads, BUNDLE: zipped(bundle)}
-    inputs = sorted({p for pattern in INPUTS for p in R02.glob(pattern) if p.is_file() and p.suffix != ".kicad_prl"})
     manifest = {
         "schema": 1, "revision": "R02", "status": "試作の製造候補。製造承認ではない。発注前の確認が残っている（README.md）。",
         "note": "pack.pyが生成。ZIPはリポジトリに入れず、pack.pyで同じバイト列を作り直せる。",
         "zips": {n: digest(d) for n, d in zips.items()},
-        "inputs": {p.relative_to(R02).as_posix(): digest(p.read_bytes())["sha256"] for p in inputs},
         "contents": {n: digest(d) for n, d in sorted(bundle.items()) if not n.startswith("source/")},
         "sourceFiles": sum(n.startswith("source/") for n in bundle)}
     return zips, manifest
 
 
 def main(folder=None, check_only=False):
+    check_export()
     zips, manifest = collect()
     saved = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
     if check_only:
-        for group in ("inputs", "contents", "zips"):
-            a, b = saved.get(group, {}), manifest[group]
-            changed = sorted(n for n in a.keys() | b.keys() if a.get(n) != b.get(n))
-            if changed:
-                remedy = "run pnpm cad:fab --write (needs Docker)" if group == "inputs" else "run python3 -B project/r02/fab/pack.py"
-                raise ValueError(f"manifest.json is out of date ({group}): {', '.join(changed[:6])}. If the change is intended, {remedy}.")
+        for group in ("contents", "zips"):
+            if changed := differences(saved.get(group, {}), manifest[group]):
+                raise ValueError(f"manifest.json is out of date ({group}): {', '.join(changed[:6])}. Run: python3 -B project/r02/fab/pack.py")
         if saved != manifest:
-            raise ValueError("manifest.json is out of date; run python3 -B project/r02/fab/pack.py")
+            raise ValueError("manifest.json is out of date. Run: python3 -B project/r02/fab/pack.py")
         return
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     folder.mkdir(parents=True, exist_ok=True)

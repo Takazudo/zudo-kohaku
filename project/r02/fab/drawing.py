@@ -112,7 +112,7 @@ def exploded(out, shapes):
     low, high = [min(p[i] for p in points) for i in (0, 1)], [max(p[i] for p in points) for i in (0, 1)]
     put = lambda x, y: (12 + x - low[0], 20 + high[1] - y)
     redraw = lambda d: re.sub(r"(-?[\d.]+(?:e-?\d+)?),(-?[\d.]+(?:e-?\d+)?)", lambda k: "{:.2f},{:.2f}".format(*put(float(k[1]), float(k[2]))), d)
-    body = [text(6, 9, "Kohaku R02 分解図", 6), text(6, 15, "上から順に重ねる。電池交換では底ぶただけを外す。", 3.6, SOFT)]
+    body = [text(6, 9, "Kohaku R02 分解図", 6), text(6, 15, "組立は筐体の上に、下の部品から順に重ねる。電池交換では底ぶただけを外す。", 3.6, SOFT)]
     body.append(f'<g stroke="{INK}" stroke-width=".18" stroke-linejoin="round">' + "".join(f'<path d="{redraw(d)}"/>' for d in sorted(paths)) + "</g>")
     right = 12 + high[0] - low[0]
     rise = math.cos(math.radians(tilt))

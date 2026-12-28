@@ -17,33 +17,9 @@
       "sha256": "d94e32dc69c6c10f04648cbeb1d5f3153c2c4718b09231d4e9967c081a4c14e4"
     },
     "kohaku-r02-prototype-data.zip": {
-      "size": 9962724,
-      "sha256": "46694cc165b4aa20d95567d14881ab95c477ac534303949c458feebb39c4b5c2"
+      "size": 9985447,
+      "sha256": "3cf8367ce17a8f4f3110a4d44f340592323774b39f3d6074cacc5e1764d1902e"
     }
-  },
-  "inputs": {
-    "boards/bottom-art/bottom-art.kicad_pcb": "bc635c59c3efc4dfe09c65073e6b478c84b97a59cc24f2becc68b2f044a7c91f",
-    "boards/bottom-art/bottom-art.kicad_pro": "98eb4649b45ffd204c4eeb1e2e80cd6d98161a7794da2e7b8c129028c88645b1",
-    "boards/kohaku-mech.pretty/Hole_NPTH_3.4mm.kicad_mod": "6dbcbe56d597e7b7ddaf084d5c6e77dbc96e91a4e4c9c1660d85587f80d10b57",
-    "boards/top-frame/top-frame.kicad_pcb": "89a9e67739c29bd08a92d733f1f8b4ed01bb31d5aa4fb402ca1a33e509483790",
-    "boards/top-frame/top-frame.kicad_pro": "d5f1e0e3414b5009014e7b74171206f246804f4c349c5d877b3b15effa442c39",
-    "fab/jlc-library.json": "eeee9cc2481f36ef83c57feb3bb05a052f897bfe61a7240bde1dd116e8a9603b",
-    "fab/purchase.json": "b860950b06baff605d655f60ff449dc97ecf61a5d8d4b2f08880d576ca68e231",
-    "ring/kicad/kohaku-ring-panel.kicad_pcb": "6076f7d1b9dfac8ee1a627f2884c8841dea2df340f6df2ef6ce8a319976dd2fc",
-    "ring/kicad/kohaku-ring-panel.kicad_pro": "605dcbcc2978dab710a48c658d486cbf41618283192c97214a5834c5a1349c44",
-    "ring/kicad/kohaku-ring.kicad_pcb": "8c8131070c6b098c8d3606ae38b0d7b28f125dabbc9ffd967ea2534ae6a46aa5",
-    "ring/kicad/kohaku-ring.kicad_pro": "b50ab8b0a653155656385971f2049bb02896d10960b0b7eb6194afebb0d6f23d",
-    "ring/kicad/kohaku-ring.kicad_sch": "2e1fe3b2849a475f7ac4906e1455940bf6c426208bd0e5b485621d4a33a6826d",
-    "ring/kicad/kohaku-ring.kicad_sym": "07087e40d1f3e7411db0de0dc6ec257585114ef47f3b5d2ea0a29854dde4124f",
-    "ring/kicad/kohaku-ring.pretty/D_SOD-323.kicad_mod": "7ae415a3f927045e7664204a7d21642a630fc3005d6fa72db7e38e9c73e78e99",
-    "ring/kicad/kohaku-ring.pretty/Fiducial_1mm_Mask2mm.kicad_mod": "1f42a729aa04bd6a70edf22888c603ea006ef46bff3072fbb0820e9388b5f3f1",
-    "ring/kicad/kohaku-ring.pretty/JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical.kicad_mod": "f407fb65cdf1efaa216948c919e33abdcd48a4719e564f45bdbffa0dcdc37418",
-    "ring/kicad/kohaku-ring.pretty/LED_XL-4008WWC.kicad_mod": "6a8080d0d3eacad60a3543d19c375e4e156a97cb6c2951515c2368f653b10efc",
-    "ring/kicad/kohaku-ring.pretty/MouseBite.kicad_mod": "6ac4eeb4d0856cd0a628aab07902db6437f9046b79ef8a77b48e3caa56d8dced",
-    "ring/kicad/kohaku-ring.pretty/R_0603_1608Metric.kicad_mod": "051c6cffaafdb9dc1d4b681e9a7d7bea9b99342afce3732019fb6d67f590f8c2",
-    "ring/kicad/kohaku-ring.pretty/ScrewHole.kicad_mod": "35f01f0e63c515752e48503ae6cc914d269084521d0996e2080a99a8f2381e35",
-    "ring/kicad/kohaku-ring.pretty/TestPoint_Pad_D1.5mm.kicad_mod": "bf8e0b912b27cf2b829201bb4d6861c4822d5bb6eb692328c0dd2c16e4efd189",
-    "ring/kicad/kohaku-ring.pretty/ToolingHole.kicad_mod": "c3b7a56c3f20169aee0122350d70858f25cffe02fe06e8844b4c6a0cd0a210a5"
   },
   "contents": {
     "1-ring-pcba/L12-assembly.svg": {
@@ -135,12 +111,12 @@
       "sha256": "362b217ac756ee7839474f0490adba8daa649eeaf9913aadefd25ba5037b6aef"
     },
     "5-assembly/cost.csv": {
-      "size": 3017,
-      "sha256": "7d821a08c1ede3fa2ea0c779e07788886a2c08c138377bf740c051b9621e921c"
+      "size": 3049,
+      "sha256": "f55bf6555aac3fecd9dea4fabe0010ae5b6e4dbec51a83e0e96efed7fb5bd22e"
     },
     "5-assembly/exploded.svg": {
-      "size": 262817,
-      "sha256": "16570c9b46b92e7fc81f27dcd3708f8b20eaad7da213e15c03b96692f92472d1"
+      "size": 262853,
+      "sha256": "3d72caf283bea3c7e7611debb87eeb0b17a88128fd99cd2bc848cc9696ef9d4a"
     },
     "5-assembly/parts-list.csv": {
       "size": 2407,
@@ -159,13 +135,13 @@
       "sha256": "4a6ae6090e6b59050243bd2cc6a5843208b1a109e781b8bfc8fcdc0091993142"
     },
     "README.md": {
-      "size": 9446,
-      "sha256": "3b324bb5bd26453673c76f1f691079181bbd12f31ba76fa7c6cc31c7e9f1f88b"
+      "size": 9852,
+      "sha256": "d3f539d3c7759410c8197e060eaf729e28b510df214becc1b8132f6ac62160cd"
     },
     "SHA256SUMS": {
-      "size": 10572,
-      "sha256": "01147acc2997ea3603bc295664bc2e7b2dad714e0a0368673c3ce8428357aed5"
+      "size": 10673,
+      "sha256": "a5db0dfb168afee72a72dd8fbad0aeefafd69383d27f3662498627268682cf75"
     }
   },
-  "sourceFiles": 68
+  "sourceFiles": 69
 }

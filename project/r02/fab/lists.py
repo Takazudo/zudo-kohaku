@@ -9,7 +9,8 @@ D = json.loads((HERE.parent / "contract.json").read_text(encoding="utf-8"))
 R01 = json.loads((HERE.parents[1] / "r01/r01.json").read_text(encoding="utf-8"))
 BUY = json.loads((HERE / "purchase.json").read_text(encoding="utf-8"))
 LOTS = (5, 20)
-# JLCPCB PCB Assembly Cost page, updated 2026-10-22: the least gap between Standard and Economic, if both could take the order.
+# JLCPCB PCB Assembly Cost page, updated 2026-10-22: if both processes could take the order, Standard costs at least this
+# much more than Economic; a smaller gap is topped up by a handling fee.
 HANDLING_FLOOR = 14.93
 
 
@@ -44,6 +45,11 @@ def assembly(lot, variant):
     return base, parts * lot
 
 
+def handling(lot):
+    gap = D["cost"]["assemblyUsd"][str(lot)]["standard"] - D["cost"]["assemblyUsd"][str(lot)]["economic"]
+    return gap, max(0, HANDLING_FLOOR - gap)
+
+
 def cost(out):
     rows, fixture = [], D["cost"]["feesUsd"]["standard"]["fixture"]
     asked = D["catalog"]["retrievedAt"]
@@ -53,9 +59,10 @@ def cost(out):
             rows += [[f"照明リング {name}", lot, "実装費（Standard）", f"{base:.2f}", "計算", "料金表 2026-10-22更新"],
                      [f"照明リング {name}", lot, "部品代", f"{parts:.2f}", "計算", f"部品ページの単価 {asked}。最低数量とロスは含まない"],
                      [f"照明リング {name}", lot, "小計（基板代を除く）", f"{base + parts:.2f}", "計算", ""]]
+        gap, fee = handling(lot)
         old = next(r for r in R01["cost"]["perUnitUsd"] if r["lot"] == lot)
         rows += [["照明リング", lot, "治具費（かかる場合）", f"{fixture:.2f}", "未確認", "中央の空いた基板で治具が必要かは工場の判断（O4）"],
-                 ["照明リング", lot, "手数料（かかる場合の上限）", f"{HANDLING_FLOOR:.2f}", "未確認", "Economicでも作れると判断された場合の、差額の不足分"],
+                 ["照明リング", lot, "手数料", f"{fee:.2f}", "計算", f"StandardとEconomicの差が{HANDLING_FLOOR}未満のときの不足分。12灯の計算上の差は{gap:.2f}なので、かからない"],
                  ["照明リング", lot, "基板代 160×160の捨て板付き", "", "未見積", f"R01は捨て板なし142×142で {float(old['ringPcb']) * lot:.2f}。面積と溝加工で増える"],
                  ["照明リング", lot, "捨て板の除去", "", "未見積", "手で折れば不要"],
                  ["装飾基板 2枚（候補）", lot, "基板代", f"{float(old['twoDecorativePcbs']) * lot:.2f}", "R01の参考値", "リングとは別に発注できる。R02のデータでは未見積"],

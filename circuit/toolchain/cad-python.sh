@@ -8,7 +8,7 @@ venv=$cache/$(sha256sum "$lock" | cut -c1-16)
 mkdir -p "$cache"
 (
   flock 9
-  if [[ ! -e "$venv/.ready" ]]; then
+  if [[ ! -e "$venv/.ready" ]] || ! "$venv/bin/python" -c '' 2>/dev/null; then
     uv venv --quiet --clear --python 3.12 "$venv" >&2
     # `uv run --with-requirements` ignores the hashes, so install explicitly.
     uv pip install --quiet --python "$venv" --require-hashes --only-binary :all: -r "$lock" >&2

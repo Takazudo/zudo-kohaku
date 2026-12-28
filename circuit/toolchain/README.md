@@ -17,7 +17,7 @@ circuit/toolchain/kicad.sh kicad-cli version     # 固定版KiCadでコマンド
 circuit/toolchain/cad-python.sh path/to/model.py # 固定版CadQueryでスクリプトを実行
 ```
 
-`kicad.sh` はネットワークなしでリポジトリだけをマウントし、KiCad付属の標準ライブラリ表を用意します。リポジトリの外では実行できません。出力先もリポジトリ内にします。外に書いたファイルはコンテナと一緒に消えます。
+`kicad.sh` はネットワークなしでリポジトリだけをマウントし、KiCad付属の標準ライブラリ表を用意します。リポジトリの外では実行できません。出力先もリポジトリ内にします。外に書いたファイルはコンテナと一緒に消えます。標準入力も渡すので、`while read` のループ内では `</dev/null` を付けます。付けないと残りの行が読み捨てられます。
 
 ## KiCad 10を選んだ理由
 

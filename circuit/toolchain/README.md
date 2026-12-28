@@ -17,7 +17,7 @@ circuit/toolchain/kicad.sh kicad-cli version     # 固定版KiCadでコマンド
 circuit/toolchain/cad-python.sh path/to/model.py # 固定版CadQueryでスクリプトを実行
 ```
 
-`kicad.sh` はネットワークなしでリポジトリだけをマウントし、KiCad付属の標準ライブラリ表を用意します。
+`kicad.sh` はネットワークなしでリポジトリだけをマウントし、KiCad付属の標準ライブラリ表を用意します。リポジトリの外では実行できません。出力先もリポジトリ内にします。外に書いたファイルはコンテナと一緒に消えます。
 
 ## KiCad 10を選んだ理由
 
@@ -41,3 +41,4 @@ circuit/toolchain/cad-python.sh path/to/model.py # 固定版CadQueryでスクリ
 - STEP出力は同じフォルダーで並列に実行すると失敗します。1つずつ実行します。
 - STEPの基板厚は、既定の設定では1.6 mmではなく1.51 mmになりました。積み上げ寸法には基板の公称厚を使います。
 - CadQueryの `section()` をそのままDXFに出すと、エラーなしで空のファイルになります。面（`faces(...)`）を出力し、読み戻して図形数を確かめます。
+- バリアントのBOM・CPLには `--variant` と `--exclude-dnp`、STEPには `--variant` と `--no-dnp` を必ず組で指定します。`--variant` だけでは未実装の部品も出力されます。

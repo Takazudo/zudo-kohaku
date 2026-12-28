@@ -26,7 +26,8 @@ check("repeat STEP export has the same solids", shapes[0] == shapes[1], f"{len(s
 largest = max(solids, key=lambda s: s.BoundingBox().xlen)
 box = largest.BoundingBox()
 check("KiCad STEP board body", abs(box.xlen - 30) < 0.01 and abs(box.ylen - 20) < 0.01, f"{box.xlen:.3f} x {box.ylen:.3f} x {box.zlen:.3f} mm")
-check("KiCad STEP has part models", len(solids) >= 6)
+reduced = cq.importers.importStep(str(OUT / "run1/one-led.step")).solids().size()
+check("variant STEP leaves out unfitted parts", (len(solids), reduced) == (6, 4), f"{len(solids)} solids, one-led {reduced}")
 
 disc = cq.Workplane("XY").circle(20).circle(8).extrude(3).faces(">Z").workplane().polarArray(14, 0, 360, 6).hole(3.2)
 volume = disc.val().Volume()

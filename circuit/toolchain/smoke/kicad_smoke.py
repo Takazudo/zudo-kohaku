@@ -53,6 +53,8 @@ def exports(folder):
         cli("pcb", "export", "pos", "--format", "csv", "--units", "mm", "--exclude-dnp", *variant, "-o", f"{stem}-pos.csv", "smoke.kicad_pcb")
         cli("sch", "export", "bom", "--fields", "Reference,Value,Footprint", "--labels", "Ref,Value,Footprint", "--group-by", "", "--exclude-dnp", *variant, "-o", f"{stem}-bom.csv", "smoke.kicad_sch")
     cli("pcb", "export", "step", "--subst-models", "-o", f"{folder}/smoke.step", "smoke.kicad_pcb")
+    # --variant alone still exports the parts that the variant does not fit.
+    cli("pcb", "export", "step", "--subst-models", "--no-dnp", "--variant", VARIANT, "-o", f"{folder}/{VARIANT}.step", "smoke.kicad_pcb")
 
 
 def normalized(path):

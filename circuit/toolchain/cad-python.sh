@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Run Python with the hash-locked mechanical CAD packages, from a venv cached per lock file.
 set -euo pipefail
+unset PYTHONPATH PYTHONHOME
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 lock=$here/requirements-cad.txt
 cache=$(cd "$here/../.." && pwd)/.circuit-cache/cad-venv
@@ -15,5 +16,4 @@ mkdir -p "$cache"
     touch "$venv/.ready"
   fi
 ) 9>"$cache/.lock"
-unset PYTHONPATH PYTHONHOME
 exec "$venv/bin/python" "$@"

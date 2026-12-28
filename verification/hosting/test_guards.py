@@ -79,30 +79,88 @@ class Guards(unittest.TestCase):
         self.assertFalse(accepted(deployments={"deployments": [{"id": "different", "versions": [{"percentage": 100}]}]}))
         self.assertFalse(accepted(deployments={"deployments": [{"id": deployment, "versions": [{"percentage": 50}]}]}))
 
+    def test_beacon(self):
+        token = b"ab" * 16
+        beacon = (
+            b'<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/'
+            b'vce701823e78c4301a35b7e07294d87301792088814092" '
+            b'integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" '
+            b'''data-cf-beacon='{"version":"2024.11.0","token":"''' + token +
+            b'''","r":1,"spa":2}' crossorigin="anonymous"></script>\n'''
+        )
+        start, end = b"<html><body>approved", b"</body></html>"
+        page = start + end
+        injected = start + beacon + end
+
+        def accepted(data):
+            return smoke.matches("index.html", "text/html", page, data)
+
+        self.assertTrue(accepted(page))
+        self.assertTrue(accepted(injected))
+        self.assertTrue(smoke.matches("404.html", "text/html", page, injected))
+        self.assertFalse(smoke.matches("index.html", "text/plain", page, injected))
+        self.assertFalse(smoke.matches("index.html", "application/json", page, page))
+        self.assertFalse(smoke.matches("file.csv", "text/html", page, injected))
+        self.assertFalse(smoke.matches("file.csv", "text/csv", page, injected))
+        self.assertFalse(smoke.matches("file.pdf", "application/pdf", page, injected))
+        self.assertFalse(smoke.matches("index.html", "text/html", injected, start + beacon * 2 + end))
+        for label, bad in {
+            "arbitrary script": start + b"<script>other()</script>" + end,
+            "inline body": injected.replace(b"</script>", b"other()</script>"),
+            "duplicate": start + beacon * 2 + end,
+            "misplaced": beacon + page,
+            "extra whitespace": start + beacon + b" " + end,
+            "changed prefix": injected.replace(b"approved", b"changed"),
+            "changed suffix": injected + b"!",
+            "host": injected.replace(b".com/", b".com.example/"),
+            "module": injected.replace(b"vce7", b"vce8"),
+            "integrity": injected.replace(b"sha512-U", b"sha512-V"),
+            "attribute": injected.replace(b"anonymous", b"use-credentials"),
+            "extra attribute": injected.replace(b"<script ", b'<script onload="other()" '),
+            "config": injected.replace(b'"spa":2', b'"spa":3'),
+            "short token": injected.replace(token, token[:-1]),
+            "invalid token": injected.replace(token, b"z" * 32),
+        }.items():
+            with self.subTest(label=label):
+                self.assertFalse(accepted(bad))
+
     def test_smoke(self):
         tree = files(DIST)
 
         def get(path, status=308, location="/docs/project/"):
             if path == "/docs/project":
-                return status, location, b""
+                return status, location, "", b""
             key = path[1:] + ("index.html" if path.endswith("/") else "")
-            return (200, None, tree[key]) if key in tree else (404, None, b"")
+            if key in tree:
+                return 200, None, smoke.MEDIA[Path(key).suffix], tree[key]
+            return 404, None, "text/html", tree["404.html"]
 
         for status in (301, 307, 308):
             with self.subTest(status=status), patch.object(smoke, "get", lambda path: get(path, status)):
-                smoke.verify(tree, {})
+                smoke.verify(tree)
         for location in (None, "/docs/project", "/docs/components/", "https://other.example/docs/project/"):
             with self.subTest(location=location), patch.object(smoke, "get", lambda path: get(path, 307, location)):
                 with self.assertRaisesRegex(ValueError, "canonical slash"):
-                    smoke.verify(tree, {})
+                    smoke.verify(tree)
+        for route, response in (
+            ("/private/", (404, None, "text/html", b"unexpected content")),
+            ("/search-index.json", (200, None, "text/html", tree["search-index.json"])),
+            ("/docs/project/", (200, None, "text/html", b"changed page")),
+        ):
+            with self.subTest(route=route), patch.object(
+                smoke, "get", lambda path: response if path == route else get(path)
+            ):
+                with self.assertRaises(ValueError):
+                    smoke.verify(tree)
         # A redirect back from the slash route would form a two-hop loop.
-        with patch.object(smoke, "get", lambda path: (307, "/docs/project", b"")
+        with patch.object(smoke, "get", lambda path: (307, "/docs/project", "", b"")
                           if path == "/docs/project/" else get(path, 307)):
             with self.assertRaisesRegex(ValueError, "Unexpected response"):
-                smoke.verify(tree, {})
-        with patch.object(smoke, "get", lambda path: (200, None, b"") if path == "/files/" else get(path)):
+                smoke.verify(tree)
+        with patch.object(smoke, "get", lambda path: (200, None, "text/html", tree["404.html"])
+                          if path == "/files/" else get(path)):
             with self.assertRaises(ValueError):
-                smoke.verify(tree, {})
+                smoke.verify(tree)
 
 
 if __name__ == "__main__":

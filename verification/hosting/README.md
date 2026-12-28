@@ -53,3 +53,14 @@ the verified tar digest and inspects fresh Build Output. The job lock serializes
 workflow deployments. The target checks, main ref read and upload are separate
 operations. An external Worker change or main push can race the upload. Verify
 both systems again before approving the rollout or any recovery.
+
+## Public response checks
+
+The smoke check compares every built file with its public response, including
+the rendered 404 page on missing and excluded routes. It checks the status and
+media type before accepting the body. HTML may contain one additional Insights
+module immediately before the closing body tag. Only the shape of its site
+token is checked. The module URL, integrity digest, attributes, configuration
+and surrounding bytes must match exactly. A provider revision requires a new
+review of the public markup and an updated synthetic fixture. Do not store the
+live token or response bodies. The verifier never downloads the beacon script.

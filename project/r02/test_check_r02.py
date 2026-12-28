@@ -39,6 +39,12 @@ MUTATIONS = {
     "spacer": put(("mechanical", "stackBottomUp", "spacer"), 5.2),
     "fiducial": put(("assembly", "requirements", "fiducialCenterToPanelEdge"), 4.35),
     "moisture": put(("parts", "LED", "moisture"), "MSL 2a-3"),
+    "L6 parity": swap(("variants", "L6"), "fitted", "dnp"),
+    "L6 even branches": put(("variants", "L6"), {
+        "fitted": [f"{p}{n}" for p in "DR" for n in range(2, 13, 2)] + ["D13", "J1"],
+        "dnp": [f"{p}{n}" for p in "DR" for n in range(1, 13, 2)]}),
+    "J1 pads": swap(("parts", "CONN", "pads"), "1", "2"),
+    "acrylic height": put(("mechanical", "acrylic", "bottomZ"), 18.7),
     "variant": put(("variants", "L6", "dnp"), []),
 }
 

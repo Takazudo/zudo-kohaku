@@ -14,7 +14,8 @@
       "source_ids": [
         "src-ph-jst",
         "src-ph-holder",
-        "src-ph-jlc"
+        "src-ph-jlc",
+        "src-ph-land"
       ],
       "fact_ids": [
         "fact-ph-manufacturer",
@@ -22,14 +23,20 @@
         "fact-ph-mating",
         "fact-ph-order",
         "fact-ph-cad",
-        "fact-ph-pilot"
+        "fact-ph-pilot",
+        "fact-ph-body",
+        "fact-ph-land",
+        "fact-ph-mated",
+        "fact-ph-holder-size",
+        "fact-ph-red"
       ],
       "interaction_ids": [
         "int-ph-pilot"
       ],
       "open_domains": [
         "CAD照合",
-        "ハーネス"
+        "ハーネス",
+        "電池ケースの現物照合"
       ]
     }
   ]

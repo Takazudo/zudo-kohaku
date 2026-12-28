@@ -9,6 +9,8 @@
   "sourceIds": [
     "src-led-xinglight",
     "src-led-outline",
+    "src-led-reflow",
+    "src-led-tape",
     "src-led-r01-sheet",
     "src-led-xon",
     "src-led-jlc",
@@ -18,6 +20,7 @@
     "src-diode-vf",
     "src-diode-jlc",
     "src-ph-jst",
+    "src-ph-land",
     "src-ph-holder",
     "src-ph-jlc"
   ],
@@ -58,7 +61,7 @@
   ],
   "expect": {
     "records": 4,
-    "sources": 13,
+    "sources": 16,
     "integrationRules": 2,
     "packages": 0
   }

@@ -57,6 +57,24 @@
       "refresh_policy": "VOLATILE-HTML",
       "refresh_note": "Rendered listing is not deterministic. Recheck the four identity fields before changing the snapshot hash.",
       "identity_extract_sha256": "bc409e98d49995b49fb52621c6eb3580b1e88a996a0c6175852450fa0ba55ad7"
+    },
+    {
+      "source_id": "src-ph-land",
+      "record_id": "rec-r01-b2b-ph-sm4-tb-lf-sn",
+      "document_title": "PH Connector, 2.0 mm pitch",
+      "document_number": "PH",
+      "revision": "版記載なし",
+      "document_date": "発行日記載なし",
+      "authoritative_url": "https://www.jst.com/wp-content/uploads/2021/09/ePH.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-26",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "1ad260cebec5780216c7ae52c1b4740f2ccb662eab974e98593a0bb82759c89e",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 0,
+      "printed_page_label": "1",
+      "locator": "p.1 PC board layout and Assembly layout, SMT type, SM4 top entry figures",
+      "evidence_extract": "SM4上向き。固定脚1.6×3、接点幅1以上、ピッチ2、全長7.5以上。かん合高さは参考8.6。"
     }
   ]
 }

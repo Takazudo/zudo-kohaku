@@ -93,6 +93,42 @@
       "refresh_policy": "VOLATILE-HTML",
       "refresh_note": "Rendered listing is not deterministic. Recheck the four identity fields before changing the snapshot hash.",
       "identity_extract_sha256": "5c559a3060b661563a5c3fb3e7c4814679c6e63c297db1cea6a4003477a82bf3"
+    },
+    {
+      "source_id": "src-led-reflow",
+      "record_id": "rec-r01-xl-4008wwc",
+      "document_title": "XL-4008WWC Technical Data Sheet",
+      "document_number": "XL-4008WWC",
+      "revision": "版記載なし",
+      "document_date": "発行日記載なし",
+      "authoritative_url": "https://www.xinglight.cn/uploadfile/202601/97703459fc3bfd9.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-26",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "c2cbd769cf8ca801c73532317b04b5d5d213556c1fcf192232c7452f13cedb21",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 9,
+      "printed_page_label": "10",
+      "locator": "p.10 Section 2 Reflow Soldering, recommended maximum welding temperature",
+      "evidence_extract": "無鉛リフローは2回まで。推奨最高温度は240±5 ℃、6秒。"
+    },
+    {
+      "source_id": "src-led-tape",
+      "record_id": "rec-r01-xl-4008wwc",
+      "document_title": "XL-4008WWC Technical Data Sheet",
+      "document_number": "XL-4008WWC",
+      "revision": "版記載なし",
+      "document_date": "発行日記載なし",
+      "authoritative_url": "https://www.xinglight.cn/uploadfile/202601/97703459fc3bfd9.pdf",
+      "alternate_authoritative_url": "",
+      "retrieval_date": "2026-12-26",
+      "authority_class": "MANUFACTURER_PRIMARY",
+      "sha256": "c2cbd769cf8ca801c73532317b04b5d5d213556c1fcf192232c7452f13cedb21",
+      "availability": "AVAILABLE",
+      "physical_pdf_page_index": 7,
+      "printed_page_label": "8",
+      "locator": "p.8 Packaging (1), belt figure and carrier direction note",
+      "evidence_extract": "テープ幅12 mm、送り4 mm。送り穴側が負極。"
     }
   ]
 }

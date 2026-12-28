@@ -33,7 +33,7 @@ This record in the catalog: [XL-4008WWC](/docs/components/catalog/#rec-r01-xl-40
 
 **Source state:** AVAILABLE
 
-**Coverage:** 3 open of 5 published
+**Coverage:** 3 open of 6 published
 
 ## Documents and package
 
@@ -155,6 +155,22 @@ Coverage is stated one domain at a time and is never rolled up. A domain marked 
 
 - [`fact-led-pilot`](#fact-led-pilot)
 
+### 外形と実装条件
+
+<EvidenceAnchor id="cov-led-mechanical" />
+
+**Coverage ID:** `cov-led-mechanical` · **Status:** COVERED
+
+**Reason:** メーカー掲載版の図と推奨条件に限る。発光中心の高さは寸法記載がない。
+
+**Facts in this domain:**
+
+- [`fact-led-size`](#fact-led-size)
+- [`fact-led-land`](#fact-led-land)
+- [`fact-led-front`](#fact-led-front)
+- [`fact-led-reflow`](#fact-led-reflow)
+- [`fact-led-tape`](#fact-led-tape)
+
 ## Facts
 
 Each fact keeps its value, its unit, the conditions it holds under, where it came from and how far it has been confirmed as separate fields, because they are separate claims. A value without its conditions is not the same fact, and a verdict is about the evidence for the value, not about the part.
@@ -175,6 +191,24 @@ A never-exceed limit. Reaching it may damage the part; it is not an operating ta
   **Verdict:** PASS - primary-source confirmed · **Provenance:** PRIMARY-SPEC
 
   **Evidence:** [`src-led-xinglight`](#src-led-xinglight) — p.3 Title block, Absolute Maximum Rating IF, Optical-electrical parameter rows Φ, TC, VF, 2θ1/2
+</EvidenceFact>
+
+### RECOMMENDED\_OPERATION
+
+The range the manufacturer intends the part to be used in. Always narrower than the absolute maximum.
+
+<EvidenceFact>
+  <EvidenceAnchor id="fact-led-reflow" />
+
+  **Fact:** `fact-led-reflow`
+
+  **Value:** `max_seconds`=6; `peak`=240; `tolerance`=5 · **Unit:** `℃`
+
+  **Conditions:** リフローの推奨最高温度240±5 ℃、6秒。回数は最大2回。p.3の260 ℃・6秒以下は絶対最大定格の欄。
+
+  **Verdict:** PASS - primary-source confirmed · **Provenance:** PRIMARY-SPEC
+
+  **Evidence:** [`src-led-reflow`](#src-led-reflow) — p.10 Section 2 Reflow Soldering, recommended maximum welding temperature
 </EvidenceFact>
 
 ### GUARANTEED\_ELECTRICAL
@@ -357,6 +391,62 @@ A value this project recorded about how the part is used here — a chosen opera
   **Evidence:** [`src-led-xinglight`](#src-led-xinglight) — p.3 Title block, Absolute Maximum Rating IF, Optical-electrical parameter rows Φ, TC, VF, 2θ1/2
 </EvidenceFact>
 
+<EvidenceFact>
+  <EvidenceAnchor id="fact-led-size" />
+
+  **Fact:** `fact-led-size`
+
+  **Value:** `depth`=1.4; `height`=0.8; `length`=4; `tolerance`=0.25 · **Unit:** `mm`
+
+  **Conditions:** 外形図の公称値。個別指定のない公差は±0.25 mm。depthは発光方向、heightは基板からの高さ。
+
+  **Verdict:** PASS - primary-source confirmed · **Provenance:** PRIMARY-SPEC
+
+  **Evidence:** [`src-led-outline`](#src-led-outline) — p.7 Outline Dimension figure, dimensions, Recommended Soldering Pattern and Remarks
+</EvidenceFact>
+
+<EvidenceFact>
+  <EvidenceAnchor id="fact-led-land" />
+
+  **Fact:** `fact-led-land`
+
+  **Value:** `gap`=2.1; `pad_length`=1.6; `pad_width`=1.1 · **Unit:** `mm`
+
+  **Conditions:** 推奨はんだパターン。部品の奥行方向に対するパッドの位置は図に記載なし。
+
+  **Verdict:** PASS - primary-source confirmed · **Provenance:** PRIMARY-SPEC
+
+  **Evidence:** [`src-led-outline`](#src-led-outline) — p.7 Outline Dimension figure, dimensions, Recommended Soldering Pattern and Remarks
+</EvidenceFact>
+
+<EvidenceFact>
+  <EvidenceAnchor id="fact-led-front" />
+
+  **Fact:** `fact-led-front`
+
+  **Value:** 基板を下、発光面を奥にして上から見ると、右が①−（マーク側）、左が②＋。 · **Unit:** `NONE`
+
+  **Conditions:** 正面・背面・側面・平面の4図の対応から読んだ向き。p.8のテープ図とも一致。現物は未確認。
+
+  **Verdict:** PASS - primary-source confirmed · **Provenance:** PRIMARY-SPEC
+
+  **Evidence:** [`src-led-outline`](#src-led-outline) — p.7 Outline Dimension figure, dimensions, Recommended Soldering Pattern and Remarks
+</EvidenceFact>
+
+<EvidenceFact>
+  <EvidenceAnchor id="fact-led-tape" />
+
+  **Fact:** `fact-led-tape`
+
+  **Value:** キャリアテープの送り穴側が負極。 · **Unit:** `NONE`
+
+  **Conditions:** テープ図の記号と注記に限定。
+
+  **Verdict:** PASS - primary-source confirmed · **Provenance:** PRIMARY-SPEC
+
+  **Evidence:** [`src-led-tape`](#src-led-tape) — p.8 Packaging (1), belt figure and carrier direction note
+</EvidenceFact>
+
 ## Pin maps
 
 The mapping between schematic pins and PCB pads, or physical terminals for an external part, as recorded. A record may carry more than one map when the same part is documented in more than one context.
@@ -506,6 +596,46 @@ Every document cited above, with its identification, when it was retrieved, and 
 
 **Document URL:** [https://jlcpcb.com/partdetail/XINGLIGHT-XL4008WWC/C5440667](https://jlcpcb.com/partdetail/XINGLIGHT-XL4008WWC/C5440667)
 
+### XL-4008WWC Technical Data Sheet
+
+<EvidenceAnchor id="src-led-reflow" />
+
+**Source ID:** `src-led-reflow` · **Authority:** MANUFACTURER\_PRIMARY
+
+| Field           | Recorded value |
+| --------------- | -------------- |
+| Document number | XL-4008WWC     |
+| Revision        | 版記載なし          |
+| Document date   | 発行日記載なし        |
+| Retrieved       | 2026-12-26     |
+| Printed page    | 10             |
+
+**Locator:** p.10 Section 2 Reflow Soldering, recommended maximum welding temperature
+
+**Availability:** AVAILABLE
+
+**Document URL:** no link is published for this source
+
+### XL-4008WWC Technical Data Sheet
+
+<EvidenceAnchor id="src-led-tape" />
+
+**Source ID:** `src-led-tape` · **Authority:** MANUFACTURER\_PRIMARY
+
+| Field           | Recorded value |
+| --------------- | -------------- |
+| Document number | XL-4008WWC     |
+| Revision        | 版記載なし          |
+| Document date   | 発行日記載なし        |
+| Retrieved       | 2026-12-26     |
+| Printed page    | 8              |
+
+**Locator:** p.8 Packaging (1), belt figure and carrier direction note
+
+**Availability:** AVAILABLE
+
+**Document URL:** no link is published for this source
+
 ## Legend
 
 What the recorded terms on this page mean, in ordinary words. The exact terms above are the ones that count; these descriptions explain them and never replace them.
@@ -535,6 +665,7 @@ What the recorded terms on this page mean, in ordinary words. The exact terms ab
 | `ABSOLUTE_MAXIMUM`      | A never-exceed limit. Reaching it may damage the part; it is not an operating target and there is no margin implied by it.                                         |
 | `GUARANTEED_ELECTRICAL` | A parameter the manufacturer guarantees over the stated conditions, usually with minimum, typical and maximum values.                                              |
 | `PROJECT_STATE`         | A value this project recorded about how the part is used here — a chosen operating point, a net assignment, or a derived figure. Not a manufacturer specification. |
+| `RECOMMENDED_OPERATION` | The range the manufacturer intends the part to be used in. Always narrower than the absolute maximum.                                                              |
 | `TYPICAL_CURVE`         | A representative figure read from a characteristic curve. Typical values are not guaranteed and vary part to part.                                                 |
 
 ### Coverage status

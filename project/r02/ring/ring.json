@@ -2,6 +2,7 @@
   "schema": 1,
   "note": "照明リングの基板だけで決める値。部品、極性、外形、配置は ../contract.json が正本。角度と半径の基準も同じ。単位は mm。",
   "sheetCenter": [150, 100],
+  "mechanicalKeepout": {"wallInnerRadius": 69.2, "screwRadius": 4.6, "note": "工程Cと合意した範囲。壁より外とねじの周囲に、部品、はんだ、露出銅、極性の印を置かない。"},
   "resistor": {"radius": 64},
   "d13": {"angleDeg": 38, "radius": 67.2},
   "testPads": {

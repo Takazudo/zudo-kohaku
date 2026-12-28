@@ -466,8 +466,8 @@ def ring(board):
     f = board.part("CONN", "J1", j1["footprintOriginRadius"], j1["angleDeg"],
                    {"1": "BAT+", "2": "GND", "MP": "unconnected-(J1-MountPin-PadMP)"})
     f.Reference().SetPosition(P(*j(0, -5.6)))
-    board.text("1+", P(*j(-3.0, 2.95)), angle=270 - j1["angleDeg"] - 180)
-    board.text("2-", P(*j(3.0, 2.95)), angle=270 - j1["angleDeg"] - 180)
+    board.text("1+", P(*j(-3.0, 2.3)), angle=270 - j1["angleDeg"] - 180)
+    board.text("2-", P(*j(3.0, 2.3)), angle=270 - j1["angleDeg"] - 180)
     board.track("GND", 0.5, P(*j(1, 1.6)), P(*j(2.5, 1.6)))
     board.via("GND", P(*j(2.5, 1.6)))
     # The two fixing tabs share one unused copper island; it touches no net.

@@ -104,7 +104,7 @@ pnpm cad:fab --write   # 設計や絵柄を変えた後、保存済みのファ�
 
 DockerとuvがあるLinuxで動きます。絵柄を変えるときは、先に機構のREADMEの手順で装飾基板とアクリルを作り直します。
 
-`check_fab.py` はKiCadなしで動き、CIでも実行します。設計ファイルだけを変えて製造データを作り直していない場合も、ここで失敗します。`project/r02/` の文書だけを変えた場合は、`python3 -B project/r02/fab/pack.py` で `manifest.json` を更新します。
+`check_fab.py` はKiCadなしで動き、CIでも実行します。設計ファイルだけを変えて製造データを作り直していない場合も、ここで失敗します。`project/r02/`（`viewer/` を除く）の文書だけを変えた場合は、`python3 -B project/r02/fab/pack.py` で `manifest.json` を更新します。
 
 | ファイル | 役割 |
 | --- | --- |

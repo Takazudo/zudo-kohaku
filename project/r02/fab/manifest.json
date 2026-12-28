@@ -17,8 +17,8 @@
       "sha256": "d94e32dc69c6c10f04648cbeb1d5f3153c2c4718b09231d4e9967c081a4c14e4"
     },
     "kohaku-r02-prototype-data.zip": {
-      "size": 9962540,
-      "sha256": "f7200e151d0f8d0f3884f4a8a69e57438d1d7bc55e1eaa4837839226dd8a8d37"
+      "size": 9962724,
+      "sha256": "46694cc165b4aa20d95567d14881ab95c477ac534303949c458feebb39c4b5c2"
     }
   },
   "inputs": {
@@ -159,12 +159,12 @@
       "sha256": "4a6ae6090e6b59050243bd2cc6a5843208b1a109e781b8bfc8fcdc0091993142"
     },
     "README.md": {
-      "size": 9422,
-      "sha256": "6640ed77bdb98ef2be557e079c9de738c0a31c4a196ba0efe7aa906cd551f333"
+      "size": 9446,
+      "sha256": "3b324bb5bd26453673c76f1f691079181bbd12f31ba76fa7c6cc31c7e9f1f88b"
     },
     "SHA256SUMS": {
       "size": 10572,
-      "sha256": "640bcc34df5c3c859be179a3c7d90c2ea42c1fbca5e8a4829b7278a66288c316"
+      "sha256": "01147acc2997ea3603bc295664bc2e7b2dad714e0a0368673c3ce8428357aed5"
     }
   },
   "sourceFiles": 68

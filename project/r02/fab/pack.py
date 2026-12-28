@@ -41,7 +41,8 @@ def zipped(entries):
 def sources():
     """Committed or staged design files, so that local leftovers never reach the package."""
     names = subprocess.run(["git", "ls-files", "-z", "project/r02", "circuit/toolchain"], cwd=REPO, check=True, capture_output=True, text=True).stdout.split("\0")
-    skip = ("project/r02/fab/out/", "project/r02/fab/manifest.json", "project/r02/mechanics/out/")
+    # viewer/ only feeds the website's 3D preview; fab/out and mechanics/out are packed in the numbered folders.
+    skip = ("project/r02/fab/out/", "project/r02/fab/manifest.json", "project/r02/mechanics/out/", "project/r02/viewer/")
     return {f"source/{n}": (REPO / n).read_bytes() for n in names if n and not n.startswith(skip)}
 
 

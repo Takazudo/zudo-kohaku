@@ -1,0 +1,11 @@
+{
+  "note": "build_fab.pyが生成。固定版KiCadの全重大度の指摘件数。",
+  "kicad": "10.0.9",
+  "findings": {
+    "kohaku-ring.kicad_sch ERC": 0,
+    "kohaku-ring.kicad_pcb DRC + schematic parity": 0,
+    "kohaku-ring-panel.kicad_pcb DRC": 0,
+    "bottom-art.kicad_pcb DRC": 0,
+    "top-frame.kicad_pcb DRC": 0
+  }
+}

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304 126" width="1216" height="504" fill="none" font-family="Noto Sans CJK JP, Hiragino Sans, Yu Gothic, sans-serif"><title>Kohaku R02 断面図</title><rect width="304" height="126" fill="#fff"/>
+<text x="6.00" y="9.00" font-size="6" fill="#1a1a1a" text-anchor="start">Kohaku R02 断面図（30度と210度を通る面）</text>
+<text x="6.00" y="15.00" font-size="3.6" fill="#8a8a8a" text-anchor="start">J1と円板の受けを通る位置で切った図。単位はmm。</text>
+<path d="M282.15 65.40L286.90 65.40L286.90 88.20L282.15 88.20L282.15 68.27L282.15 65.40Z" fill="#b9bec4" fill-rule="evenodd" stroke="#1a1a1a" stroke-width=".15"/>
+<path d="M17.10 65.40L257.45 65.40L257.45 68.25L217.61 68.25L217.61 81.74L217.88 81.92L218.15 82.11L218.42 82.29L218.69 82.48L218.96 82.67L219.23 82.86L219.50 83.05L219.76 83.24L220.03 83.44L220.29 83.63L220.56 83.82L220.82 84.02L220.82 85.92L210.70 85.92L210.70 68.25L197.76 68.25L197.76 85.92L187.64 85.92L187.64 84.02L187.90 83.82L188.17 83.63L188.43 83.44L188.70 83.24L188.96 83.05L189.23 82.86L189.50 82.67L189.77 82.48L190.03 82.29L190.30 82.11L190.58 81.92L190.85 81.74L190.85 68.25L21.85 68.25L21.85 88.20L17.10 88.20L17.10 65.40Z" fill="#b9bec4" fill-rule="evenodd" stroke="#1a1a1a" stroke-width=".15"/>
+<path d="M286.90 88.20L286.90 92.00L17.10 92.00L17.10 88.20L22.42 88.20L22.42 85.35L25.46 85.35L25.46 88.20L278.54 88.20L278.54 85.35L281.58 85.35L281.58 88.20L286.90 88.20Z" fill="#8f969e" fill-rule="evenodd" stroke="#1a1a1a" stroke-width=".15"/>
+<path d="M286.90 52.86L286.90 62.36L282.15 62.36L282.15 60.84L283.48 60.84L283.48 57.04L284.81 57.04L284.81 52.86L286.90 52.86Z" fill="#d7c08a" fill-rule="evenodd" stroke="#1a1a1a" stroke-width=".15"/>
+<path d="M17.10 52.86L20.52 52.86L20.52 60.84L43.70 60.84L43.70 57.61L44.08 57.61L44.08 57.04L49.97 57.04L49.97 57.61L50.35 57.61L50.35 62.36L17.10 62.36L17.10 52.86Z" fill="#d7c08a" fill-rule="evenodd" stroke="#1a1a1a" stroke-width=".15"/>
+<path d="M253.65 57.61L253.65 62.36L265.05 62.36L265.05 60.84L260.30 60.84L260.30 57.61L253.65 57.61Z" fill="#d7c08a" fill-rule="evenodd" stroke="#1a1a1a" stroke-width=".15"/>
+<path d="M286.90 62.36L286.90 65.40L282.15 65.40L282.15 62.36L286.90 62.36Z" fill="#4a4a50" fill-rule="evenodd" stroke="#1a1a1a" stroke-width=".15"/>
+<path d="M17.10 62.36L265.05 62.36L265.05 65.40L17.10 65.40L17.10 62.36Z" fill="#4a4a50" fill-rule="evenodd" stroke="#1a1a1a" stroke-width=".15"/>
+<path d="M286.90 46.78L286.90 49.82L251.18 49.82L251.18 46.78L286.90 46.78Z" fill="#4a4a50" fill-rule="evenodd" stroke="#1a1a1a" stroke-width=".15"/>
+<path d="M17.10 46.78L52.82 46.78L52.82 49.82L17.10 49.82L17.10 46.78Z" fill="#4a4a50" fill-rule="evenodd" stroke="#1a1a1a" stroke-width=".15"/>
+<path d="M286.90 49.82L286.90 52.86L262.39 52.86L262.39 49.82L286.90 49.82Z" fill="#4d9c78" fill-rule="evenodd" stroke="#1a1a1a" stroke-width=".15"/>
+<path d="M17.10 49.82L41.61 49.82L41.61 52.86L17.10 52.86L17.10 49.82Z" fill="#4d9c78" fill-rule="evenodd" stroke="#1a1a1a" stroke-width=".15"/>
+<path d="M261.44 51.34L261.44 57.04L42.56 57.04L42.56 51.34L261.44 51.34Z" fill="#cfe6f7" fill-rule="evenodd" stroke="#1a1a1a" stroke-width=".15"/>
+<path d="M268.85 65.40L278.35 65.40L278.35 52.86L268.85 52.86L268.85 65.40Z" fill="#f0e2bf" fill-rule="evenodd" stroke="#1a1a1a" stroke-width=".15"/>
+<path d="M269.32 69.20L277.88 69.20L277.88 65.40L269.32 65.40L269.32 69.20Z" fill="#fff" fill-rule="evenodd" stroke="#1a1a1a" stroke-width=".15"/>
+<path d="M185.02 71.67L187.87 71.67L187.87 76.61L185.02 76.61L185.02 71.67Z" fill="#e3a19b" fill-rule="evenodd" stroke="#1a1a1a" stroke-width=".15"/>
+<path d="M271.19 76.61L273.60 76.61L273.60 71.67L271.19 71.67L271.19 76.61Z" fill="#e3a19b" fill-rule="evenodd" stroke="#1a1a1a" stroke-width=".15"/>
+<path d="M281.20 47.54L266.00 27.40" stroke="#1f5fa8" stroke-width="0.2"/>
+<text x="266.00" y="26.00" font-size="3.6" fill="#1a1a1a" text-anchor="middle">上枠</text>
+<path d="M271.70 50.96L231.80 27.40" stroke="#1f5fa8" stroke-width="0.2"/>
+<text x="231.80" y="26.00" font-size="3.6" fill="#1a1a1a" text-anchor="middle">照明リング</text>
+<path d="M152.00 54.19L152.00 27.40" stroke="#1f5fa8" stroke-width="0.2"/>
+<text x="152.00" y="26.00" font-size="3.6" fill="#1a1a1a" text-anchor="middle">アクリル円板</text>
+<path d="M22.80 57.80L30.40 27.40" stroke="#1f5fa8" stroke-width="0.2"/>
+<text x="30.40" y="26.00" font-size="3.6" fill="#1a1a1a" text-anchor="middle">スペーサー</text>
+<path d="M76.00 63.88L87.40 27.40" stroke="#1f5fa8" stroke-width="0.2"/>
+<text x="87.40" y="26.00" font-size="3.6" fill="#1a1a1a" text-anchor="middle">底絵基板</text>
+<path d="M19.95 76.80L34.20 111.00" stroke="#1f5fa8" stroke-width="0.2"/>
+<text x="34.20" y="115.00" font-size="3.6" fill="#1a1a1a" text-anchor="middle">筐体</text>
+<path d="M114.00 90.10L110.20 111.00" stroke="#1f5fa8" stroke-width="0.2"/>
+<text x="110.20" y="115.00" font-size="3.6" fill="#1a1a1a" text-anchor="middle">底ぶた</text>
+<path d="M152.00 78.70L182.40 111.00" stroke="#1f5fa8" stroke-width="0.2"/>
+<text x="182.40" y="115.00" font-size="3.6" fill="#1a1a1a" text-anchor="middle">電池室（電池ケースはこの面の奥）</text>
+<path d="M273.60 67.30L254.60 111.00" stroke="#1f5fa8" stroke-width="0.2"/>
+<text x="254.60" y="115.00" font-size="3.6" fill="#1a1a1a" text-anchor="middle">J1とプラグ（仮形状）</text>
+<path d="M15.20 92.00L9.50 92.00" stroke="#8a8a8a" stroke-width="0.2"/>
+<text x="8.36" y="93.00" font-size="3" fill="#8a8a8a" text-anchor="end">0</text>
+<path d="M15.20 65.40L9.50 65.40" stroke="#8a8a8a" stroke-width="0.2"/>
+<text x="8.36" y="66.40" font-size="3" fill="#8a8a8a" text-anchor="end">14</text>
+<path d="M15.20 52.86L9.50 52.86" stroke="#8a8a8a" stroke-width="0.2"/>
+<text x="8.36" y="53.86" font-size="3" fill="#8a8a8a" text-anchor="end">20.6</text>
+<path d="M15.20 46.78L9.50 46.78" stroke="#8a8a8a" stroke-width="0.2"/>
+<text x="8.36" y="47.78" font-size="3" fill="#8a8a8a" text-anchor="end">23.8</text>
+<text x="6.00" y="122.00" font-size="3.4" fill="#8a8a8a" text-anchor="start">試作設計。製造承認ではなく、実機の試験は全てNOT RUN。</text>
+</svg>

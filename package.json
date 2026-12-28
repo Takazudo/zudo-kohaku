@@ -15,11 +15,12 @@
     "circuit:generate": "zudo-circuit-doc generate",
     "circuit:doctor": "zudo-circuit-doc doctor",
     "check:site": "zudo-circuit-doc check-built && zudo-circuit-doc scan && pnpm --dir doc check:links -- --strict-anchors --strict-broken && pnpm check:components",
-    "check:components": "python3 -B circuit/checks/r01_components.py --built && python3 -B circuit/checks/test_r01_components.py && python3 -B project/r02/check_r02.py && python3 -B project/r02/test_check_r02.py && python3 -B project/r02/ring/check_ring.py && python3 -B project/r02/ring/test_check_ring.py",
+    "check:components": "python3 -B circuit/checks/r01_components.py --built && python3 -B circuit/checks/test_r01_components.py && python3 -B project/r02/check_r02.py && python3 -B project/r02/test_check_r02.py && python3 -B project/r02/ring/check_ring.py && python3 -B project/r02/ring/test_check_ring.py && python3 -B project/r02/fab/check_fab.py && python3 -B project/r02/fab/test_check_fab.py",
     "previews:generate": "zudo-circuit-doc footprints generate",
     "cad:smoke": "bash circuit/toolchain/smoke.sh",
     "cad:ring": "bash project/r02/ring/verify.sh",
-    "cad:views": "bash project/r02/viewer/build.sh --check"
+    "cad:views": "bash project/r02/viewer/build.sh --check",
+    "cad:fab": "bash project/r02/fab/verify.sh"
   },
   "devDependencies": {
     "@takazudo/zudo-circuit-doc": "0.7.1"

@@ -24,7 +24,16 @@ sidebar_position: 3
 | すき間と公差の計算 | 失敗 0 件。[主な値](/docs/architecture/r02-assembly/#光の通り道) |
 | 装飾基板 2 枚の規則（DRC）、穴の位置、金の間隔 | 失敗 0 件 |
 
-手順は[照明リング](https://github.com/Takazudo/zudo-kohaku/blob/main/project/r02/ring/README.md)と[機構](https://github.com/Takazudo/zudo-kohaku/blob/main/project/r02/mechanics/README.md)の README にあります。製造データの検査結果は、データができてから加えます。
+手順は[照明リング](https://github.com/Takazudo/zudo-kohaku/blob/main/project/r02/ring/README.md)と[機構](https://github.com/Takazudo/zudo-kohaku/blob/main/project/r02/mechanics/README.md)の README にあります。
+| 製造データの検査 | 結果 |
+| --- | --- |
+| リングの Gerber とドリル。保存した基板の配線、設計契約の接続と寸法 | 一致 |
+| L12 と L6 の BOM と部品配置 | 契約の部品、位置、極性と一致 |
+| JLCPCB 向けの部品の角度を、公開ライブラリの端子と照合 | 極性は全部品で一致。端子のずれは最大 0.12 mm |
+| 装飾基板 2 枚の Gerber とドリル | 外形、穴、金の開口が設計と一致 |
+| わざと壊したデータ | 検査が検出 |
+
+製造データの検査は、[fab の README](https://github.com/Takazudo/zudo-kohaku/blob/main/project/r02/fab/README.md) の手順で作り直せます。保存したファイルの検査は CI でも行います。
 
 ## 発注を止めている確認
 
@@ -42,15 +51,16 @@ sidebar_position: 3
 | — | 鯉、水紋、文字の絵柄 | Takazudo が候補を見て決める。装飾基板と円板の発注に必要 | 未決定 |
 | — | 脱落防止ワッシャーの品番 | 条件に合う市販品を選ぶ | 未決定 |
 | — | 電池の警告と ON/OFF の表示 | 表示の内容と場所を設計する | 未着手 |
-| — | レジストの色、表面処理、台数、捨て板の除去 | 発注条件として決める | 未決定 |
-| — | 製造データの独立レビュー | 製造データができてから行う | 未実施 |
+| — | 作る版と台数、捨て板を付けたまま受け取るか | 発注条件として決める | 未決定 |
+| — | Gerber の外形、中央の穴、8 本の溝、58 個のめっきなしの穴 | JLCPCB の表示画面で確かめる | 未実施 |
 
-O1 で極性が逆だった場合は、発注をやめて基板の配線を直します。O8 では、JLCPCB の部品データの番号がメーカーの図と逆なので、番号ではなくカソードの位置で照合します。
+O1 で極性が逆だった場合は、発注をやめて基板の配線を直します。O8 では、[配置図](/docs/architecture/r02-fabrication/#渡すファイル)と JLCPCB の部品配置図を並べて見ます。JLCPCB の部品データの番号はメーカーの図と逆なので、番号ではなくカソードの位置で照合します。
 
 ## 実機で確かめること
 
 | 試験 | 状態 |
 | --- | --- |
+| 捨て板を外した後の縁とそり | NOT RUN |
 | 組立と分解、円板のすき間、プラグの抜き差し | NOT RUN |
 | 底ぶたを閉めるときに、前側のスポンジがめくれないこと | NOT RUN |
 | 底ぶたのねじを締めたとき、樹脂が割れないこと | NOT RUN |

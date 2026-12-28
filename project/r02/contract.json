@@ -85,12 +85,12 @@
   "mechanical": {
     "outsideDiameter": 142,
     "windowDiameter": 104.4,
-    "acrylic": {"diameter": 115.2, "thickness": 3, "bottomZ": 18.7},
+    "acrylic": {"diameter": 115.2, "thickness": 3, "bottomZ": 18.4, "r01BottomZ": 18.7, "basis": "choice", "reason": "R01の高さでは、公差が全て悪い側に重なると円板の上のすき間が0.16不足する。受けを0.3下げて解消する。"},
     "stackBottomUp": {"lid": 2, "batteryRoom": 12, "artBoard": 1.6, "spacer": 5, "ring": 1.6, "topFrame": 1.6},
     "lightGuide": {
       "note": "底絵基板の上面を基準にすると、ふたや電池室の公差は光軸に影響しない。",
-      "opticalAxisAboveArtBoard": 4.58, "acrylicCenterAboveArtBoard": 4.6,
-      "windowToAcrylicFaceNominal": 1.17, "gapToAcrylic": 0.9, "ringToAcrylic": 0.5
+      "opticalAxisAboveArtBoard": 4.58, "acrylicCenterAboveArtBoard": 4.3,
+      "windowToAcrylicFaceNominal": 0.91, "windowMarginBelow": 1.47, "windowMarginAbove": 0.91, "topGap": 0.8, "gapToAcrylic": 0.9, "ringToAcrylic": 0.5
     },
     "j1Opening": {"tangential": 12, "radial": 9, "centerRadius": 64, "angleDeg": 30, "headerEndZ": 14.0, "matedEndZ": 12.0, "belowArtBoard": 2.0, "wireSpace": 10.0},
     "basis": "r01"
@@ -122,7 +122,7 @@
     "reason": "LEDの推奨最高温度は240±5 ℃。Economicのリフローは255±5 ℃固定、Standardは240±5 ℃。LED資料p.6の無鉛リフロー試験は255 +0/-5 ℃、5-10秒で、Economicの上限260 ℃はこれも超える。",
     "reflowC": {"economic": [255, 5], "standard": [240, 5]},
     "requirements": {"edgeRailMin": 5, "fiducials": "3-4個、銅1 mm・開口2 mm", "fiducialCopperToPanelEdgeMin": 3.35, "fiducialCenterToPanelEdge": 3.85, "fiducialCopperDiameter": 1, "fiducialMaskDiameter": 2, "panelMm": [70, 250], "toolingHole": 2},
-    "inBorePanelRule": "内周側の捨て板タブの切り残しを、LEDの正面とアクリルの位置決め3点に置かない。リングとアクリルのすき間は0.5しかない。",
+    "inBorePanelRule": "内周側の捨て板タブの切り残しを、LEDの正面とアクリルの位置決め6か所（ねじと同じ角度、各±10度）に置かない。リングとアクリルのすき間は0.5しかない。",
     "polarityMarks": "D1-D13のカソード側とJ1の1番をシルクで示す。JLCPCBはCPLとシルクが食い違うとシルクを優先する。",
     "confirmPlacement": "Confirm Parts PlacementをYes、自動確定なしで依頼する。",
     "easyeda": {
@@ -170,13 +170,13 @@
   },
   "open": [
     {"id": "O1", "owner": "発注前", "item": "BT1の現物1個で、赤線がJ1の1番かつ正極であることをテスターで確認する。違う場合はJ1のネットを入れ替える。", "blocks": "発注"},
-    {"id": "O2", "owner": "C", "item": "BT1のつまみのストローク、カバーの開き方と必要な高さ、外形、ケース出口の赤黒の並びを現物で測る。並びは図面と写真で逆になっている。", "blocks": "筐体の確定"},
-    {"id": "O3", "owner": "C", "item": "開口12×9でPHR-2をつかんで抜けるか。底絵基板の下に出るのは2.0だけで、電線を引いて抜かない方法が必要。", "blocks": "底絵基板の外形"},
+    {"id": "O2", "owner": "C", "item": "BT1のつまみのストローク、カバーの開き方と必要な高さ、外形、ケース出口の赤黒の並びを現物で測る。並びは図面と写真で逆になっている。測定値は機構のparams.jsonに入れる。", "blocks": "筐体の確定"},
+    {"id": "O3", "owner": "C", "item": "PHR-2は底絵基板の下に出る2.0を電池室側からつまんで抜く。必要な力とつまみやすさを現物で確かめる。電池交換では抜かない。", "blocks": "底絵基板の外形"},
     {"id": "O4", "owner": "B", "item": "リングの支持方法と捨て板の可否。工場の個別判断が必要。", "blocks": "面付け"},
     {"id": "O5", "owner": "B", "item": "J1に吸着用キャップがない（TBはテープなし品）。JLCPCBが自動実装できるかをDFMで確認する。", "blocks": "発注"},
     {"id": "O6", "owner": "試作後", "item": "約0.1 mAでの明るさ、色、むら、枝ごとの電流、電池の持ち。", "blocks": "量産判断"},
     {"id": "O7", "owner": "発注前", "item": "暖白色で同じ外形の代替LEDは見つかっていない。発注時に在庫と納入ロットの仕様を再確認する。", "blocks": "発注"},
     {"id": "O8", "owner": "D", "item": "CPLの回転を、JLCPCBの部品配置図でD1-D13のカソードとJ1の1番について照合する。EasyEDA側の番号と0度は1回の取得だけで確認した。", "blocks": "発注"},
-    {"id": "O9", "owner": "C", "item": "光軸の余裕1.17は公称値。LED外形の±0.25、円板の板厚、支持高さの公差を含めて計算する。", "blocks": "円板と支持部の確定"}
+    {"id": "O9", "owner": "C", "item": "公差が全て悪い側に重なった計算で、窓の余裕は下0.87、上0.16、円板の上のすき間は0.14。板厚2.8〜3.2が条件なので、円板の受入時に板厚を測る。", "blocks": "円板の受入"}
   ]
 }

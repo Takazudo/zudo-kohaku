@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "note": "PCBAに含まれない部品と加工品。数は1台分。寸法の条件は project/r02/mechanics/README.md と params.json が正本。",
+  "items": [
+    {"group": "基板", "name": "上枠基板（候補）", "perSet": 1, "file": "kohaku-r02-top-frame-gerber-CANDIDATE.zip", "condition": "2層 1.6 mm、黒レジスト、ENIG、部品実装なし", "state": "絵柄は未採用"},
+    {"group": "基板", "name": "底絵基板（候補）", "perSet": 1, "file": "kohaku-r02-bottom-art-gerber-CANDIDATE.zip", "condition": "2層 1.6 mm、黒レジスト、ENIG、部品実装なし", "state": "絵柄は未採用"},
+    {"group": "加工", "name": "アクリル円板と彫刻（候補）", "perSet": 1, "file": "acrylic-engraving-side.dxf", "condition": "透明キャスト板 3 mm（受入 2.8〜3.2）、外径 115.2 +0/-0.2、小口は透明、下面に彫刻", "state": "絵柄は未採用"},
+    {"group": "3Dプリント", "name": "筐体", "perSet": 1, "file": "case.stl", "condition": "黒で不透明な絶縁樹脂。PETGは仮", "state": "試作で確認"},
+    {"group": "3Dプリント", "name": "底ぶた", "perSet": 1, "file": "lid.stl", "condition": "同上。ねじの受けは充填100%", "state": "試作で確認"},
+    {"group": "3Dプリント", "name": "スペーサー", "perSet": 1, "file": "spacer.stl", "condition": "同上。積層0.1 mm、不透明と絶縁は必須", "state": "試作で確認"},
+    {"group": "購入", "name": "電池ケース BT1", "perSet": 1, "file": "", "condition": "COMF CH01-2032-ASTH150MM、秋月電子 112666。スイッチ、電線、PHR-2プラグ付き", "state": "極性と寸法は現物確認待ち（O1、O2）"},
+    {"group": "購入", "name": "コイン電池 CR2032", "perSet": 2, "file": "", "condition": "同じ銘柄の新品2個。充電池は使わない", "state": "銘柄は未選定"},
+    {"group": "購入", "name": "M3×20 なべ小ねじ", "perSet": 6, "file": "", "condition": "頭の直径6以下。上面に見える", "state": "品番は未選定"},
+    {"group": "購入", "name": "M3×10 なべ小ねじ", "perSet": 4, "file": "", "condition": "頭の直径6以下、高さ2.4以下", "state": "品番は未選定"},
+    {"group": "購入", "name": "M3 六角ナット", "perSet": 10, "file": "", "condition": "二面幅5.5、高さ2.4", "state": "品番は未選定"},
+    {"group": "購入", "name": "M3用 脱落防止ワッシャー", "perSet": 4, "file": "", "condition": "外径7以下、厚さ1以下", "state": "品番は未選定。合う品があるか未確認"},
+    {"group": "購入", "name": "スポンジ 厚さ5", "perSet": 1, "file": "", "condition": "16×34。底ぶた側に貼る", "state": "品番は未選定"},
+    {"group": "購入", "name": "スポンジ 厚さ3", "perSet": 1, "file": "", "condition": "10×6。底ぶたの前側の突起に貼る", "state": "品番は未選定"},
+    {"group": "購入", "name": "スポンジ 厚さ1.0、1.5、2.0", "perSet": 3, "file": "", "condition": "3×8。円板の上のすき間を測り、1種類を3枚使う。3種類とも用意する", "state": "品番は未選定"},
+    {"group": "購入", "name": "ゴム足", "perSet": 4, "file": "", "condition": "直径8、高さ2", "state": "品番は未選定"}
+  ]
+}

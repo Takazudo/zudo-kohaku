@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "revision": "R02",
+  "status": "試作の製造候補。製造承認ではない。発注前の確認が残っている（README.md）。",
+  "note": "pack.pyが生成。ZIPはリポジトリに入れず、pack.pyで同じバイト列を作り直せる。",
+  "zips": {
+    "kohaku-r02-ring-gerber.zip": {
+      "size": 367206,
+      "sha256": "cb56afbe0403237576877ac82a8b95c7fe1ed46ca8c054bf2827c0e1c53d7383"
+    },
+    "kohaku-r02-bottom-art-gerber-CANDIDATE.zip": {
+      "size": 85488,
+      "sha256": "eafa2b2a52ab9372ee5e4f10ac0e1e21f0982a36ef4adbbf12c8227df73df24d"
+    },
+    "kohaku-r02-top-frame-gerber-CANDIDATE.zip": {
+      "size": 98746,
+      "sha256": "d94e32dc69c6c10f04648cbeb1d5f3153c2c4718b09231d4e9967c081a4c14e4"
+    },
+    "kohaku-r02-prototype-data.zip": {
+      "size": 9985447,
+      "sha256": "3cf8367ce17a8f4f3110a4d44f340592323774b39f3d6074cacc5e1764d1902e"
+    }
+  },
+  "contents": {
+    "1-ring-pcba/L12-assembly.svg": {
+      "size": 21032,
+      "sha256": "c6541eb92e9320f33a6c7824b71efd7078c1608b56aea7f51faea9bb7291a6f8"
+    },
+    "1-ring-pcba/L12-bom.csv": {
+      "size": 265,
+      "sha256": "f6122fdba47aa2b237918c52450410419d10bbda31eae627a2fbc56c467cf414"
+    },
+    "1-ring-pcba/L12-cpl.csv": {
+      "size": 836,
+      "sha256": "29dda271cedfb6c98fe480b81a53220da9aab243af4f1dcf92fc6e157f31561a"
+    },
+    "1-ring-pcba/L6-assembly.svg": {
+      "size": 19748,
+      "sha256": "c0e9f730a35c6edc947214a971bd9d7d13fbaeb583be3bc3d682d830a9096912"
+    },
+    "1-ring-pcba/L6-bom.csv": {
+      "size": 225,
+      "sha256": "cc9f1456d205b6077c36eceb576dfcd81d99cbea89976acae3763c7f01bb2346"
+    },
+    "1-ring-pcba/L6-cpl.csv": {
+      "size": 466,
+      "sha256": "c7fe42c1877371dc06059eb9ddc8d3c079334ee98ae69e17a37687f5962281fd"
+    },
+    "1-ring-pcba/kohaku-r02-ring-gerber.zip": {
+      "size": 367206,
+      "sha256": "cb56afbe0403237576877ac82a8b95c7fe1ed46ca8c054bf2827c0e1c53d7383"
+    },
+    "2-decorative-boards-CANDIDATE/bottom-art.step": {
+      "size": 66674,
+      "sha256": "45d2cb423510840581c01b5a06794c543ddc83cef124a2dabf254a870ffdc17d"
+    },
+    "2-decorative-boards-CANDIDATE/kohaku-r02-bottom-art-gerber-CANDIDATE.zip": {
+      "size": 85488,
+      "sha256": "eafa2b2a52ab9372ee5e4f10ac0e1e21f0982a36ef4adbbf12c8227df73df24d"
+    },
+    "2-decorative-boards-CANDIDATE/kohaku-r02-top-frame-gerber-CANDIDATE.zip": {
+      "size": 98746,
+      "sha256": "d94e32dc69c6c10f04648cbeb1d5f3153c2c4718b09231d4e9967c081a4c14e4"
+    },
+    "2-decorative-boards-CANDIDATE/top-frame.step": {
+      "size": 40101,
+      "sha256": "cefa2ac801ae2b7333fd36d64e590c46004a0646fa1276c0d27d1950b7ec9bff"
+    },
+    "3-acrylic-CANDIDATE/acrylic-engraving-side.dxf": {
+      "size": 157534,
+      "sha256": "e7fda9a6b7955411a36d357ce53a488039d741f99df5291e2b456cecd1347fa6"
+    },
+    "3-acrylic-CANDIDATE/acrylic-top-view.dxf": {
+      "size": 157468,
+      "sha256": "aae708a668b1c005335cccf72e22939784abf1fa9b19e1fe1ec6a5524d839671"
+    },
+    "3-acrylic-CANDIDATE/acrylic-top-view.svg": {
+      "size": 47553,
+      "sha256": "7128a3e18ba1ffe3812443ad78a9850f003d12b10814ff9217fb32e495a6759e"
+    },
+    "3-acrylic-CANDIDATE/acrylic.step": {
+      "size": 5726,
+      "sha256": "8c9b57c3e36abbadcbd5c72ccba848fde62817d92543dd1236165aceffdca899"
+    },
+    "4-printed-parts/case.step": {
+      "size": 578789,
+      "sha256": "659f9f86dc674f6c51dab43bae2f3b5b8fa9ffc1f3c55df2feac86f19eed2b29"
+    },
+    "4-printed-parts/case.stl": {
+      "size": 889984,
+      "sha256": "96c7218f01725af79132b88486695ef5ec80dcc23d66d2aae04dda1f97d46527"
+    },
+    "4-printed-parts/lid.step": {
+      "size": 290430,
+      "sha256": "8fabca46d4cbf1095ff96cbcf46058315059071949a4ba0b7992af3900327cfd"
+    },
+    "4-printed-parts/lid.stl": {
+      "size": 367684,
+      "sha256": "e4b42818c1adc7ceb8f3c66626e3b5cac3bb91fcef393fb952d7eea971e4977b"
+    },
+    "4-printed-parts/spacer.step": {
+      "size": 429797,
+      "sha256": "18c06e5b616f8f43b334d5ddca9551b0f82499308238fceeef9f68e462b9f817"
+    },
+    "4-printed-parts/spacer.stl": {
+      "size": 441484,
+      "sha256": "76f1f6db59062a3aa01635ec65a863b935a0fd699ba70c963d676924bf598ce8"
+    },
+    "5-assembly/assembly.step": {
+      "size": 3467364,
+      "sha256": "362b217ac756ee7839474f0490adba8daa649eeaf9913aadefd25ba5037b6aef"
+    },
+    "5-assembly/cost.csv": {
+      "size": 3049,
+      "sha256": "f55bf6555aac3fecd9dea4fabe0010ae5b6e4dbec51a83e0e96efed7fb5bd22e"
+    },
+    "5-assembly/exploded.svg": {
+      "size": 262853,
+      "sha256": "3d72caf283bea3c7e7611debb87eeb0b17a88128fd99cd2bc848cc9696ef9d4a"
+    },
+    "5-assembly/parts-list.csv": {
+      "size": 2407,
+      "sha256": "24aafd477b2bf4914981d98c51ddec27ad74201da0dda20ef24fe31a94c0a9c4"
+    },
+    "5-assembly/report.json": {
+      "size": 3280,
+      "sha256": "b12ead63efa3ee9fd3d39d5317d7f3234ee5e731b5ee65b3bd2c7a2e8b4838b1"
+    },
+    "5-assembly/rules.json": {
+      "size": 331,
+      "sha256": "6a5e6d1d3b762aa95bcc18dc861488ed78ae1ef8a258770ef68d434d970bd92a"
+    },
+    "5-assembly/section.svg": {
+      "size": 6210,
+      "sha256": "4a6ae6090e6b59050243bd2cc6a5843208b1a109e781b8bfc8fcdc0091993142"
+    },
+    "README.md": {
+      "size": 9852,
+      "sha256": "d3f539d3c7759410c8197e060eaf729e28b510df214becc1b8132f6ac62160cd"
+    },
+    "SHA256SUMS": {
+      "size": 10673,
+      "sha256": "a5db0dfb168afee72a72dd8fbad0aeefafd69383d27f3662498627268682cf75"
+    }
+  },
+  "sourceFiles": 69
+}

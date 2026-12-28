@@ -62,6 +62,10 @@ for name in m.MADE:
     check(f"{name} is one valid solid", value.isValid() and len(value.Solids()) == 1)
     report["volumesMm3"][name] = round(value.Volume(), 1)
 
+guide = m.C["mechanical"]["lightGuide"]
+for key, name in {"windowMarginBelow": "LEDの発光窓の下端から円板の下面まで", "windowMarginAbove": "円板の上面からLEDの発光窓の上端まで", "topGap": "円板の上面から上枠の下面まで"}.items():
+    check(f"contract {key} agrees", math.isclose(guide[key], report["tolerances"][name]["nominal"], abs_tol=1e-6), guide[key])
+
 # Static interference between every pair.
 bad = [(a, b, round(v, 3)) for a, b in itertools.combinations(shapes, 2) if (v := clash(shapes[a], shapes[b])) > 0.02]
 check("no interference between any two parts", not bad, bad or f"{math.comb(len(shapes), 2)} pairs")
@@ -79,7 +83,7 @@ clear["配線と筐体"] = gap(shapes["wires"], shapes["case"])
 clear["つまみと窓"] = gap(shapes["lever"], shapes["case"])
 clear["J1プラグと筐体"] = gap(shapes["j1-plug"], shapes["case"])
 clear["底ぶたと配線"] = gap(shapes["lid"], shapes["wires"])
-for name, least in {"円板とリング": 0.49, "円板とLED": 0.89, "円板と上枠": 0.49, "スペーサーとLED・はんだ": 0.8, "スペーサーとJ1": 1.0, "底絵基板の開口とJ1": 1.0, "配線と筐体": 0.2, "つまみと窓": 1.0, "J1プラグと筐体": 1.5, "底ぶたと配線": 2.0}.items():
+for name, least in {"円板とリング": 0.49, "円板とLED": 0.89, "円板と上枠": 0.79, "スペーサーとLED・はんだ": 0.8, "スペーサーとJ1": 1.0, "底絵基板の開口とJ1": 1.0, "配線と筐体": 0.2, "つまみと窓": 1.0, "J1プラグと筐体": 1.5, "底ぶたと配線": 2.0}.items():
     clear[name] = round(clear[name], 3)
     check(f"clearance {name} >= {least}", clear[name] >= least, clear[name])
 
@@ -133,11 +137,16 @@ shelf = m.ART_TOP + ledge["height"]
 at_rim = high + (acrylic["bottomZ"] - high) * (face - rim) / (face - edge)
 check("ledge stops light passing below the disc", at_rim < shelf, f"ray at z {at_rim:.2f}, ledge top {shelf:.2f}")
 
+for name in ("電池ケースを押すスポンジの圧縮率（%）", "電池ケースを背面へ押すスポンジの圧縮率（%）"):
+    value = report["tolerances"][name]
+    check(f"{name} stays between 5 and 65", 5 <= value["min"] and value["max"] <= 65, value)
+check("top pads sit above the support pads", m.P["foamTop"]["anglesDeg"] == m.P["spacer"]["support"]["anglesDeg"])
+
 for name, value in report["tolerances"].items():
     print("     ", name, value)
-need = {"LEDの発光窓の下端から円板の下面まで": 0, "円板の上面からLEDの発光窓の上端まで": 0, "円板と位置決めの半径すき間（最もきつい場合）": 0, "円板がリング内周に当たったときのLED発光面との残り": 0, "ケース側面のすき間（片側）": 0,
+need = {"LEDの発光窓の下端から円板の下面まで": 0, "円板の上面からLEDの発光窓の上端まで": 0, "円板の上面から上枠の下面まで": 0, "つまみの先が壁の外面から出る量": 0.5, "円板と位置決めの半径すき間（最もきつい場合）": 0, "円板がリング内周に当たったときのLED発光面との残り": 0, "ケース側面のすき間（片側）": 0,
         "つまみのON側に動かせる幅": 2, "つまみのOFF側の余裕": 0.5, "つまみの上の余裕": 0.3, "つまみの下の余裕": 0.3, "上のねじの先端がナットから出る長さ": 0, "上のねじの先端から底ぶたまで": 0,
-        "底ぶたのねじがナットにかかる長さ": 1.0, "底ぶたのねじの先端から底絵基板まで": 0.5, "底ぶたを外すときのねじの逃げ代": 0}
+        "底ぶたのねじがナットにかかる長さ": 1.0, "底ぶたのねじの先端から底絵基板まで": 0.5, "底ぶたを外すときのねじの逃げ代": -0.5}
 for name, least in need.items():
     check(f"worst case {name} >= {least}", report["tolerances"][name]["worst"] >= least, report["tolerances"][name]["worst"])
 

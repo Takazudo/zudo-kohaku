@@ -43,7 +43,7 @@ def calculate(c, p):
     h, scaled, tol = p["holder"], c["batteryHolder"]["scaledFromDrawing"], c["batteryHolder"]["body"]["tolerance"]
     measured = lambda key, value: h["measured"][key] if h["measured"].get(key) is not None else value
     width, height = measured("bodyWidth", c["batteryHolder"]["body"]["width"]), measured("bodyHeight", c["batteryHolder"]["body"]["height"])
-    reading, half = 0.3, scaled["leverWidth"] / 2
+    reading, half = t["scaledReading"]["value"], scaled["leverWidth"] / 2
     off = width / 2 - measured("leverCenterFromWireSideEdge", scaled["leverCenterFromWireSideEdge"])
     shift = h["sideClearance"] + tol / 2
     out["ケース側面のすき間（片側）"] = stack(h["sideClearance"], tol / 2, xy)
@@ -54,21 +54,27 @@ def calculate(c, p):
     tall = scaled["leverHeight"] / 2
     out["つまみの上の余裕"] = stack(h["leverWindow"]["z"][1] - lever - tall, tol, reading, z)
     out["つまみの下の余裕"] = stack(lever - tall - h["leverWindow"]["z"][0], tol, reading, z)
+    # A sponge on the lid's front stop keeps the holder against the rear wall.
+    out["つまみの先が壁の外面から出る量"] = stack(measured("leverProtrusion", scaled["leverProtrusion"]) - h["endClearance"] - h["leverWall"], reading, xy)
+    stop = p["lid"]["holderStop"]
+    squash = lambda g: round(100 * (1 - g / stop["foamThickness"]))
+    out["電池ケースを背面へ押すスポンジの圧縮率（%）"] = {"nominal": squash(stop["gapAtLongest"] + tol), "min": squash(stop["gapAtLongest"] + 2 * tol + 2 * xy), "max": squash(stop["gapAtLongest"] - 2 * xy)}
     foam = p["lid"]["foam"]
     gap = ceiling - height - st["lid"] - foam["padHeight"]
     squeeze = lambda g: round(100 * (1 - g / foam["thickness"]))
     out["電池ケースを押すスポンジの圧縮率（%）"] = {"nominal": squeeze(gap), "min": squeeze(gap + tol + 2 * z), "max": squeeze(gap - tol - 2 * z)}
     # Screws. Threads bear on the nut's full height when the tip passes it.
     top = sum(st.values())
-    stack_tolerance = [board * st[k] for k in ("artBoard", "ring", "topFrame")] + [z, z]
+    stack_tolerance = [board * st[k] for k in ("artBoard", "ring", "topFrame")] + [z, z, t["mainScrewLength"]["value"]]
+    short = t["lidScrewLength"]["value"]
     tip = top - hw["mainScrew"]["length"]
     out["上のねじの先端がナットから出る長さ"] = stack(p["case"]["nutSeatZ"] - hw["nut"]["height"] - tip, *stack_tolerance)
     out["上のねじの先端から底ぶたまで"] = stack(tip - st["lid"], *stack_tolerance)
     lid = p["lid"]
     lid_tip = lid["headRecessDepth"] + hw["lidScrew"]["length"]
-    out["底ぶたのねじがナットにかかる長さ"] = stack(min(lid_tip, lid["nutSeatZ"] + hw["nut"]["height"]) - lid["nutSeatZ"], z, z)
-    out["底ぶたのねじの先端から底絵基板まで"] = stack(st["lid"] + st["batteryRoom"] - lid_tip, z, z)
-    out["底ぶたを外すときのねじの逃げ代"] = stack(lid["washerRecessTopZ"] - lid["padTopZ"] - hw["captiveWasher"]["heightMax"] - (lid_tip - lid["nutSeatZ"]), z)
+    out["底ぶたのねじがナットにかかる長さ"] = stack(min(lid_tip, lid["nutSeatZ"] + hw["nut"]["height"]) - lid["nutSeatZ"], z, z, short)
+    out["底ぶたのねじの先端から底絵基板まで"] = stack(st["lid"] + st["batteryRoom"] - lid_tip, z, z, short)
+    out["底ぶたを外すときのねじの逃げ代"] = stack(lid["washerRecessTopZ"] - lid["padTopZ"] - hw["captiveWasher"]["heightMax"] - (lid_tip - lid["nutSeatZ"]), z, z, z, short)
     return out
 
 

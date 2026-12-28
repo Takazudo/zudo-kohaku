@@ -2,6 +2,8 @@
 
 Kohaku R01 prototype documentation project. Design verification and manufacturing are not yet complete.
 
+ドキュメントの公開予定先は https://kohaku.zudolab.dev/ です。現在はまだ公開していません。
+
 ## 開発環境
 
 作業手順と公開範囲は [circuit/WORKFLOW.md](circuit/WORKFLOW.md) にまとめています。
@@ -21,7 +23,6 @@ pnpm check:site
 生成物の差分は `git diff --exit-code -- circuit/generated doc/src/content/docs/components`
 で確認します。新規ファイルは `git status --short` で確認してください。
 ローカルでの閲覧には `pnpm dev` を使用します。ビルド先は `doc/dist/` です。
-自動公開は未設定です。
 
 ## 初期化の記録
 

@@ -1,13 +1,101 @@
 """Offline negative controls for validation, output and target identity."""
 import json
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 import subprocess
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import Mock, call, patch
 
+import preflight
 import smoke
 from inspect_site import DIST, PUBLIC, files, inspect, verify_output, CONFIG, WORKER
+
+
+class Preflight(unittest.TestCase):
+    def setUp(self):
+        self.env = {
+            "GITHUB_EVENT_NAME": "workflow_dispatch", "GITHUB_REPOSITORY": "Takazudo/zudo-kohaku",
+            "GITHUB_REF": "refs/heads/main", "GITHUB_REF_PROTECTED": "true",
+            "CLOUDFLARE_ACCOUNT_ID": "a" * 32, "CLOUDFLARE_API_TOKEN": "synthetic-only",
+            "EXPECTED_DEPLOYMENT": "11111111-1111-1111-1111-111111111111",
+        }
+        self.paths = ["scripts/zudo-kohaku/settings", "scripts/zudo-kohaku/subdomain",
+                      "domains?service=zudo-kohaku", "scripts/zudo-kohaku/deployments"]
+        self.results = [
+            {"bindings": []},
+            {"enabled": False, "previews_enabled": False},
+            [{"service": "zudo-kohaku", "hostname": smoke.HOST, "environment": "production",
+              "enabled": True, "previews_enabled": False}],
+            {"deployments": [{"id": self.env["EXPECTED_DEPLOYMENT"], "versions": [{"percentage": 100}]}]},
+        ]
+
+    def run_fake(self, failure=None):
+        # No network, process credentials or actual target data in these tests.
+        output = StringIO()
+        with patch.object(preflight, "HTTPSConnection") as connect, redirect_stdout(output), redirect_stderr(output):
+            responses = []
+            for result in self.results:
+                response = Mock(status=200)
+                response.read.return_value = json.dumps(
+                    {"success": True, "result": result, "messages": ["synthetic-private"]}
+                ).encode()
+                responses.append(response)
+            if failure is not None:
+                index, replacement = failure
+                responses[index] = replacement
+            connection = connect.return_value
+            connection.getresponse.side_effect = responses
+            passed = preflight.diagnose(self.env)
+        self.assertEqual(connect.call_args_list, [call("api.cloudflare.com", timeout=20)] * 4)
+        self.assertEqual(connection.request.call_args_list, [
+            call("GET", "/client/v4/accounts/" + "a" * 32 + "/workers/" + path,
+                 headers={"Authorization": "Bearer synthetic-only"}) for path in self.paths
+        ])
+        self.assertEqual(connection.close.call_count, 4)
+        lines = output.getvalue().splitlines()
+        self.assertEqual(len(lines), 4)
+        for label, line in zip(("settings", "subdomain", "domains", "deployments"), lines):
+            self.assertRegex(line, rf"^{label} HTTP [0-9]{{3}} read (OK|FAILED)$")
+        return passed, lines
+
+    def test_exact_reads_and_policy(self):
+        self.assertTrue(self.run_fake()[0])
+        self.results[3]["deployments"][0]["id"] = "unexpected"
+        self.assertFalse(self.run_fake()[0])
+
+    def test_each_forbidden_read_is_identified(self):
+        for index in range(4):
+            with self.subTest(index=index):
+                response = Mock(status=403)
+                passed, lines = self.run_fake((index, response))
+                self.assertFalse(passed)
+                self.assertTrue(lines[index].endswith("HTTP 403 read FAILED"))
+                response.read.assert_not_called()
+
+    def test_untrusted_or_incomplete_configuration_makes_no_requests(self):
+        for key, value in {
+            "GITHUB_REPOSITORY": "fork/zudo-kohaku", "GITHUB_EVENT_NAME": "pull_request",
+            "GITHUB_REF": "refs/heads/other", "GITHUB_REF_PROTECTED": "false",
+            "CLOUDFLARE_ACCOUNT_ID": "invalid/path", "CLOUDFLARE_API_TOKEN": "",
+            "EXPECTED_DEPLOYMENT": "",
+        }.items():
+            with self.subTest(key=key), patch.object(preflight, "HTTPSConnection") as connect, redirect_stdout(StringIO()):
+                self.assertFalse(preflight.diagnose({**self.env, key: value}))
+                connect.assert_not_called()
+
+    def test_read_failures_are_redacted(self):
+        for status, body in [(302, b""), (200, b"synthetic-private"),
+                             (200, b'{"success":false,"result":{}}'), (200, b'{"success":true}')]:
+            response = Mock(status=status)
+            response.read.return_value = body
+            passed, lines = self.run_fake((2, response))
+            self.assertFalse(passed)
+            self.assertEqual(lines[2], f"domains HTTP {status} read FAILED")
+        passed, lines = self.run_fake((1, TimeoutError("synthetic-private")))
+        self.assertFalse(passed)
+        self.assertEqual(lines[1], "subdomain HTTP 000 read FAILED")
 
 
 class Guards(unittest.TestCase):

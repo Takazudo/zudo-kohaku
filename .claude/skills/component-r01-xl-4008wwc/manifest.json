@@ -16,7 +16,9 @@
         "src-led-outline",
         "src-led-r01-sheet",
         "src-led-xon",
-        "src-led-jlc"
+        "src-led-jlc",
+        "src-led-reflow",
+        "src-led-tape"
       ],
       "fact_ids": [
         "fact-led-manufacturer",
@@ -31,7 +33,12 @@
         "fact-led-xon",
         "fact-led-order",
         "fact-led-cad",
-        "fact-led-pilot"
+        "fact-led-pilot",
+        "fact-led-size",
+        "fact-led-land",
+        "fact-led-front",
+        "fact-led-reflow",
+        "fact-led-tape"
       ],
       "interaction_ids": [
         "int-led-pilot"

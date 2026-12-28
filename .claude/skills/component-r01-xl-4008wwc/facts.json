@@ -195,6 +195,89 @@
       "depends_on": [],
       "expression": "",
       "project_state_source": "R01 / project/r01/r01.json / verification.state, verification.holdPointsJa, parts.byLcsc"
+    },
+    {
+      "fact_id": "fact-led-size",
+      "record_id": "rec-r01-xl-4008wwc",
+      "source_id": "src-led-outline",
+      "class": "PROJECT_STATE",
+      "value": {
+        "length": 4.0,
+        "depth": 1.4,
+        "height": 0.8,
+        "tolerance": 0.25
+      },
+      "unit": "mm",
+      "conditions": "外形図の公称値。個別指定のない公差は±0.25 mm。depthは発光方向、heightは基板からの高さ。",
+      "locator": "p.7 Outline Dimension figure, dimensions, Recommended Soldering Pattern and Remarks",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-led-land",
+      "record_id": "rec-r01-xl-4008wwc",
+      "source_id": "src-led-outline",
+      "class": "PROJECT_STATE",
+      "value": {
+        "pad_length": 1.6,
+        "pad_width": 1.1,
+        "gap": 2.1
+      },
+      "unit": "mm",
+      "conditions": "推奨はんだパターン。部品の奥行方向に対するパッドの位置は図に記載なし。",
+      "locator": "p.7 Outline Dimension figure, dimensions, Recommended Soldering Pattern and Remarks",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-led-front",
+      "record_id": "rec-r01-xl-4008wwc",
+      "source_id": "src-led-outline",
+      "class": "PROJECT_STATE",
+      "value": "基板を下、発光面を奥にして上から見ると、右が①−（マーク側）、左が②＋。",
+      "unit": "NONE",
+      "conditions": "正面・背面・側面・平面の4図の対応から読んだ向き。p.8のテープ図とも一致。現物は未確認。",
+      "locator": "p.7 Outline Dimension figure, dimensions, Recommended Soldering Pattern and Remarks",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-led-reflow",
+      "record_id": "rec-r01-xl-4008wwc",
+      "source_id": "src-led-reflow",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "peak": 240,
+        "tolerance": 5,
+        "max_seconds": 6
+      },
+      "unit": "℃",
+      "conditions": "リフローの推奨最高温度240±5 ℃、6秒。回数は最大2回。p.3の260 ℃・6秒以下は絶対最大定格の欄。",
+      "locator": "p.10 Section 2 Reflow Soldering, recommended maximum welding temperature",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-led-tape",
+      "record_id": "rec-r01-xl-4008wwc",
+      "source_id": "src-led-tape",
+      "class": "PROJECT_STATE",
+      "value": "キャリアテープの送り穴側が負極。",
+      "unit": "NONE",
+      "conditions": "テープ図の記号と注記に限定。",
+      "locator": "p.8 Packaging (1), belt figure and carrier direction note",
+      "provenance": "PRIMARY-SPEC",
+      "verdict": "PASS - primary-source confirmed",
+      "depends_on": [],
+      "expression": ""
     }
   ]
 }

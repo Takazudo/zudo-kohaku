@@ -33,7 +33,7 @@ This record in the catalog: [B2B-PH-SM4-TB(LF)(SN)](/docs/components/catalog/#re
 
 **Source state:** AVAILABLE
 
-**Coverage:** 2 open of 4 published
+**Coverage:** 3 open of 6 published
 
 ## Documents and package
 
@@ -121,6 +121,38 @@ Coverage is stated one domain at a time and is never rolled up. A domain marked 
 
 - [`fact-ph-mating`](#fact-ph-mating)
 - [`fact-ph-pilot`](#fact-ph-pilot)
+
+### 外形と推奨パターン
+
+<EvidenceAnchor id="cov-ph-mechanical" />
+
+**Coverage ID:** `cov-ph-mechanical` · **Status:** COVERED
+
+**Reason:** JSTの公称図に限る。
+
+**Facts in this domain:**
+
+- [`fact-ph-body`](#fact-ph-body)
+- [`fact-ph-land`](#fact-ph-land)
+- [`fact-ph-mated`](#fact-ph-mated)
+
+### 電池ケースの現物照合
+
+<EvidenceAnchor id="cov-ph-holder" />
+
+**Coverage ID:** `cov-ph-holder` · **Status:** OPEN
+
+**Reason:** 図面と写真の読み取りだけでは、赤線の極性と外形を確定できない。
+
+**Facts in this domain:**
+
+- [`fact-ph-holder-size`](#fact-ph-holder-size)
+- [`fact-ph-red`](#fact-ph-red)
+
+**Blocked by:** these facts must be resolved before the domain can close. Each is listed in full under Facts.
+
+- [`fact-ph-holder-size`](#fact-ph-holder-size)
+- [`fact-ph-red`](#fact-ph-red)
 
 ## Facts
 
@@ -212,6 +244,76 @@ A value this project recorded about how the part is used here — a chosen opera
   **Verdict:** NEEDS BENCH · **Provenance:** PROJECT-CHOICE
 
   **Evidence:** [`src-ph-jst`](#src-ph-jst) — p.3 Header (SMT type), Top entry figure, 2 circuits row and RoHS2 label note
+</EvidenceFact>
+
+<EvidenceFact>
+  <EvidenceAnchor id="fact-ph-body" />
+
+  **Fact:** `fact-ph-body`
+
+  **Value:** `depth`=5; `height`=6.6; `tail`=2; `width`=7.95 · **Unit:** `mm`
+
+  **Conditions:** 上向き2極の公称外形。tailは本体から出る端子の参考寸法。
+
+  **Verdict:** PASS - primary-source confirmed · **Provenance:** PRIMARY-SPEC
+
+  **Evidence:** [`src-ph-jst`](#src-ph-jst) — p.3 Header (SMT type), Top entry figure, 2 circuits row and RoHS2 label note
+</EvidenceFact>
+
+<EvidenceFact>
+  <EvidenceAnchor id="fact-ph-land" />
+
+  **Fact:** `fact-ph-land`
+
+  **Value:** `contact_pitch`=2; `contact_width_min`=1; `span_min`=7.5; `tab_length`=3; `tab_to_contact`=1.6; `tab_width`=1.6 · **Unit:** `mm`
+
+  **Conditions:** 実装面から見た推奨パターン。固定脚が上、接点が下の向きで回路番号1は左端。
+
+  **Verdict:** PASS - primary-source confirmed · **Provenance:** PRIMARY-SPEC
+
+  **Evidence:** [`src-ph-land`](#src-ph-land) — p.1 PC board layout and Assembly layout, SMT type, SM4 top entry figures
+</EvidenceFact>
+
+<EvidenceFact>
+  <EvidenceAnchor id="fact-ph-mated" />
+
+  **Fact:** `fact-ph-mated`
+
+  **Value:** 8.6 · **Unit:** `mm`
+
+  **Conditions:** 基板面からかん合後のハウジング上端までの参考寸法。電線の曲げを含まない。
+
+  **Verdict:** PASS - primary-source confirmed · **Provenance:** PRIMARY-SPEC
+
+  **Evidence:** [`src-ph-land`](#src-ph-land) — p.1 PC board layout and Assembly layout, SMT type, SM4 top entry figures
+</EvidenceFact>
+
+<EvidenceFact>
+  <EvidenceAnchor id="fact-ph-holder-size" />
+
+  **Fact:** `fact-ph-holder-size`
+
+  **Value:** `height`=6.2; `lead`=150; `lead_tolerance`=5; `length`=52; `tolerance`=0.5; `width`=23.5 · **Unit:** `mm`
+
+  **Conditions:** BT1の図面の外形。スイッチつまみの出代とストロークは寸法記載がない。
+
+  **Verdict:** NEEDS BENCH · **Provenance:** UNVERIFIED
+
+  **Evidence:** [`src-ph-holder`](#src-ph-holder) — Title block, specification rows 2, 5 and wire dimension figure
+</EvidenceFact>
+
+<EvidenceFact>
+  <EvidenceAnchor id="fact-ph-red" />
+
+  **Fact:** `fact-ph-red`
+
+  **Value:** 赤線はPHR-2の回路番号1に入る。 · **Unit:** `NONE`
+
+  **Conditions:** BT1図面のハウジングの向きとJST p.2の番号図を照合した読み取り。秋月の商品写真とも、プラグ側の並びは一致。ケース出口の並びは図面と写真で逆。赤が正極であることを含め、現物をテスターで確認する。
+
+  **Verdict:** NEEDS BENCH · **Provenance:** UNVERIFIED
+
+  **Evidence:** [`src-ph-holder`](#src-ph-holder) — Title block, specification rows 2, 5 and wire dimension figure
 </EvidenceFact>
 
 ## Pin maps
@@ -322,6 +424,26 @@ Every document cited above, with its identification, when it was retrieved, and 
 **Availability:** AVAILABLE
 
 **Document URL:** [https://jlcpcb.com/partdetail/B2B-PH-SM4-TB%28LF%29%28SN%29/C160352](https://jlcpcb.com/partdetail/B2B-PH-SM4-TB%28LF%29%28SN%29/C160352)
+
+### PH Connector, 2.0 mm pitch
+
+<EvidenceAnchor id="src-ph-land" />
+
+**Source ID:** `src-ph-land` · **Authority:** MANUFACTURER\_PRIMARY
+
+| Field           | Recorded value |
+| --------------- | -------------- |
+| Document number | PH             |
+| Revision        | 版記載なし          |
+| Document date   | 発行日記載なし        |
+| Retrieved       | 2026-12-26     |
+| Printed page    | 1              |
+
+**Locator:** p.1 PC board layout and Assembly layout, SMT type, SM4 top entry figures
+
+**Availability:** AVAILABLE
+
+**Document URL:** no link is published for this source
 
 ## Legend
 

@@ -16,7 +16,8 @@
     "circuit:doctor": "zudo-circuit-doc doctor",
     "check:site": "zudo-circuit-doc check-built && zudo-circuit-doc scan && pnpm --dir doc check:links -- --strict-anchors --strict-broken && pnpm check:components",
     "check:components": "python3 -B circuit/checks/r01_components.py --built && python3 -B circuit/checks/test_r01_components.py && python3 -B project/r02/check_r02.py && python3 -B project/r02/test_check_r02.py",
-    "previews:generate": "zudo-circuit-doc footprints generate"
+    "previews:generate": "zudo-circuit-doc footprints generate",
+    "cad:smoke": "bash circuit/toolchain/smoke.sh"
   },
   "devDependencies": {
     "@takazudo/zudo-circuit-doc": "0.7.1"

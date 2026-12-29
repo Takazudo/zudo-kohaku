@@ -1,8 +1,22 @@
 ---
-title: "小口から照らす仕組み"
-description: "透明な円板の彫刻を光らせ、奥の水紋を見せる構成。"
+title: "Kohaku の設計"
+description: "現行の試作案 R02 の設計資料と、初期案 R01 の光の通り道。"
 sidebar_position: 1
 ---
+
+現在の試作案 **R02** は未発注で、実機試験は全て未実施です。[発注前の確認と試験](/docs/verification/r02/)に未確認の項目をまとめています。
+
+[3Dプレビューを開く](/docs/architecture/r02-preview/#preview)
+
+## R02 の設計資料
+
+1. [全体の構成と R01 からの変更点](/docs/architecture/r02/)
+2. [組立と電池交換](/docs/architecture/r02-assembly/)・[光の通り道](/docs/architecture/r02-assembly/#光の通り道)
+3. [回路と寸法の設計契約](/docs/architecture/r02-contract/)・[照明リング](/docs/architecture/r02-ring/)
+4. [部品表](/docs/architecture/r02-bom/)・[部品と実装条件](/docs/research/r02-parts/)
+5. [製造データと費用](/docs/architecture/r02-fabrication/)・[検証と発注前の確認](/docs/verification/r02/)
+
+## 初期案 R01 の参考資料 — 小口から照らす仕組み
 
 透明アクリルの縁を小口と呼びます。小口から入った光の一部は板の表裏で反射しながら進み、白く曇るように彫った部分で散乱して目に届きます。彫っていない部分からは奥の黒と金が見える想定です。
 
@@ -17,4 +31,3 @@ sidebar_position: 1
 - [電源と回路](/docs/architecture/overview/)で点灯条件を決めます。
 - [配置と組み立て](/docs/architecture/mechanics/)で光軸と作業空間を見ます。
 - [部品表](/docs/architecture/bom/)から調達候補をたどれます。
-- 試作用の R02 は [R02 の全体](/docs/architecture/r02/)から読み始めてください。上の説明と図は R01 のものです。

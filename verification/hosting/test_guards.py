@@ -219,6 +219,35 @@ class Guards(unittest.TestCase):
             with self.subTest(label=label):
                 self.assertFalse(accepted(bad))
 
+    def test_favicon_media(self):
+        icon = b"\x00\x00\x01\x00synthetic"
+        registered = "image/vnd.microsoft.icon"
+        for mime in (registered, " " + registered.upper() + "\t", "application/octet-stream"):
+            with self.subTest(mime=mime):
+                self.assertTrue(smoke.matches("favicon.ico", mime, icon, icon))
+                self.assertFalse(smoke.matches("favicon.ico", mime, icon, icon[:-1]))
+        for mime in ("image/x-icon", "image/png", "text/html", registered + "; charset=utf-8",
+                     registered + ";", registered + ", image/png", registered + ".other"):
+            with self.subTest(mime=mime):
+                self.assertFalse(smoke.matches("favicon.ico", mime, icon, icon))
+        for path in ("assets/favicon.ico", "other.ico", "favicon.ico.png", "favicon.svg", "index.html", "a.js"):
+            with self.subTest(path=path):
+                self.assertFalse(smoke.matches(path, registered, icon, icon))
+
+    def test_favicon_requires_direct_success(self):
+        icon = b"synthetic icon"
+        for status, location in ((404, None), (301, "/favicon.ico"), (307, "https://other.example/favicon.ico")):
+            with self.subTest(status=status), patch.object(smoke, "HTTPSConnection") as connect:
+                connection = connect.return_value
+                response = connection.getresponse.return_value
+                response.status = status
+                response.getheader.side_effect = {"Location": location, "Content-Type": "image/vnd.microsoft.icon"}.get
+                response.read.return_value = icon
+                with self.assertRaisesRegex(ValueError, "Unexpected response for /favicon.ico"):
+                    smoke.verify({"favicon.ico": icon})
+                connect.assert_called_once_with("kohaku.zudolab.dev", timeout=15)
+                connection.request.assert_called_once_with("GET", "/favicon.ico", headers={"Cache-Control": "no-cache"})
+
     def test_javascript_media(self):
         body = b"export const value = 1;"
         for suffix in (".js", ".mjs"):

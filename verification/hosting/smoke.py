@@ -31,6 +31,9 @@ BEACON = re.compile(
 
 
 def matches(path, mime, expected, actual):
+    # No parameters per https://www.iana.org/assignments/media-types/image/vnd.microsoft.icon
+    if path == "favicon.ico" and mime.strip(" \t").lower() == "image/vnd.microsoft.icon":
+        return actual == expected
     suffix = Path(path).suffix
     media = MEDIA.get(suffix)
     if suffix in (".js", ".mjs"):

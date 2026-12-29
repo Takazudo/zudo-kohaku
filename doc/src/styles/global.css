@@ -16,3 +16,36 @@
 :root {
   /* e.g. --color-accent: oklch(0.6 0.2 250); */
 }
+
+/* Same primary action in the home intro and authored overview pages. */
+.zd-content p > a[href="/docs/architecture/r02-preview/#preview"]:only-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.65em 1.25em;
+  border-radius: 0.4rem;
+  background: var(--color-fg);
+  color: var(--color-bg);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.zd-content p > a[href="/docs/architecture/r02-preview/#preview"]:only-child:is(:hover, :focus-visible) {
+  outline: 2px solid var(--color-fg);
+  outline-offset: 3px;
+}
+
+[data-zd-home-intro] {
+  text-align: center;
+}
+
+#preview {
+  scroll-margin-top: 5rem;
+}
+
+#preview nav p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1em;
+  margin-top: 0.5em;
+}

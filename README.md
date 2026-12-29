@@ -1,8 +1,6 @@
 # Kohaku
 
-Kohaku R01 prototype documentation project. Design verification and manufacturing are not yet complete.
-
-ドキュメントの公開予定先は https://kohaku.zudolab.dev/ です。現在はまだ公開していません。
+卓上灯 Kohaku の[設計ドキュメント](https://kohaku.zudolab.dev/)です。現在の試作案は R02 で、未発注・実機試験は全て未実施です。初期案 R01 の資料も残しています。
 
 ## 開発環境
 

@@ -12,7 +12,7 @@ MEDIA = {
     ".html": "text/html", ".json": "application/json", ".txt": "text/plain",
     ".csv": "text/csv", ".pdf": "application/pdf", ".png": "image/png",
     ".svg": "image/svg+xml", ".ico": "application/octet-stream", ".css": "text/css",
-    ".js": "application/javascript", ".mjs": "application/javascript", ".wasm": "application/wasm",
+    ".js": "text/javascript", ".mjs": "text/javascript", ".wasm": "application/wasm",
     ".glb": "model/gltf-binary",
 }
 
@@ -31,8 +31,16 @@ BEACON = re.compile(
 
 
 def matches(path, mime, expected, actual):
-    media = MEDIA.get(Path(path).suffix)
-    if not media or mime != media:
+    suffix = Path(path).suffix
+    media = MEDIA.get(suffix)
+    if suffix in (".js", ".mjs"):
+        # RFC 9239 §6.1.1 and the legacy application/javascript alias.
+        # Check the complete header so a second media type cannot hide after a parameter.
+        return actual == expected and re.fullmatch(
+            r'(?:text|application)/javascript(?:[ \t]*;[ \t]*charset=(?:utf-8|"utf-8"))?',
+            mime.strip(" \t"), re.IGNORECASE | re.ASCII,
+        ) is not None
+    if not media or mime.partition(";")[0].strip().lower() != media:
         return False
     if actual == expected:
         return True
@@ -50,7 +58,7 @@ def get(path):
     try:
         connection.request("GET", path, headers={"Cache-Control": "no-cache"})
         response = connection.getresponse()
-        mime = response.getheader("Content-Type", "").partition(";")[0].strip().lower()
+        mime = response.getheader("Content-Type", "")
         return response.status, response.getheader("Location"), mime, response.read()
     finally:
         connection.close()

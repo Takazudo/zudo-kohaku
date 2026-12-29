@@ -219,6 +219,42 @@ class Guards(unittest.TestCase):
             with self.subTest(label=label):
                 self.assertFalse(accepted(bad))
 
+    def test_javascript_media(self):
+        body = b"export const value = 1;"
+        for suffix in (".js", ".mjs"):
+            path = "assets/islands-fixture" + suffix
+            for mime in ("text/javascript", "application/javascript"):
+                with self.subTest(path=path, mime=mime):
+                    self.assertTrue(smoke.matches(path, mime, body, body))
+                    self.assertTrue(smoke.matches(path, mime.upper() + '; charset="UTF-8"', body, body))
+                    self.assertTrue(smoke.matches(path, mime + ";charset=utf-8", body, body))
+                    self.assertFalse(smoke.matches(path, mime, body, body + b" "))
+            for wrong in ("", "text/plain", "text/html", "application/json", "application/x-javascript",
+                          "text/javascript-extra", "text/javascript, text/html",
+                          "text/javascript; charset=utf-8, text/html", "text/javascript; charset=",
+                          "application/javascript; charset=iso-8859-1", "application/javascript; foo=bar"):
+                with self.subTest(path=path, wrong=wrong):
+                    self.assertFalse(smoke.matches(path, wrong, body, body))
+        for path in ("index.html", "style.css", "data.json", "part.glb", "code.js.txt", "code.wasm"):
+            for mime in ("text/javascript", "application/javascript"):
+                with self.subTest(path=path, mime=mime):
+                    self.assertFalse(smoke.matches(path, mime, body, body))
+
+    def test_javascript_response(self):
+        path = "assets/islands-fixture.js"
+        body = b"export default 1;"
+        for status, location in ((404, None), (301, "/" + path), (307, "https://other.example/file.js")):
+            with self.subTest(status=status), patch.object(smoke, "HTTPSConnection") as connect:
+                connection = connect.return_value
+                response = connection.getresponse.return_value
+                response.status = status
+                response.getheader.side_effect = {"Location": location, "Content-Type": "text/javascript"}.get
+                response.read.return_value = body
+                with self.assertRaisesRegex(ValueError, "Unexpected response"):
+                    smoke.verify({path: body})
+                connect.assert_called_once_with("kohaku.zudolab.dev", timeout=15)
+                connection.request.assert_called_once_with("GET", "/" + path, headers={"Cache-Control": "no-cache"})
+
     def test_smoke(self):
         tree = files(DIST)
 

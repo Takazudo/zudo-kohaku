@@ -40,9 +40,10 @@ Updated by `/dev-bump-zudo-deps` on every sync — keep `pinned:` accurate.
 - files: `doc/package.json`
 - source: n/a (registry release, not a vendored file copy)
 - track: releases
-- pinned: 7987a0f144005cfa8093beb65595a8c2c8fb489c (v10.2.0)
+- pinned: ae12f783293f7572a369b0047afc40f438c13cce (v10.2.1 npm gitHead)
 - Keep all three zfb packages aligned with the installed zudo-doc and
-  zudo-doc-history-server (both 19.3.1). The older create-zudo-doc pin above
+  zudo-doc-history-server (both 19.3.3, npm gitHead
+  88827978c88f7b849a4d370548fc956a6c4c126b). The older create-zudo-doc pin above
   records the origin of the scaffold files only.
 - The published create-zudo-circuit-doc 0.2.4 runs under Node 24 and defaults
   to the 0.5 runtime family. We selected the published 0.6.0 runtime explicitly.

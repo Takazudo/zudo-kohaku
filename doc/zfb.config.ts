@@ -8,6 +8,7 @@ import { zudoDoc } from "@takazudo/zudo-doc/config";
 const site = zudoDoc({
   siteName: "Kohaku",
   siteUrl: "https://kohaku.zudolab.dev",
+  githubUrl: "https://github.com/Takazudo/zudo-kohaku",
   siteDescription: "二匹の鯉を彫ったアクリル円板を縁から照らす卓上灯。現在の試作案は R02 です。",
   home: {
     introMarkdown: [
@@ -58,6 +59,7 @@ const site = zudoDoc({
   headerRightItems: [
     { type: "component", component: "theme-toggle" },
     { type: "component", component: "search" },
+    { type: "component", component: "github-link" },
   ],
   footer: {
     links: [],
